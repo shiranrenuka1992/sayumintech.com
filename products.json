@@ -94,15 +94,5 @@
     "stock": true,
     "board": "",
     "desc": "65W Original Laptop Charger. Fast Charging. Safe & Tested. Islandwide Courier Available."
-  },
-  {
-    "id": 7,
-    "name": "TEST Product",
-    "price": 100,
-    "category": "Repair Components (IC, MOSFET)",
-    "img": "https://via.placeholder.com/400x300?text=SAYUMIN+TECH",
-    "board": "",
-    "desc": "",
-    "stock": true
   }
 ]
