@@ -114,13 +114,11 @@ if(localStorage.getItem('sayumin_unlocked')==='yes'){document.getElementById('si
 <div class="modal-content">
 <h3 style="margin-bottom:12px">Your Cart 🛒</h3>
 <div id="cartItems"></div>
-
 <div style="margin-top:14px;background:#0f172a;padding:12px;border-radius:12px;border:1px solid #334155">
 <input id="custName" class="cart-input" placeholder="Name *">
 <input id="custPhone1" class="cart-input" placeholder="Phone No 1 *" type="tel">
 <input id="custPhone2" class="cart-input" placeholder="Phone No 2 *" type="tel">
 <textarea id="custAddress" class="cart-input" placeholder="Address *" rows="2" style="resize:none"></textarea>
-
 <b style="color:#92400e;font-size:15px">🏦 Bank Details</b>
 <div style="background:#fff;padding:10px;border-radius:10px;margin-top:10px;border:1px solid #fde68a">
 <b style="color:#111">BOC - Bank of Ceylon</b><br>
@@ -138,9 +136,8 @@ if(localStorage.getItem('sayumin_unlocked')==='yes'){document.getElementById('si
 <input type="file" id="slipFile" accept="image/*,.pdf" onchange="showSlipPreview(this)" style="display:none">
 </label>
 <div id="slipPreview" style="margin-top:8px;text-align:center"></div>
-<p style="font-size:11px;color:#94a3b8;text-align:center;margin-top:6px">Slip එක Upload කරාට පස්සේ WhatsApp එකේදී ආයෙමත් Slip එක Send කරන්න. WhatsApp Link එකෙන් Photo යවන්න බෑ.</p>
+<p style="font-size:11px;color:#94a3b8;text-align:center;margin-top:6px">Slip එක වැරදුනොත් ❌ Button එකෙන් අයින් කරලා ආයෙ දාන්න. Checkout ඔබපු ගමන් Slip එකත් එක්කම WhatsApp එකට යනවා.</p>
 </div>
-
 <div class="cart-notes">
 <h4 style="margin:0 0 10px 0;color:#92400e;font-size:14px;">🙏 කරුණාකර මෙය කියවන්න!</h4>
 <p style="font-size:13px;line-height:1.7">
@@ -155,7 +152,6 @@ if(localStorage.getItem('sayumin_unlocked')==='yes'){document.getElementById('si
 <hr style="border:0;border-top:1px dashed #f59e0b;margin:12px 0">
 <div style="color:#57534e;font-size:12px;"><b>English:</b> No COD. Items will be shipped only after payment slip confirmation. Courier charges paid by customer. Digital items sent to your WhatsApp/Email.</div>
 </div>
-
 <div id="cartTotal" style="margin-top:16px;font-weight:800;font-size:18px;color:#38bdf8"></div>
 <button class="checkout-btn" onclick="checkoutWhatsApp()">Checkout via WhatsApp 💬</button>
 <button onclick="closeCart()" style="width:100%;margin-top:12px;padding:10px;background:transparent;border:1px solid #334155;color:#94a3b8;border-radius:10px;cursor:pointer">Close</button>
@@ -198,8 +194,18 @@ function openCart(){var m=document.getElementById('cartModal');var ci=document.g
 function changeQty(i,c){cart[i].qty+=c;if(cart[i].qty<=0)cart.splice(i,1);updateCartCount();openCart();}
 function closeCart(){document.getElementById('cartModal').style.display='none';}
 function removeFromCart(i){cart.splice(i,1);updateCartCount();openCart();}
-function showSlipPreview(input){var f=input.files[0];if(!f)return;var div=document.getElementById('slipPreview');if(f.type.includes('pdf')){div.innerHTML='<div style="color:#92400e;font-weight:700;font-size:13px">📄 PDF Ready: '+f.name+'</div>';}else{var r=new FileReader();r.onload=function(e){div.innerHTML='<img src="'+e.target.result+'" style="width:100%;max-width:200px;border-radius:10px;border:2px solid #22c55e"><div style="color:#16a34a;font-weight:700;font-size:12px;margin-top:4px">✅ Slip Ready!</div>';};r.readAsDataURL(f);}}
-function checkoutWhatsApp(){
+function showSlipPreview(input){
+  var f=input.files[0];if(!f) return;
+  var div=document.getElementById('slipPreview');
+  var removeBtn='<br><button onclick="removeSlip()" style="margin-top:8px;background:#ef4444;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer">❌ Slip එක අයින් කරන්න</button>';
+  if(f.type.includes('pdf')){div.innerHTML='<div style="color:#92400e;font-weight:700;font-size:13px">📄 PDF Ready: '+f.name+'</div>'+removeBtn;}
+  else{var r=new FileReader();r.onload=function(e){div.innerHTML='<img src="'+e.target.result+'" style="width:100%;max-width:200px;border-radius:10px;border:2px solid #22c55e"><div style="color:#16a34a;font-weight:700;font-size:12px;margin-top:4px">✅ Slip Ready!</div>'+removeBtn;};r.readAsDataURL(f);}
+}
+function removeSlip(){
+  document.getElementById('slipFile').value='';
+  document.getElementById('slipPreview').innerHTML='<div style="color:#ef4444;font-size:12px;font-weight:700">Slip එක අයින් කළා! ආයෙමත් Upload කරන්න 👆</div>';
+}
+async function checkoutWhatsApp(){
  if(cart.length===0) return alert('Cart empty!');
  var name=document.getElementById('custName').value.trim();
  var p1=document.getElementById('custPhone1').value.trim();
@@ -208,7 +214,7 @@ function checkoutWhatsApp(){
  if(!name||!p1||!p2||!addr){alert('කරුණාකර Name, Phone 1, Phone 2, Address ඔක්කොම පුරවන්න!');return;}
  var slipInput=document.getElementById('slipFile');
  if(!slipInput.files || slipInput.files.length===0){alert('කරුණාකර Slip එක Upload කරන්න! 📸');return;}
- var slipName=slipInput.files[0].name;
+ var slipFile=slipInput.files[0];
  var lines=[];
  lines.push('*SAYUMIN TECH - New Order*');
  lines.push('');
@@ -236,10 +242,12 @@ function checkoutWhatsApp(){
  lines.push('* COD පහසුකම් සැපයීමට නොහැක.');
  lines.push('* Digital (BIOS / Schematic) ඇණවුම් WhatsApp / Email මගින් එවනු ලැබේ.');
  lines.push('');
- lines.push('📸 *Payment Slip: '+slipName+'*');
- lines.push('* Slip Photo/PDF එක මේ Chat එකටම එවන්න 📸');
- lines.push('* Customer විසින් Slip එක මේ Chat එකටම එවනු ලැබේ *');
+ lines.push('📸 *Payment Slip එක පහලින් එවමි*');
  var message=lines.join('\n');
+ if(navigator.canShare && navigator.canShare({files:[slipFile]})){
+   try{ await navigator.share({title:'SAYUMIN TECH - New Order', text:message, files:[slipFile]}); return; }
+   catch(e){ if(e.name==='AbortError') return; }
+ }
  window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message),'_blank');
  setTimeout(function(){alert('Order එක WhatsApp එකට ගියා! ✅\nදැන් Slip Photo එකත් මේ Chat එකටම Send කරන්න! 📸');},500);
 }
