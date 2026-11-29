@@ -23,6 +23,9 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 .inS{background:#00c853} .outS{background:#ff5252}
 .editBtn{background:#38bdf8;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
 .delBtn{background:red;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
+.pcBtn{background:#333;color:#fff;border:none;padding:11px 14px;border-radius:8px;cursor:pointer;font-weight:bold;white-space:nowrap;margin:6px 0}
+.photoRow{display:flex;gap:8px;align-items:center}
+.photoRow input{flex:1}
 </style>
 </head>
 <body>
@@ -49,7 +52,7 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <input id="name" placeholder="Name - Ex: tps51125 / Dell 3520 BIOS">
 <div style="display:flex;gap:8px">
 <button class="btn3 btn" style="margin-top:6px" onclick="searchGoogle()">Search Google</button>
-<button class="btn3 btn" style="margin-top:6px;background:#333" onclick="searchGoogleImage()">Search Photo</button>
+<button class="btn3 btn" style="margin-top:6px;background:#333" onclick="pickPCPhoto('img')">Search Photo - PC 📁</button>
 </div>
 <input id="price" type="number" placeholder="Price - Ex: 3200">
 <label style="color:#aaa;font-size:14px">Category:</label>
@@ -68,11 +71,11 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <option value="true">In Stock</option>
 <option value="false">Out of Stock</option>
 </select>
-<label style="color:#00c853;font-size:14px;font-weight:bold">Photos - You can add 4:</label>
-<input id="img" placeholder="Photo 1 - Main Photo">
-<input id="img2" placeholder="Photo 2">
-<input id="img3" placeholder="Photo 3">
-<input id="img4" placeholder="Photo 4">
+<label style="color:#00c853;font-size:14px;font-weight:bold">Photos - You can add 4: (PC Button = PC eken Photo eka GitHub ekata)</label>
+<div class="photoRow"><input id="img" placeholder="Photo 1 - Main Photo"><button class="pcBtn" onclick="pickPCPhoto('img')">📁 PC</button></div>
+<div class="photoRow"><input id="img2" placeholder="Photo 2"><button class="pcBtn" onclick="pickPCPhoto('img2')">📁 PC</button></div>
+<div class="photoRow"><input id="img3" placeholder="Photo 3"><button class="pcBtn" onclick="pickPCPhoto('img3')">📁 PC</button></div>
+<div class="photoRow"><input id="img4" placeholder="Photo 4"><button class="pcBtn" onclick="pickPCPhoto('img4')">📁 PC</button></div>
 <input id="file" placeholder="Download File Link - Downloads Only">
 <input id="board" placeholder="Board No - DA0X8QMB8E0">
 <input id="datasheet" placeholder="Datasheet PDF Link">
@@ -87,6 +90,7 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <textarea id="copyBox" rows="8" readonly style="background:#000;color:#00ff00;font-size:12px"></textarea>
 <button class="btn" style="background:#fff;color:#000" onclick="copyCode()">Copy Code</button>
 </div>
+<input type="file" id="pcFileInput" accept="image/*" style="display:none">
 <script>
 var MY_PASS = "4504286ARBE";
 var GH_OWNER = "shiranrenuka1992";
@@ -120,8 +124,46 @@ async function testToken(){
 function switchMode(m){ cancelEdit(); mode=m; document.getElementById('btnP').className=m=='products'?'active':'inactive'; document.getElementById('btnD').className=m=='downloads'?'active':'inactive'; document.getElementById('modeText').innerText='Now Editing: '+m+'.json'; document.getElementById('dlText').innerText=m+'.json'; showList(); }
 function save(){ localStorage.setItem('products', JSON.stringify(data.products)); localStorage.setItem('downloads', JSON.stringify(data.downloads)); updateCopyBox(); }
 function searchGoogle(){ var n=document.getElementById('name').value; if(!n){alert('Enter Name First!');return;} window.open('https://www.google.com/search?q='+encodeURIComponent(n),'_blank'); }
-function searchGoogleImage(){ var n=document.getElementById('name').value; if(!n){alert('Enter Name First!');return;} window.open('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(n),'_blank'); }
 function searchDatasheet(){ var n=document.getElementById('name').value; if(!n){alert('Enter IC Name First!');return;} window.open('https://www.google.com/search?q='+encodeURIComponent(n+' datasheet pdf'),'_blank'); }
+
+// --- NEW: PC PHOTO PICK + GITHUB UPLOAD ---
+let currentPhotoTarget = 'img';
+function pickPCPhoto(targetId){
+  if(!GH_TOKEN){ alert('Token nathnam Photo eka GitHub ekata yanne na! Token eka dala Save karapan!'); }
+  currentPhotoTarget = targetId || 'img';
+  document.getElementById('pcFileInput').value = '';
+  document.getElementById('pcFileInput').click();
+}
+document.getElementById('pcFileInput').addEventListener('change', function(){
+  let file = this.files[0];
+  if(!file) return;
+  uploadPCPhoto(file, currentPhotoTarget);
+});
+async function uploadPCPhoto(file, targetId){
+  if(!GH_TOKEN){ alert('Add Token First! Photo upload karanna Token ona!'); return; }
+  log('Uploading Photo to GitHub... Please Wait...','#fbbf24');
+  try{
+    let base64 = await new Promise((res, rej)=>{
+      let r = new FileReader();
+      r.onload = ()=>res(r.result.split(',')[1]);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+    let safeName = file.name.replace(/\s/g,'-').replace(/[^a-zA-Z0-9.\-_]/g,'');
+    let fileName = 'images/' + Date.now() + '-' + safeName;
+    let putRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${fileName}`, {
+      method:'PUT',
+      headers:{Authorization:'token '+GH_TOKEN, 'Content-Type':'application/json'},
+      body: JSON.stringify({message:'Add photo '+safeName, content: base64})
+    });
+    if(!putRes.ok){ let e = await putRes.json(); log('Photo Upload Fail: '+(e.message||putRes.status),'#ff5252'); alert('Photo Upload Fail! '+(e.message||putRes.status)); return; }
+    let url = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${fileName}`;
+    document.getElementById(targetId).value = url;
+    log('Photo Uploaded! '+targetId+' - GitHub OK!','#00ff00');
+  }catch(e){ log('Photo Upload Error: '+e.message,'#ff5252'); alert('Photo Upload Error! '+e.message); }
+}
+// --- END NEW ---
+
 function clearForm(){ document.getElementById('name').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value=''; document.getElementById('datasheet').value=''; document.getElementById('img').value=''; document.getElementById('img2').value=''; document.getElementById('img3').value=''; document.getElementById('img4').value=''; }
 function cancelEdit(){ editIndex=-1; document.getElementById('editStatus').style.display='none'; document.getElementById('addBtn').innerText='+ ADD - Auto Sync to GitHub'; document.getElementById('addBtn').style.background='#00c853'; clearForm(); }
 function editItem(i){ let p=data[mode][i]; if(!p) return; editIndex=i; document.getElementById('name').value=p.name||''; document.getElementById('price').value=p.price||''; document.getElementById('category').value=p.category||'Repair Components (IC, MOSFET)'; document.getElementById('stockSelect').value=p.stock?'true':'false'; let imgs=p.images||[p.img]; document.getElementById('img').value=imgs[0]||''; document.getElementById('img2').value=imgs[1]||''; document.getElementById('img3').value=imgs[2]||''; document.getElementById('img4').value=imgs[3]||''; document.getElementById('file').value=p.file||''; document.getElementById('board').value=p.board||''; document.getElementById('datasheet').value=p.datasheet||''; document.getElementById('desc').value=p.desc||''; document.getElementById('editName').innerText=p.name; document.getElementById('editStatus').style.display='block'; document.getElementById('addBtn').innerText='UPDATE - Save Edit'; document.getElementById('addBtn').style.background='#38bdf8'; window.scrollTo({top:0,behavior:'smooth'}); }
