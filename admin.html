@@ -87,6 +87,8 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 </div>
 <script>
 var MY_PASS = "4504286ARBE";
+var GH_OWNER = "shiranrenuka1992";
+var GH_REPO = "sayumintech.com";
 function checkPass(){
   var v = document.getElementById('passInput').value;
   if(v === MY_PASS){ document.getElementById('lock').style.display='none'; document.getElementById('main').style.display='block'; }
@@ -106,7 +108,7 @@ async function testToken(){
   if(!GH_TOKEN){ alert('Add Token First!'); return; }
   log('Testing Token...','#fbbf24');
   try{
-    let r = await fetch('https://api.github.com/repos/sayumintech/sayumintech.com/contents/'+mode+'.json', {headers:{Authorization:'token '+GH_TOKEN}});
+    let r = await fetch('https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+mode+'.json', {headers:{Authorization:'token '+GH_TOKEN}});
     if(r.status===401){ log('Token Wrong! Create New Token', '#ff5252'); alert('Token Wrong! Create New Token with repo tick!'); return; }
     if(r.status===404){ log('Repo / File Not Found', '#ff5252'); alert('Repo Not Found!'); return; }
     if(r.ok){ log('Token OK! Sync Working!', '#00ff00'); alert('Token OK!'); }
@@ -163,11 +165,11 @@ async function autoSync(showAlert){
   if(!GH_TOKEN){ if(showAlert) alert('No Token! Saved Local Only. Add Token!'); log('No Token - Saved Local Only','#fbbf24'); return false; }
   try{
     log('Syncing...','#fbbf24');
-    let getRes = await fetch(`https://api.github.com/repos/sayumintech/sayumintech.com/contents/${mode}.json`, {headers:{Authorization:'token '+GH_TOKEN}});
+    let getRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${mode}.json`, {headers:{Authorization:'token '+GH_TOKEN}});
     if(!getRes.ok){ log('Sync Fail: '+getRes.status+' - Check Token','#ff5252'); if(showAlert) alert('GitHub Sync Fail! Status: '+getRes.status+' Token Wrong!'); return false; }
     let getData = await getRes.json();
     let content = safeBtoa(JSON.stringify(data[mode], null, 2));
-    let putRes = await fetch(`https://api.github.com/repos/sayumintech/sayumintech.com/contents/${mode}.json`, { method:'PUT', headers:{Authorization:'token '+GH_TOKEN, 'Content-Type':'application/json'}, body: JSON.stringify({message:'Update '+mode+'.json via Admin', content: content, sha: getData.sha}) });
+    let putRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${mode}.json`, { method:'PUT', headers:{Authorization:'token '+GH_TOKEN, 'Content-Type':'application/json'}, body: JSON.stringify({message:'Update '+mode+'.json via Admin', content: content, sha: getData.sha}) });
     if(!putRes.ok){ log('Put Fail: '+putRes.status,'#ff5252'); if(showAlert) alert('Put Fail! '+putRes.status); return false; }
     log('GitHub Sync OK!','#00ff00');
     return true;
