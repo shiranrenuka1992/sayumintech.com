@@ -14,13 +14,15 @@ body{font-family:sans-serif;padding:15px;background:#111;color:#fff}
 input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:none;box-sizing:border-box}
 .btn{width:100%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:10px;font-size:16px;margin-top:10px;font-weight:bold;cursor:pointer}
 .btn2{background:#ff9800}
-.btn3{background:#2196f3}
+.btn3{background:#2196f1}
 .card{background:#222;padding:10px;border-radius:10px;margin-top:10px;display:flex;gap:10px;align-items:center}
 .card img{width:60px;height:60px;object-fit:cover;border-radius:8px}
 #lock{position:fixed;top:0;left:0;width:100%;height:100%;background:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;box-sizing:border-box;z-index:999}
 #lock input{max-width:300px;text-align:center;font-size:18px;letter-spacing:2px}
 .stockBtn{border:none;padding:8px 10px;border-radius:8px;color:#fff;font-weight:bold;cursor:pointer}
 .inS{background:#00c853} .outS{background:#ff5252}
+.editBtn{background:#38bdf8;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
+.delBtn{background:red;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
 </style>
 </head>
 <body>
@@ -41,6 +43,7 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <button id="btnD" class="inactive" onclick="switchMode('downloads')">📥 Downloads</button>
 </div>
 <p id="modeText">දැන් හදන්නේ: products.json</p>
+<p id="editStatus" style="color:#38bdf8;font-weight:bold;display:none">✏️ දැන් Edit කරන්නේ: <span id="editName"></span> - <button onclick="cancelEdit()" style="background:#333;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer">Cancel ❌</button></p>
 <input id="name" placeholder="Name - උදා: tps51125 / Dell 3520 BIOS">
 <div style="display:flex;gap:8px">
 <button class="btn3 btn" style="margin-top:6px" onclick="searchGoogle()">🔍 Google එකේ හොයපන්</button>
@@ -71,7 +74,7 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <input id="file" placeholder="Download File Link - Downloads වලට විතරයි">
 <input id="board" placeholder="Board No - DA0X8QMB8E0">
 <textarea id="desc" placeholder="Description"></textarea>
-<button class="btn" onclick="addItem()">+ ADD කරපන් - Auto GitHub එකට යවනවා</button>
+<button class="btn" id="addBtn" onclick="addItem()">+ ADD කරපන් - Auto GitHub එකට යවනවා</button>
 <button class="btn btn2" onclick="downloadJSON()">📥 <span id="dlText">products.json</span> Backup Download</button>
 <button class="btn btn3" onclick="loadOld()">🔄 පරණ JSON එක Load කරගනින්</button>
 <h3>දැම්ම ටික:</h3>
@@ -89,6 +92,7 @@ function checkPass(){
 }
 document.getElementById('passInput').addEventListener('keyup', function(e){ if(e.key==='Enter') checkPass(); });
 let mode = 'products';
+let editIndex = -1;
 let data = { products: JSON.parse(localStorage.getItem('products')||'[]'), downloads: JSON.parse(localStorage.getItem('downloads')||'[]') };
 let GH_TOKEN = localStorage.getItem('gh_token')||'';
 document.getElementById('tokenInput').value = GH_TOKEN;
@@ -96,6 +100,7 @@ updateSyncStatus();
 function saveToken(){ GH_TOKEN = document.getElementById('tokenInput').value.trim(); localStorage.setItem('gh_token', GH_TOKEN); updateSyncStatus(); alert('Token Save වුනා බං! ✅'); }
 function updateSyncStatus(){ document.getElementById('syncStatus').innerText = GH_TOKEN ? 'Auto Sync: ON ✅' : 'Auto Sync: OFF - Token දාන්න'; document.getElementById('syncStatus').style.color = GH_TOKEN ? '#00ff00' : '#ff5252'; }
 function switchMode(m){
+  cancelEdit();
   mode = m;
   document.getElementById('btnP').className = m=='products'?'active':'inactive';
   document.getElementById('btnD').className = m=='downloads'?'active':'inactive';
@@ -106,15 +111,54 @@ function switchMode(m){
 function save(){ localStorage.setItem('products', JSON.stringify(data.products)); localStorage.setItem('downloads', JSON.stringify(data.downloads)); updateCopyBox(); }
 function searchGoogle(){ var n = document.getElementById('name').value; if(!n){ alert('මුලින්ම Name එක ගහපන් බං!'); return; } window.open('https://www.google.com/search?q='+encodeURIComponent(n), '_blank'); }
 function searchGoogleImage(){ var n = document.getElementById('name').value; if(!n){ alert('මුලින්ම Name එක ගහපන් බං!'); return; } window.open('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(n), '_blank'); }
+function clearForm(){
+  document.getElementById('name').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value=''; document.getElementById('img').value=''; document.getElementById('img2').value=''; document.getElementById('img3').value=''; document.getElementById('img4').value='';
+}
+function cancelEdit(){
+  editIndex = -1;
+  document.getElementById('editStatus').style.display='none';
+  document.getElementById('addBtn').innerText = '+ ADD කරපන් - Auto GitHub එකට යවනවා';
+  document.getElementById('addBtn').style.background = '#00c853';
+  clearForm();
+}
+function editItem(i){
+  let p = data[mode][i];
+  if(!p) return;
+  editIndex = i;
+  document.getElementById('name').value = p.name || '';
+  document.getElementById('price').value = p.price || '';
+  document.getElementById('category').value = p.category || 'Repair Components (IC, MOSFET)';
+  document.getElementById('stockSelect').value = p.stock ? 'true' : 'false';
+  let imgs = p.images || [p.img];
+  document.getElementById('img').value = imgs[0] || '';
+  document.getElementById('img2').value = imgs[1] || '';
+  document.getElementById('img3').value = imgs[2] || '';
+  document.getElementById('img4').value = imgs[3] || '';
+  document.getElementById('file').value = p.file || '';
+  document.getElementById('board').value = p.board || '';
+  document.getElementById('desc').value = p.desc || '';
+  document.getElementById('editName').innerText = p.name;
+  document.getElementById('editStatus').style.display='block';
+  document.getElementById('addBtn').innerText = '✅ UPDATE කරපන් - Edit එක Save වෙනවා';
+  document.getElementById('addBtn').style.background = '#38bdf8';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
 async function addItem(){
   let arr = data[mode];
   let imgs = [document.getElementById('img').value, document.getElementById('img2').value, document.getElementById('img3').value, document.getElementById('img4').value].filter(x=>x.trim()!=='');
-  let item = { id: arr.length+1, name: document.getElementById('name').value, price: Number(document.getElementById('price').value), category: document.getElementById('category').value, img: imgs[0]||'', images: imgs, board: document.getElementById('board').value, desc: document.getElementById('desc').value, stock: document.getElementById('stockSelect').value === 'true' };
+  let item = { id: editIndex >= 0 ? arr[editIndex].id : arr.length+1, name: document.getElementById('name').value, price: Number(document.getElementById('price').value), category: document.getElementById('category').value, img: imgs[0]||'', images: imgs, board: document.getElementById('board').value, desc: document.getElementById('desc').value, stock: document.getElementById('stockSelect').value === 'true' };
   if(mode=='downloads') item.file = document.getElementById('file').value;
   if(!item.name || !item.price){ alert('Nameයි Price එකයි දාපන් බං!'); return; }
-  arr.push(item); save();
-  document.getElementById('name').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value=''; document.getElementById('img').value=''; document.getElementById('img2').value=''; document.getElementById('img3').value=''; document.getElementById('img4').value='';
-  showList(); await autoSync(); alert('වැටුනා බං! ✅');
+  if(editIndex >= 0){
+    arr[editIndex] = item;
+    alert('Edit වුනා බං! ✅ Update වුනා!');
+  } else {
+    arr.push(item);
+    alert('වැටුනා බං! ✅');
+  }
+  save();
+  cancelEdit();
+  showList(); await autoSync();
 }
 function toggleStock(i){ data[mode][i].stock = !data[mode][i].stock; save(); showList(); autoSync(); }
 function showList(){
@@ -124,12 +168,13 @@ function showList(){
       <img src="${p.img}" onerror="this.src='https://via.placeholder.com/60'">
       <div style="flex:1"><b>${p.id}. ${p.name}</b><br>Rs.${p.price} - ${p.category}<br>📸 Photos: ${(p.images||[p.img]).length} | <span style="color:${p.stock?'#00ff00':'#ff5252'}">${p.stock?'✅ In Stock':'❌ Out of Stock'}</span></div>
       <button class="stockBtn ${p.stock?'inS':'outS'}" onclick="toggleStock(${i})">${p.stock?'In Stock':'Out of Stock'}</button>
-      <button onclick="del(${i})" style="background:red;color:#fff;border:none;padding:8px 12px;border-radius:8px">X</button>
+      <button class="editBtn" onclick="editItem(${i})">✏️ Edit</button>
+      <button class="delBtn" onclick="del(${i})">🗑️</button>
     </div>`).join('') || 'තවම මොකුත් නෑ බං';
   updateCopyBox();
 }
 function updateCopyBox(){ document.getElementById('copyBox').value = JSON.stringify(data[mode], null, 2); }
-function del(i){ data[mode].splice(i,1); data[mode].forEach((p,idx)=>p.id=idx+1); save(); showList(); autoSync(); }
+function del(i){ if(!confirm('මේක Delete කරන්නද බං? '+data[mode][i].name)){ return; } data[mode].splice(i,1); data[mode].forEach((p,idx)=>p.id=idx+1); save(); showList(); autoSync(); }
 function downloadJSON(){ let blob = new Blob([JSON.stringify(data[mode], null, 2)], {type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=mode+'.json'; a.click(); }
 async function loadOld(){
   try{ let res = await fetch(mode+'.json'); let j = await res.json(); j.forEach(x=>{ if(x.stock===undefined) x.stock=true; if(!x.images) x.images=[x.img]; }); data[mode]=j; save(); showList(); alert('පරණ ටික Load වුනා බං! ✅'); }
