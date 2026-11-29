@@ -1,18 +1,1 @@
-[
-  {
-    "id": 1,
-    "name": "USB-C Hub",
-    "price": 3500,
-    "category": "Repair Accessories",
-    "img": "images/hubs.jpg",
-    "images": [
-      "images/hubs.jpg",
-      "images/hubs-2.jpg",
-      "images/hubs-3.jpg",
-      "images/hubs-4.jpg"
-    ],
-    "stock": true,
-    "board": "",
-    "desc": "4-In-1 USB-C Hub with HDMI. High Speed Data Transfer. 100% Tested Original Quality."
-  }
-]
+[]
