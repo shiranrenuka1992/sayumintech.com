@@ -110,7 +110,6 @@ if(localStorage.getItem('sayumin_unlocked')==='yes'){document.getElementById('si
 <div style="text-align:center;margin-top:25px;padding-top:15px;border-top:1px solid #1e293b;color:#64748b;font-size:12px">© 2026 SAYUMIN TECH - All Rights Reserved | Made with ⚡ in Sri Lanka<br>Files are for Repair & Educational Purpose Only.</div>
 </div>
 
-<!-- CART MODAL - UPDATED -->
 <div class="modal" id="cartModal">
 <div class="modal-content">
 <h3 style="margin-bottom:12px">Your Cart 🛒</h3>
@@ -135,10 +134,11 @@ if(localStorage.getItem('sayumin_unlocked')==='yes'){document.getElementById('si
 </div>
 </div>
 <div style="margin-top:10px">
-<label style="display:block;background:#fef3c7;color:#92400e;padding:10px;border-radius:10px;text-align:center;font-weight:700;font-size:13px;cursor:pointer">📸 Upload Payment Slip - Photo / PDF
+<label style="display:block;background:#fef3c7;color:#92400e;padding:10px;border-radius:10px;text-align:center;font-weight:700;font-size:13px;cursor:pointer">📸 Upload Payment Slip - Photo / PDF *
 <input type="file" id="slipFile" accept="image/*,.pdf" onchange="showSlipPreview(this)" style="display:none">
 </label>
 <div id="slipPreview" style="margin-top:8px;text-align:center"></div>
+<p style="font-size:11px;color:#94a3b8;text-align:center;margin-top:6px">Slip එක Upload කරාට පස්සේ WhatsApp එකේදී ආයෙමත් Slip එක Send කරන්න. WhatsApp Link එකෙන් Photo යවන්න බෑ.</p>
 </div>
 
 <div class="cart-notes">
@@ -188,11 +188,11 @@ function setGalleryImage(idx){if(!currentGallery.length)return;if(idx<0)idx=curr
 function toggleZoom(el){el.classList.toggle('zoomed');}
 function showDetail(p,type){var imgs=p.images&&p.images.length?p.images:[p.img];imgs=imgs.filter(function(x){return x&&x!==''});if(imgs.length===0)imgs=[''];currentGallery=imgs;currentGalleryIndex=0;var thumbs="";for(var j=0;j<imgs.length;j++){thumbs+='<img src="'+imgs[j]+'" class="'+(j===0?'active':'')+'" onclick="setGalleryImage('+j+')" onerror="this.style.display=\'none\'">';}var mainImg=imgs[0]||'';var arrows=imgs.length>1?'<button class="gallery-arrow" style="left:10px" onclick="event.stopPropagation();setGalleryImage(currentGalleryIndex-1)">‹</button><button class="gallery-arrow" style="right:10px" onclick="event.stopPropagation();setGalleryImage(currentGalleryIndex+1)">›</button>':'';var btnHtml=type==='shop'?(p.stock?'<button onclick="addToCart('+p.id+');closeDetail()" style="width:100%;padding:13px;background:linear-gradient(90deg,#38bdf8,#6366f1);border:none;color:white;border-radius:12px;font-weight:800;margin-top:14px;cursor:pointer">Add to Cart 🛒</button>':'<button onclick="requestStock('+p.id+')" style="width:100%;padding:13px;background:#1e293b;color:#fbbf24;border:1px solid #f59e0b;border-radius:12px;font-weight:700;margin-top:14px;cursor:pointer">Request Stock 💬</button>'):(p.price===0?'<a href="'+p.file+'" download style="display:block;text-align:center;text-decoration:none;padding:13px;background:linear-gradient(90deg,#38bdf8,#6366f1);border-radius:12px;color:white;font-weight:800;margin-top:14px">⬇️ Download FREE 💻</a>':'<button onclick="requestDownload('+p.id+')" style="width:100%;padding:13px;background:linear-gradient(90deg,#22c55e,#16a34a);border:none;color:white;border-radius:12px;font-weight:800;margin-top:14px;cursor:pointer">Buy via WhatsApp - Rs '+p.price+' 💬</button>');var datasheetBtn=p.datasheet?'<a href="'+p.datasheet+'" target="_blank" style="display:block;text-align:center;text-decoration:none;padding:12px;background:#ff9800;border-radius:12px;color:white;font-weight:800;margin-top:14px">View Datasheet PDF 📄</a>':'';var priceTxt=p.price===0?'FREE':'Rs '+p.price;var stockTxt=type==='download'?'Digital File - Instant':(p.stock?'● In Stock - Islandwide Courier':'● Out of Stock - Ask on WhatsApp');var stockCol=type==='download'?'#4ade80':(p.stock?'#4ade80':'#fb7185');document.getElementById('detailContent').innerHTML='<div style="text-align:right"><button onclick="closeDetail()" style="background:#ef4444;border:none;color:white;padding:6px 12px;border-radius:8px;cursor:pointer">X</button></div><div class="detail-main" id="galleryMain"><img id="mainImg" src="'+mainImg+'" onclick="toggleZoom(this)" onerror="this.parentElement.innerHTML=\'📦\'">'+arrows+'<div class="gallery-counter" id="galleryCounter">1 / '+imgs.length+'</div></div><div class="detail-thumbs">'+thumbs+'</div><p style="color:#94a3b8;font-size:11px;margin-top:6px;text-align:center">👆 Photo එක උඩ Tap කරලා Zoom කරන්න • Swipe / Arrow වලින් මාරු කරන්න</p><h3 style="margin:14px 0 4px">'+p.name+'</h3><div style="color:#94a3b8;font-size:12px">'+(p.category||'')+' • Board: '+(p.board||'')+'</div><div style="color:#38bdf8;font-weight:800;font-size:19px;margin:8px 0">'+priceTxt+'</div><div style="color:'+stockCol+';font-size:12px;font-weight:600">'+stockTxt+'</div><p style="color:#cbd5e1;font-size:13px;line-height:1.7;margin-top:12px;background:#0f172a;padding:12px;border-radius:12px;border:1px solid #1e293b">'+(p.desc||'100% Tested Original Quality. Islandwide Courier Available. No COD.')+'</p>'+datasheetBtn+btnHtml+'<button onclick="openWhatsAppRepair()" style="width:100%;padding:11px;background:transparent;border:1px solid #334155;color:#94a3b8;border-radius:10px;cursor:pointer;margin-top:10px">Ask on WhatsApp 💬</button>';document.getElementById('detailModal').style.display='flex';var gm=document.getElementById('galleryMain');var startX=0;gm.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;},{passive:true});gm.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-startX;if(dx<-50)setGalleryImage(currentGalleryIndex+1);if(dx>50)setGalleryImage(currentGalleryIndex-1);},{passive:true});}
 function closeDetail(){document.getElementById('detailModal').style.display='none';}
-function requestDownload(id){var d=null;for(var i=0;i<downloads.length;i++)if(downloads[i].id===id)d=downloads[i];var msg='SAYUMIN TECH - File Request%0A%0A• Board: '+d.board+'%0A• File: '+d.name+'%0A• Type: '+(d.type||d.category)+' %0A• Price: '+(d.price===0?'FREE':'Rs '+d.price)+'%0A%0APls send file?';window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+msg,'_blank');}
+function requestDownload(id){var d=null;for(var i=0;i<downloads.length;i++)if(downloads[i].id===id)d=downloads[i];var msg='SAYUMIN TECH - File Request\n\n• Board: '+d.board+'\n• File: '+d.name+'\n• Type: '+(d.type||d.category)+'\n• Price: '+(d.price===0?'FREE':'Rs '+d.price)+'\n\nPls send file?';window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg),'_blank');}
 function openWhatsAppRepair(){window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Hi SAYUMIN TECH! I need laptop repair service. Model: '),'_blank');}
 function openWhatsAppTrack(){window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Hi SAYUMIN TECH! I want to track my order. Order Date: '),'_blank');}
 function addToCart(pid){var prod=null;for(var i=0;i<products.length;i++)if(products[i].id===pid)prod=products[i];if(!prod||!prod.stock)return;for(var i=0;i<cart.length;i++)if(cart[i].id===pid){cart[i].qty++;updateCartCount();return;}cart.push({id:pid,name:prod.name,price:prod.price,category:prod.category,qty:1});updateCartCount();}
-function requestStock(pid){var p=null;for(var i=0;i<products.length;i++)if(products[i].id===pid)p=products[i];var msg='SAYUMIN TECH - Stock Request%0A%0A• Item: '+p.name+'%0A• Category: '+p.category+'%0A%0AStock thiyenawada?';window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+msg,'_blank');}
+function requestStock(pid){var p=null;for(var i=0;i<products.length;i++)if(products[i].id===pid)p=products[i];var msg='SAYUMIN TECH - Stock Request\n\n• Item: '+p.name+'\n• Category: '+p.category+'\n\nStock thiyenawada?';window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg),'_blank');}
 function updateCartCount(){var t=0;for(var i=0;i<cart.length;i++)t+=cart[i].qty;document.getElementById('cartCount').textContent=t;}
 function openCart(){var m=document.getElementById('cartModal');var ci=document.getElementById('cartItems');var ct=document.getElementById('cartTotal');if(cart.length===0){ci.innerHTML='<div style="color:#64748b;padding:20px;text-align:center">Cart empty 🛒</div>';ct.innerHTML='';}else{var h='';var tot=0;for(var i=0;i<cart.length;i++){var it=cart[i];var itTot=it.price*it.qty;tot+=itTot;h+='<div class="cart-item"><div><div style="font-weight:600;font-size:13px">'+it.name+'</div><div style="margin-top:6px"><button class="qty-btn" onclick="changeQty('+i+',-1)">-</button><span style="margin:0 10px;font-weight:700">'+it.qty+'</span><button class="qty-btn" onclick="changeQty('+i+',1)">+</button></div></div><div style="text-align:right"><div style="font-weight:700;color:#38bdf8">Rs '+itTot+'</div><button class="remove-btn" onclick="removeFromCart('+i+')">X</button></div></div>';}ci.innerHTML=h;ct.innerHTML='Total: Rs '+tot;}m.style.display='flex';}
 function changeQty(i,c){cart[i].qty+=c;if(cart[i].qty<=0)cart.splice(i,1);updateCartCount();openCart();}
@@ -206,20 +206,42 @@ function checkoutWhatsApp(){
  var p2=document.getElementById('custPhone2').value.trim();
  var addr=document.getElementById('custAddress').value.trim();
  if(!name||!p1||!p2||!addr){alert('කරුණාකර Name, Phone 1, Phone 2, Address ඔක්කොම පුරවන්න!');return;}
- var message='*SAYUMIN TECH - New Order*%0A%0A';
- message+='👤 Name: '+encodeURIComponent(name)+'%0A📞 Phone 1: '+encodeURIComponent(p1)+'%0A📞 Phone 2: '+encodeURIComponent(p2)+'%0A📍 Address: '+encodeURIComponent(addr)+'%0A%0A';
- var total=0;for(var i=0;i<cart.length;i++){var itTot=cart[i].price*cart[i].qty;total+=itTot;message+='• '+encodeURIComponent(cart[i].name)+' x'+cart[i].qty+' - Rs '+itTot+'%0A';}
- message+='%0A*Total Amount: Rs '+total+'*%0A%0A';
- message+='----------------------------%0A*Bank Details*%0ABOC - Matara - 93857905 - K A U SHEHARA%0APeople\'s Bank - Matara Dharmapala Mawatha - 152-2-001-3-0073420 - SHEHARA KANDE ARACHCHIGE USHANI%0A----------------------------%0A%0A';
- message+='🙏 *කරුණාකර මෙය කියවන්න!*%0A';
- message+='* මුදල් ගෙවීම තහවුරු කිරීමෙන් පසුව පමණක් පාර්සලය කුරියර් ආයතනය වෙත භාරදීම සිදුකරයි.%0A';
- message+='* ඔබගේ පාර්සලයට අදාළ ට්‍රැකින් අංකය ඔබගේ WhatsApp අංකයට අප විසින් එවනු ලැබේ.%0A';
- message+='* අප සාමාන්‍යයෙන් Prompt XP කුරියර් සේවය භාවිතා කරයි, ඔබට අවශ්‍ය නම් වෙනත් සේවාවන් මගින් එවිය හැකිය.%0A';
- message+='* ඔබ විසින් කුරියර් ගාස්තු ගෙවිය යුතුය.%0A';
- message+='* COD පහසුකම් සැපයීමට නොහැක.%0A';
- message+='* Digital (BIOS / Schematic) ඇණවුම් WhatsApp / Email මගින් එවනු ලැබේ.%0A';
- message+='* Slip Photo/PDF එක මේ Chat එකටම එවන්න 📸%0A';
- window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+message,'_blank');
+ var slipInput=document.getElementById('slipFile');
+ if(!slipInput.files || slipInput.files.length===0){alert('කරුණාකර Slip එක Upload කරන්න! 📸');return;}
+ var slipName=slipInput.files[0].name;
+ var lines=[];
+ lines.push('*SAYUMIN TECH - New Order*');
+ lines.push('');
+ lines.push('👤 Name: '+name);
+ lines.push('📞 Phone 1: '+p1);
+ lines.push('📞 Phone 2: '+p2);
+ lines.push('📍 Address: '+addr);
+ lines.push('');
+ var total=0;
+ for(var i=0;i<cart.length;i++){var itTot=cart[i].price*cart[i].qty;total+=itTot;lines.push('• '+cart[i].name+' x'+cart[i].qty+' - Rs '+itTot);}
+ lines.push('');
+ lines.push('*Total Amount: Rs '+total+'*');
+ lines.push('');
+ lines.push('----------------------------');
+ lines.push('*Bank Details*');
+ lines.push('BOC - Matara - 93857905 - K A U SHEHARA');
+ lines.push("People's Bank - Matara Dharmapala Mawatha - 152-2-001-3-0073420 - SHEHARA KANDE ARACHCHIGE USHANI");
+ lines.push('----------------------------');
+ lines.push('');
+ lines.push('🙏 *කරුණාකර මෙය කියවන්න!*');
+ lines.push('* මුදල් ගෙවීම තහවුරු කිරීමෙන් පසුව පමණක් පාර්සලය කුරියර් ආයතනය වෙත භාරදීම සිදුකරයි.');
+ lines.push('* ඔබගේ පාර්සලයට අදාළ ට්‍රැකින් අංකය ඔබගේ WhatsApp අංකයට අප විසින් එවනු ලැබේ.');
+ lines.push('* අප සාමාන්‍යයෙන් Prompt XP කුරියර් සේවය භාවිතා කරයි, ඔබට අවශ්‍ය නම් වෙනත් සේවාවන් මගින් එවිය හැකිය.');
+ lines.push('* ඔබ විසින් කුරියර් ගාස්තු ගෙවිය යුතුය.');
+ lines.push('* COD පහසුකම් සැපයීමට නොහැක.');
+ lines.push('* Digital (BIOS / Schematic) ඇණවුම් WhatsApp / Email මගින් එවනු ලැබේ.');
+ lines.push('');
+ lines.push('📸 *Payment Slip: '+slipName+'*');
+ lines.push('* Slip Photo/PDF එක මේ Chat එකටම එවන්න 📸');
+ lines.push('* Customer විසින් Slip එක මේ Chat එකටම එවනු ලැබේ *');
+ var message=lines.join('\n');
+ window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message),'_blank');
+ setTimeout(function(){alert('Order එක WhatsApp එකට ගියා! ✅\nදැන් Slip Photo එකත් මේ Chat එකටම Send කරන්න! 📸');},500);
 }
 window.onclick=function(e){if(e.target==document.getElementById('cartModal'))closeCart();if(e.target==document.getElementById('detailModal'))closeDetail();};
 Promise.all([fetch('products.json?v='+Date.now()).then(r=>r.json()).catch(()=>[]),fetch('downloads.json?v='+Date.now()).then(r=>r.json()).catch(()=>[])]).then(function(res){products=res[0];downloads=res[1];products.sort(function(a,b){return CAT_ORDER.indexOf(a.category)-CAT_ORDER.indexOf(b.category);});loadCategories();filterAll();});
