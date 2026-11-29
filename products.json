@@ -103,7 +103,10 @@
     "img": "NO",
     "board": "NO",
     "desc": "FEGHRYJ5JKY6IKL SGTRY5EUU WEGREY Y W5Y 34 ",
-    "stock": false
+    "stock": true,
+    "images": [
+      "NO"
+    ]
   },
   {
     "id": 8,
@@ -113,7 +116,10 @@
     "img": "NO",
     "board": "",
     "desc": "RG4TYT4Y4TY4Y4YU46Y52356Y25645 4T356325 4T534T54 4T 34T534 T Q3R5",
-    "stock": false
+    "stock": false,
+    "images": [
+      "NO"
+    ]
   },
   {
     "id": 9,
@@ -123,7 +129,10 @@
     "img": "NO",
     "board": "",
     "desc": "",
-    "stock": true
+    "stock": true,
+    "images": [
+      "NO"
+    ]
   },
   {
     "id": 1795887524087,
@@ -133,7 +142,10 @@
     "img": "https://via.placeholder.com/400x300?text=SAYUMIN+TECH",
     "board": "NO",
     "desc": "FQRTGR EGEWTYET WERYHWRT EWRTWET",
-    "stock": true
+    "stock": true,
+    "images": [
+      "https://via.placeholder.com/400x300?text=SAYUMIN+TECH"
+    ]
   },
   {
     "id": 1795887606175,
@@ -143,6 +155,9 @@
     "img": "NO",
     "board": "",
     "desc": "YUYU5YU5U5U5U5",
-    "stock": true
+    "stock": true,
+    "images": [
+      "NO"
+    ]
   }
 ]
