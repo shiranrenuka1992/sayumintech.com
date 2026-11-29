@@ -117,18 +117,5 @@
     "images": [
       "NO"
     ]
-  },
-  {
-    "id": 9,
-    "name": "6112",
-    "price": 450,
-    "category": "Repair Components (IC, MOSFET)",
-    "img": "https://via.placeholder.com/400x300?text=SAYUMIN+TECH",
-    "board": "NO",
-    "desc": "FQRTGR EGEWTYET WERYHWRT EWRTWET",
-    "stock": true,
-    "images": [
-      "https://via.placeholder.com/400x300?text=SAYUMIN+TECH"
-    ]
   }
 ]
