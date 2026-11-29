@@ -26,10 +26,11 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 .section-title{padding:14px 16px 0;font-size:18px;font-weight:800}
 .section-sub{padding:6px 16px 0;color:#94a3b8;font-size:13px;line-height:1.6}
 .product-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:8px 8px 10px}
-.product-card{display:flex;flex-direction:column;background:#0f172a;border-radius:10px;overflow:hidden;border:1px solid #1e40af;cursor:pointer;transition:0.2s}
+.product-card{display:flex;flex-direction:column;background:#0f172a;border-radius:10px;overflow:hidden;border:1px solid #1e40af;cursor:pointer;transition:0.2s;position:relative}
 .product-card:hover{border-color:#38bdf8;box-shadow:0 0 12px rgba(56,189,248,0.45)}
-.product-img{width:100%;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-img{width:100%;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .product-img img{width:100%;height:100%;object-fit:cover;padding:0}
+.photo-count{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.7);color:#fff;font-size:11px;padding:3px 7px;border-radius:10px;font-weight:600}
 .product-info{flex:1;padding:7px 7px 0}
 .product-name{font-size:13px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
 .product-desc{color:#94a3b8;font-size:11px;line-height:1.5;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32px}
@@ -45,10 +46,13 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 .remove-btn{background:#ef444420;border:1px solid #ef444450;color:#fb7185;padding:4px 10px;border-radius:8px;cursor:pointer}
 .checkout-btn{width:100%;padding:14px;background:linear-gradient(90deg,#22c55e,#16a34a);border:none;border-radius:12px;font-weight:800;margin-top:18px;cursor:pointer;color:white;font-size:15px}
 .cart-notes{background:#fef3c7;border:1.5px solid #fbbf24;padding:16px;margin-top:18px;border-radius:12px;color:#451a03;font-size:13px;line-height:1.6}
-.detail-main{width:100%;aspect-ratio:1/1;background:#fff;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.detail-main img{width:100%;height:100%;object-fit:contain;padding:10px}
-.detail-thumbs{display:flex;gap:8px;margin-top:10px}
-.detail-thumbs img{width:68px;height:68px;background:#fff;border-radius:10px;object-fit:contain;padding:5px;cursor:pointer;border:2px solid transparent}
+.detail-main{width:100%;aspect-ratio:1/1;background:#fff;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;touch-action:pan-y}
+.detail-main img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform 0.2s}
+.detail-main img.zoomed{transform:scale(2);cursor:zoom-out}
+.gallery-counter{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.7);color:#fff;font-size:12px;padding:4px 10px;border-radius:12px;font-weight:700}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.6);color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
+.detail-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.detail-thumbs img{width:68px;height:68px;background:#fff;border-radius:10px;object-fit:contain;padding:5px;cursor:pointer;border:2px solid transparent;flex-shrink:0}
 .detail-thumbs img.active{border-color:#38bdf8}
 .pag-btn{padding:9px 13px;border-radius:10px;cursor:pointer;font-weight:700;background:#1e293b;color:white;border:1px solid #334155}
 .pag-btn.active{background:#38bdf8;color:#020617;border-color:#38bdf8}
@@ -56,7 +60,6 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 </style>
 </head>
 <body>
-<!-- SITE LOCK - SAYUMIN TECH -->
 <div id="siteLock" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#020617;z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;text-align:center">
   <div style="font-size:40px">⚡</div>
   <h1 style="color:#38bdf8;font-size:28px;margin:10px 0">SAYUMIN TECH</h1>
@@ -79,7 +82,6 @@ if(localStorage.getItem('sayumin_unlocked')==='yes'){
   document.getElementById('siteLock').style.display='none';
 }
 </script>
-<!-- SITE LOCK END --> 
 <div class="header">
 <div class="logo" onclick="showSection('shop')">⚡ SAYUMIN TECH</div>
 <input type="text" id="searchInput" class="search-box" placeholder="Search product / board no..." oninput="filterAll()">
@@ -142,6 +144,7 @@ var categories=["All","Repair Components (IC, MOSFET)","Repair Accessories","Too
 var CAT_ORDER=["Repair Components (IC, MOSFET)","Repair Accessories","Tools","Chemical (Alcohol, Clear)","Electronic Devices","Battery / Keyboard / Charger","BIOS / Schematic / BoardView","Software"];
 var products=[];var downloads=[];var cart=[];var currentCategory="All";
 var currentPage=1; var itemsPerPage=60; var filteredProducts=[]; var filteredDownloads=[]; var currentDownloadPage=1;
+var currentGallery=[]; var currentGalleryIndex=0;
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 function showSection(s){document.getElementById('shopSection').style.display=s==='shop'?'block':'none';document.getElementById('downloadsSection').style.display=s==='downloads'?'block':'none';window.scrollTo({top:0,behavior:'smooth'});filterAll();}
 function loadCategories(){var h="";for(var i=0;i<categories.length;i++){var c=categories[i];h+='<button class="cat-btn '+(c===currentCategory?'active':'')+'" onclick="selectCategory(\''+c+'\')">'+c+'</button>';}document.getElementById('categoryList').innerHTML=h;}
@@ -163,8 +166,9 @@ function renderProducts(arr){
     var stock=p.stock?'● In Stock':'● Out of Stock';
     var stockColor=p.stock?'#4ade80':'#fb7185';
     var btn=p.stock?'<button class="add-to-cart-btn" onclick="event.stopPropagation();addToCart('+p.id+')">Add 🛒</button>':'<button class="request-stock-btn" onclick="event.stopPropagation();requestStock('+p.id+')">Ask Stock</button>';
+    var count=(p.images&&p.images.length>1)?'<span class="photo-count">📸 '+p.images.length+'</span>':'';
     var imgC=(p.img&&p.img!=="")?'<img src="'+p.img+'" loading="lazy" onerror="this.parentElement.innerHTML=\'📦\'">':'<span style="font-size:24px">📦</span>';
-    html+='<div class="product-card" onclick="openProduct('+p.id+')"><div class="product-img">'+imgC+'</div><div class="product-info"><div class="product-name">'+p.name+'</div><div class="product-desc">'+(p.desc||'100% Tested Original Quality.')+'</div><div style="color:'+stockColor+';font-size:11px;font-weight:600;margin-top:2px">'+stock+'</div></div><div style="padding:7px"><div class="product-price">Rs '+p.price+'</div><div style="margin-top:5px">'+btn+'</div></div></div>';
+    html+='<div class="product-card" onclick="openProduct('+p.id+')"><div class="product-img">'+imgC+count+'</div><div class="product-info"><div class="product-name">'+p.name+'</div><div class="product-desc">'+(p.desc||'100% Tested Original Quality.')+'</div><div style="color:'+stockColor+';font-size:11px;font-weight:600;margin-top:2px">'+stock+'</div></div><div style="padding:7px"><div class="product-price">Rs '+p.price+'</div><div style="margin-top:5px">'+btn+'</div></div></div>';
   }
   list.innerHTML=html;
 }
@@ -198,14 +202,39 @@ function goToPage(p){currentPage=p;renderProductsPage();window.scrollTo({top:350
 function goToDownloadPage(p){currentDownloadPage=p;renderDownloadsPage();window.scrollTo({top:350,behavior:'smooth'});}
 function openProduct(id){var p=null;for(var i=0;i<products.length;i++)if(products[i].id===id)p=products[i];if(!p)return;showDetail(p,'shop');}
 function openDownload(id){var d=null;for(var i=0;i<downloads.length;i++)if(downloads[i].id===id)d=downloads[i];if(!d)return;showDetail(d,'download');}
+// --- AliExpress Gallery ---
+function setGalleryImage(idx){
+  if(!currentGallery.length) return;
+  if(idx<0) idx=currentGallery.length-1;
+  if(idx>=currentGallery.length) idx=0;
+  currentGalleryIndex=idx;
+  var main=document.getElementById('mainImg');
+  if(main){ main.src=currentGallery[idx]; main.classList.remove('zoomed'); }
+  var counter=document.getElementById('galleryCounter');
+  if(counter) counter.textContent=(idx+1)+' / '+currentGallery.length;
+  var thumbs=document.querySelectorAll('.detail-thumbs img');
+  for(var k=0;k<thumbs.length;k++){ thumbs[k].classList.toggle('active', k===idx); }
+}
+function toggleZoom(el){ el.classList.toggle('zoomed'); }
 function showDetail(p,type){
   var imgs=p.images&&p.images.length?p.images:[p.img];
-  var thumbs="";for(var j=0;j<imgs.length;j++){thumbs+='<img src="'+imgs[j]+'" class="'+(j===0?'active':'')+'" onclick="document.getElementById(\'mainImg\').src=this.src;var t=this.parentElement.querySelectorAll(\'img\');for(var k=0;k<t.length;k++)t[k].classList.remove(\'active\');this.classList.add(\'active\')" onerror="this.style.display=\'none\'">';}
+  imgs=imgs.filter(function(x){return x && x!==''});
+  if(imgs.length===0) imgs=[''];
+  currentGallery=imgs; currentGalleryIndex=0;
+  var thumbs="";for(var j=0;j<imgs.length;j++){thumbs+='<img src="'+imgs[j]+'" class="'+(j===0?'active':'')+'" onclick="setGalleryImage('+j+')" onerror="this.style.display=\'none\'">';}
   var mainImg=imgs[0]||'';
+  var arrows=imgs.length>1?'<button class="gallery-arrow" style="left:10px" onclick="event.stopPropagation();setGalleryImage(currentGalleryIndex-1)">‹</button><button class="gallery-arrow" style="right:10px" onclick="event.stopPropagation();setGalleryImage(currentGalleryIndex+1)">›</button>':'';
   var btnHtml=type==='shop'?(p.stock?'<button onclick="addToCart('+p.id+');closeDetail()" style="width:100%;padding:13px;background:linear-gradient(90deg,#38bdf8,#6366f1);border:none;color:white;border-radius:12px;font-weight:800;margin-top:14px;cursor:pointer">Add to Cart 🛒</button>':'<button onclick="requestStock('+p.id+')" style="width:100%;padding:13px;background:#1e293b;color:#fbbf24;border:1px solid #f59e0b;border-radius:12px;font-weight:700;margin-top:14px;cursor:pointer">Request Stock 💬</button>'):(p.price===0?'<a href="'+p.file+'" download style="display:block;text-align:center;text-decoration:none;padding:13px;background:linear-gradient(90deg,#38bdf8,#6366f1);border-radius:12px;color:white;font-weight:800;margin-top:14px">⬇️ Download FREE 💻</a>':'<button onclick="requestDownload('+p.id+')" style="width:100%;padding:13px;background:linear-gradient(90deg,#22c55e,#16a34a);border:none;color:white;border-radius:12px;font-weight:800;margin-top:14px;cursor:pointer">Buy via WhatsApp - Rs '+p.price+' 💬</button>');
   var priceTxt=p.price===0?'FREE':'Rs '+p.price;
-  document.getElementById('detailContent').innerHTML='<div style="text-align:right"><button onclick="closeDetail()" style="background:#ef4444;border:none;color:white;padding:6px 12px;border-radius:8px;cursor:pointer">X</button></div><div class="detail-main"><img id="mainImg" src="'+mainImg+'" onerror="this.parentElement.innerHTML=\'📦\'"></div><div class="detail-thumbs">'+thumbs+'</div><h3 style="margin:14px 0 4px">'+p.name+'</h3><div style="color:#94a3b8;font-size:12px">'+(p.category||'')+' • Board: '+(p.board||'')+'</div><div style="color:#38bdf8;font-weight:800;font-size:19px;margin:8px 0">'+priceTxt+'</div><div style="color:#4ade80;font-size:12px;font-weight:600">● '+(type==='download'?'Digital File - Instant':'In Stock - Islandwide Courier')+'</div><p style="color:#cbd5e1;font-size:13px;line-height:1.7;margin-top:12px;background:#0f172a;padding:12px;border-radius:12px;border:1px solid #1e293b">'+(p.desc||'100% Tested Original Quality. Islandwide Courier Available. No COD.')+'</p>'+btnHtml+'<button onclick="openWhatsAppRepair()" style="width:100%;padding:11px;background:transparent;border:1px solid #334155;color:#94a3b8;border-radius:10px;cursor:pointer;margin-top:10px">Ask on WhatsApp 💬</button>';
+  var stockTxt=type==='download'?'Digital File - Instant':(p.stock?'● In Stock - Islandwide Courier':'● Out of Stock - Ask on WhatsApp');
+  var stockCol=type==='download'?'#4ade80':(p.stock?'#4ade80':'#fb7185');
+  document.getElementById('detailContent').innerHTML='<div style="text-align:right"><button onclick="closeDetail()" style="background:#ef4444;border:none;color:white;padding:6px 12px;border-radius:8px;cursor:pointer">X</button></div><div class="detail-main" id="galleryMain"><img id="mainImg" src="'+mainImg+'" onclick="toggleZoom(this)" onerror="this.parentElement.innerHTML=\'📦\'">'+arrows+'<div class="gallery-counter" id="galleryCounter">1 / '+imgs.length+'</div></div><div class="detail-thumbs">'+thumbs+'</div><p style="color:#94a3b8;font-size:11px;margin-top:6px;text-align:center">👆 Photo එක උඩ Tap කරලා Zoom කරන්න • Swipe / Arrow වලින් මාරු කරන්න</p><h3 style="margin:14px 0 4px">'+p.name+'</h3><div style="color:#94a3b8;font-size:12px">'+(p.category||'')+' • Board: '+(p.board||'')+'</div><div style="color:#38bdf8;font-weight:800;font-size:19px;margin:8px 0">'+priceTxt+'</div><div style="color:'+stockCol+';font-size:12px;font-weight:600">'+stockTxt+'</div><p style="color:#cbd5e1;font-size:13px;line-height:1.7;margin-top:12px;background:#0f172a;padding:12px;border-radius:12px;border:1px solid #1e293b">'+(p.desc||'100% Tested Original Quality. Islandwide Courier Available. No COD.')+'</p>'+btnHtml+'<button onclick="openWhatsAppRepair()" style="width:100%;padding:11px;background:transparent;border:1px solid #334155;color:#94a3b8;border-radius:10px;cursor:pointer;margin-top:10px">Ask on WhatsApp 💬</button>';
   document.getElementById('detailModal').style.display='flex';
+  // Swipe support
+  var gm=document.getElementById('galleryMain');
+  var startX=0;
+  gm.addEventListener('touchstart',function(e){ startX=e.touches[0].clientX; },{passive:true});
+  gm.addEventListener('touchend',function(e){ var dx=e.changedTouches[0].clientX-startX; if(dx<-50) setGalleryImage(currentGalleryIndex+1); if(dx>50) setGalleryImage(currentGalleryIndex-1); },{passive:true});
 }
 function closeDetail(){document.getElementById('detailModal').style.display='none';}
 function requestDownload(id){var d=null;for(var i=0;i<downloads.length;i++)if(downloads[i].id===id)d=downloads[i];var msg='SAYUMIN TECH - File Request%0A%0A• Board: '+d.board+'%0A• File: '+d.name+'%0A• Type: '+(d.type||d.category)+' %0A• Price: '+(d.price===0?'FREE':'Rs '+d.price)+'%0A%0APls send file?';window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+msg,'_blank');}
