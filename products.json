@@ -30,21 +30,5 @@
     "stock": true,
     "board": "",
     "desc": "High Quality Laptop Keyboard Replacement. Easy Fitting. 1 Month Checking Warranty."
-  },
-  {
-    "id": 3,
-    "name": "Laptop Battery 6-Cell",
-    "price": 8500,
-    "category": "Battery / Keyboard / Charger",
-    "img": "images/battery.jpg",
-    "images": [
-      "images/battery.jpg",
-      "images/battery-2.jpg",
-      "images/battery-3.jpg",
-      "images/battery-4.jpg"
-    ],
-    "stock": true,
-    "board": "",
-    "desc": "Original Quality 6-Cell Laptop Battery. Long Backup. 3 Months Warranty. 100% Tested."
   }
 ]
