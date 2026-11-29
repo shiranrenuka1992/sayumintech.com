@@ -1,22 +1,6 @@
 [
   {
     "id": 1,
-    "name": "Laptop Cooling Pad",
-    "price": 2200,
-    "category": "Repair Accessories",
-    "img": "images/pads.jpg",
-    "images": [
-      "images/pads.jpg",
-      "images/pads-2.jpg",
-      "images/pads-3.jpg",
-      "images/pads-4.jpg"
-    ],
-    "stock": true,
-    "board": "",
-    "desc": "Premium Quality Laptop Cooling Pad - USB Powered. Keep Your Laptop Cool. Islandwide Courier Available."
-  },
-  {
-    "id": 2,
     "name": "USB-C Hub",
     "price": 3500,
     "category": "Repair Accessories",
@@ -32,7 +16,7 @@
     "desc": "4-In-1 USB-C Hub with HDMI. High Speed Data Transfer. 100% Tested Original Quality."
   },
   {
-    "id": 3,
+    "id": 2,
     "name": "Laptop Keyboard",
     "price": 2500,
     "category": "Battery / Keyboard / Charger",
@@ -48,7 +32,7 @@
     "desc": "High Quality Laptop Keyboard Replacement. Easy Fitting. 1 Month Checking Warranty."
   },
   {
-    "id": 4,
+    "id": 3,
     "name": "Laptop Battery 6-Cell",
     "price": 8500,
     "category": "Battery / Keyboard / Charger",
@@ -64,7 +48,7 @@
     "desc": "Original Quality 6-Cell Laptop Battery. Long Backup. 3 Months Warranty. 100% Tested."
   },
   {
-    "id": 5,
+    "id": 4,
     "name": "65W Laptop Charger",
     "price": 3200,
     "category": "Battery / Keyboard / Charger",
@@ -80,7 +64,7 @@
     "desc": "65W Original Laptop Charger. Fast Charging. Safe & Tested. Islandwide Courier Available."
   },
   {
-    "id": 6,
+    "id": 5,
     "name": "tps51125 ",
     "price": 3200,
     "category": "Repair Components (IC, MOSFET)",
@@ -96,7 +80,7 @@
     "desc": "65W Original Laptop Charger. Fast Charging. Safe & Tested. Islandwide Courier Available."
   },
   {
-    "id": 7,
+    "id": 6,
     "name": "TPS51212",
     "price": 400,
     "category": "Laptop Repair Components",
@@ -109,7 +93,7 @@
     ]
   },
   {
-    "id": 8,
+    "id": 7,
     "name": "AON6112",
     "price": 400,
     "category": "Repair Components (IC, MOSFET)",
@@ -122,7 +106,7 @@
     ]
   },
   {
-    "id": 9,
+    "id": 8,
     "name": "6580",
     "price": 450,
     "category": "Repair Components (IC, MOSFET)",
@@ -135,7 +119,7 @@
     ]
   },
   {
-    "id": 1795887524087,
+    "id": 9,
     "name": "6112",
     "price": 450,
     "category": "Repair Components (IC, MOSFET)",
@@ -148,7 +132,7 @@
     ]
   },
   {
-    "id": 1795887606175,
+    "id": 10,
     "name": "6580",
     "price": 450,
     "category": "Repair Components (IC, MOSFET)",
