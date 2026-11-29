@@ -91,18 +91,5 @@
     "images": [
       "NO"
     ]
-  },
-  {
-    "id": 7,
-    "name": "AON6112",
-    "price": 400,
-    "category": "Repair Components (IC, MOSFET)",
-    "img": "NO",
-    "board": "",
-    "desc": "RG4TYT4Y4TY4Y4YU46Y52356Y25645 4T356325 4T534T54 4T 34T534 T Q3R5",
-    "stock": true,
-    "images": [
-      "NO"
-    ]
   }
 ]
