@@ -63,7 +63,11 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <option value="true">✅ In Stock - තියෙනවා</option>
 <option value="false">❌ Out of Stock - ඉවරයි</option>
 </select>
-<input id="img" placeholder="Photo - images/tps.jpg">
+<label style="color:#00c853;font-size:14px;font-weight:bold">📸 Photos - AliExpress වගේ 4ක් දාන්න පුළුවන්:</label>
+<input id="img" placeholder="Photo 1 - Main Photo - images/tps.jpg">
+<input id="img2" placeholder="Photo 2 - අමතර Photo (නැත්තම් හිස්ව තියන්න)">
+<input id="img3" placeholder="Photo 3 - අමතර Photo (නැත්තම් හිස්ව තියන්න)">
+<input id="img4" placeholder="Photo 4 - අමතර Photo (නැත්තම් හිස්ව තියන්න)">
 <input id="file" placeholder="Download File Link - Downloads වලට විතරයි">
 <input id="board" placeholder="Board No - DA0X8QMB8E0">
 <textarea id="desc" placeholder="Description"></textarea>
@@ -104,11 +108,12 @@ function searchGoogle(){ var n = document.getElementById('name').value; if(!n){ 
 function searchGoogleImage(){ var n = document.getElementById('name').value; if(!n){ alert('මුලින්ම Name එක ගහපන් බං!'); return; } window.open('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(n), '_blank'); }
 async function addItem(){
   let arr = data[mode];
-  let item = { id: arr.length+1, name: document.getElementById('name').value, price: Number(document.getElementById('price').value), category: document.getElementById('category').value, img: document.getElementById('img').value, board: document.getElementById('board').value, desc: document.getElementById('desc').value, stock: document.getElementById('stockSelect').value === 'true' };
+  let imgs = [document.getElementById('img').value, document.getElementById('img2').value, document.getElementById('img3').value, document.getElementById('img4').value].filter(x=>x.trim()!=='');
+  let item = { id: arr.length+1, name: document.getElementById('name').value, price: Number(document.getElementById('price').value), category: document.getElementById('category').value, img: imgs[0]||'', images: imgs, board: document.getElementById('board').value, desc: document.getElementById('desc').value, stock: document.getElementById('stockSelect').value === 'true' };
   if(mode=='downloads') item.file = document.getElementById('file').value;
   if(!item.name || !item.price){ alert('Nameයි Price එකයි දාපන් බං!'); return; }
   arr.push(item); save();
-  document.getElementById('name').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value='';
+  document.getElementById('name').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value=''; document.getElementById('img').value=''; document.getElementById('img2').value=''; document.getElementById('img3').value=''; document.getElementById('img4').value='';
   showList(); await autoSync(); alert('වැටුනා බං! ✅');
 }
 function toggleStock(i){ data[mode][i].stock = !data[mode][i].stock; save(); showList(); autoSync(); }
@@ -117,7 +122,7 @@ function showList(){
   document.getElementById('list').innerHTML = arr.map((p,i)=>`
     <div class="card">
       <img src="${p.img}" onerror="this.src='https://via.placeholder.com/60'">
-      <div style="flex:1"><b>${p.id}. ${p.name}</b><br>Rs.${p.price} - ${p.category}<br><span style="color:${p.stock?'#00ff00':'#ff5252'}">${p.stock?'✅ In Stock':'❌ Out of Stock'}</span></div>
+      <div style="flex:1"><b>${p.id}. ${p.name}</b><br>Rs.${p.price} - ${p.category}<br>📸 Photos: ${(p.images||[p.img]).length} | <span style="color:${p.stock?'#00ff00':'#ff5252'}">${p.stock?'✅ In Stock':'❌ Out of Stock'}</span></div>
       <button class="stockBtn ${p.stock?'inS':'outS'}" onclick="toggleStock(${i})">${p.stock?'In Stock':'Out of Stock'}</button>
       <button onclick="del(${i})" style="background:red;color:#fff;border:none;padding:8px 12px;border-radius:8px">X</button>
     </div>`).join('') || 'තවම මොකුත් නෑ බං';
@@ -127,7 +132,7 @@ function updateCopyBox(){ document.getElementById('copyBox').value = JSON.string
 function del(i){ data[mode].splice(i,1); data[mode].forEach((p,idx)=>p.id=idx+1); save(); showList(); autoSync(); }
 function downloadJSON(){ let blob = new Blob([JSON.stringify(data[mode], null, 2)], {type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=mode+'.json'; a.click(); }
 async function loadOld(){
-  try{ let res = await fetch(mode+'.json'); let j = await res.json(); j.forEach(x=>{ if(x.stock===undefined) x.stock=true; }); data[mode]=j; save(); showList(); alert('පරණ ටික Load වුනා බං! ✅'); }
+  try{ let res = await fetch(mode+'.json'); let j = await res.json(); j.forEach(x=>{ if(x.stock===undefined) x.stock=true; if(!x.images) x.images=[x.img]; }); data[mode]=j; save(); showList(); alert('පරණ ටික Load වුනා බං! ✅'); }
   catch(e){ alert('Load වුනේ නෑ බං!'); }
 }
 async function autoSync(){
