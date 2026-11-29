@@ -75,6 +75,8 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <input id="img4" placeholder="Photo 4">
 <input id="file" placeholder="Download File Link - Downloads Only">
 <input id="board" placeholder="Board No - DA0X8QMB8E0">
+<input id="datasheet" placeholder="Datasheet PDF Link">
+<button class="btn3 btn" style="margin-top:6px;background:#ff9800" onclick="searchDatasheet()">Find Datasheet</button>
 <textarea id="desc" placeholder="Description - English Only"></textarea>
 <button class="btn" id="addBtn" onclick="addItem()">+ ADD - Auto Sync to GitHub</button>
 <button class="btn btn2" onclick="downloadJSON()">Download <span id="dlText">products.json</span> Backup</button>
@@ -119,13 +121,14 @@ function switchMode(m){ cancelEdit(); mode=m; document.getElementById('btnP').cl
 function save(){ localStorage.setItem('products', JSON.stringify(data.products)); localStorage.setItem('downloads', JSON.stringify(data.downloads)); updateCopyBox(); }
 function searchGoogle(){ var n=document.getElementById('name').value; if(!n){alert('Enter Name First!');return;} window.open('https://www.google.com/search?q='+encodeURIComponent(n),'_blank'); }
 function searchGoogleImage(){ var n=document.getElementById('name').value; if(!n){alert('Enter Name First!');return;} window.open('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(n),'_blank'); }
-function clearForm(){ document.getElementById('name').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value=''; document.getElementById('img').value=''; document.getElementById('img2').value=''; document.getElementById('img3').value=''; document.getElementById('img4').value=''; }
+function searchDatasheet(){ var n=document.getElementById('name').value; if(!n){alert('Enter IC Name First!');return;} window.open('https://www.google.com/search?q='+encodeURIComponent(n+' datasheet pdf'),'_blank'); }
+function clearForm(){ document.getElementById('name').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value=''; document.getElementById('datasheet').value=''; document.getElementById('img').value=''; document.getElementById('img2').value=''; document.getElementById('img3').value=''; document.getElementById('img4').value=''; }
 function cancelEdit(){ editIndex=-1; document.getElementById('editStatus').style.display='none'; document.getElementById('addBtn').innerText='+ ADD - Auto Sync to GitHub'; document.getElementById('addBtn').style.background='#00c853'; clearForm(); }
-function editItem(i){ let p=data[mode][i]; if(!p) return; editIndex=i; document.getElementById('name').value=p.name||''; document.getElementById('price').value=p.price||''; document.getElementById('category').value=p.category||'Repair Components (IC, MOSFET)'; document.getElementById('stockSelect').value=p.stock?'true':'false'; let imgs=p.images||[p.img]; document.getElementById('img').value=imgs[0]||''; document.getElementById('img2').value=imgs[1]||''; document.getElementById('img3').value=imgs[2]||''; document.getElementById('img4').value=imgs[3]||''; document.getElementById('file').value=p.file||''; document.getElementById('board').value=p.board||''; document.getElementById('desc').value=p.desc||''; document.getElementById('editName').innerText=p.name; document.getElementById('editStatus').style.display='block'; document.getElementById('addBtn').innerText='UPDATE - Save Edit'; document.getElementById('addBtn').style.background='#38bdf8'; window.scrollTo({top:0,behavior:'smooth'}); }
+function editItem(i){ let p=data[mode][i]; if(!p) return; editIndex=i; document.getElementById('name').value=p.name||''; document.getElementById('price').value=p.price||''; document.getElementById('category').value=p.category||'Repair Components (IC, MOSFET)'; document.getElementById('stockSelect').value=p.stock?'true':'false'; let imgs=p.images||[p.img]; document.getElementById('img').value=imgs[0]||''; document.getElementById('img2').value=imgs[1]||''; document.getElementById('img3').value=imgs[2]||''; document.getElementById('img4').value=imgs[3]||''; document.getElementById('file').value=p.file||''; document.getElementById('board').value=p.board||''; document.getElementById('datasheet').value=p.datasheet||''; document.getElementById('desc').value=p.desc||''; document.getElementById('editName').innerText=p.name; document.getElementById('editStatus').style.display='block'; document.getElementById('addBtn').innerText='UPDATE - Save Edit'; document.getElementById('addBtn').style.background='#38bdf8'; window.scrollTo({top:0,behavior:'smooth'}); }
 async function addItem(){
   let arr=data[mode];
   let imgs=[document.getElementById('img').value,document.getElementById('img2').value,document.getElementById('img3').value,document.getElementById('img4').value].filter(x=>x.trim()!=='');
-  let item={id:editIndex>=0?arr[editIndex].id:arr.length+1,name:document.getElementById('name').value,price:Number(document.getElementById('price').value),category:document.getElementById('category').value,img:imgs[0]||'',images:imgs,board:document.getElementById('board').value,desc:document.getElementById('desc').value,stock:document.getElementById('stockSelect').value==='true'};
+  let item={id:editIndex>=0?arr[editIndex].id:arr.length+1,name:document.getElementById('name').value,price:Number(document.getElementById('price').value),category:document.getElementById('category').value,img:imgs[0]||'',images:imgs,board:document.getElementById('board').value,datasheet:document.getElementById('datasheet').value,desc:document.getElementById('desc').value,stock:document.getElementById('stockSelect').value==='true'};
   if(mode=='downloads') item.file=document.getElementById('file').value;
   if(!item.name||!item.price){alert('Enter Name and Price!');return;}
   if(editIndex>=0){ arr[editIndex]=item; } else { arr.push(item); }
@@ -143,7 +146,7 @@ function showList(){
   document.getElementById('list').innerHTML = arr.map((p,i)=>`
     <div class="card">
       <img src="${p.img||''}" onerror="this.src='https://via.placeholder.com/60'">
-      <div style="flex:1"><b>${p.id}. ${p.name||''}</b><br>Rs.${p.price} - ${p.category||''}<br>Photos: ${(p.images||[p.img]).length} | <span style="color:${p.stock?'#00ff00':'#ff5252'}">${p.stock?'In Stock':'Out of Stock'}</span></div>
+      <div style="flex:1"><b>${p.id}. ${p.name||''}</b><br>Rs.${p.price} - ${p.category||''}<br>Photos: ${(p.images||[p.img]).length} | <span style="color:${p.stock?'#00ff00':'#ff5252'}">${p.stock?'In Stock':'Out of Stock'}</span>${p.datasheet?'<br><span style="color:#ff9800">Datasheet: Yes</span>':''}</div>
       <button class="stockBtn ${p.stock?'inS':'outS'}" onclick="toggleStock(${i})">${p.stock?'In Stock':'Out of Stock'}</button>
       <button class="editBtn" onclick="editItem(${i})">Edit</button>
       <button class="delBtn" onclick="del(${i})">Delete</button>
