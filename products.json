@@ -14,21 +14,5 @@
     "stock": true,
     "board": "",
     "desc": "4-In-1 USB-C Hub with HDMI. High Speed Data Transfer. 100% Tested Original Quality."
-  },
-  {
-    "id": 2,
-    "name": "Laptop Keyboard",
-    "price": 2500,
-    "category": "Battery / Keyboard / Charger",
-    "img": "images/key.jpg",
-    "images": [
-      "images/key.jpg",
-      "images/key-2.jpg",
-      "images/key-3.jpg",
-      "images/key-4.jpg"
-    ],
-    "stock": true,
-    "board": "",
-    "desc": "High Quality Laptop Keyboard Replacement. Easy Fitting. 1 Month Checking Warranty."
   }
 ]
