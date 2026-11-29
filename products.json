@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": 1,
+    "name": "TPS51125",
+    "price": 500,
+    "category": "Repair Components (IC, MOSFET)",
+    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1795952776714-TPS51125.jpg",
+    "images": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1795952776714-TPS51125.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1795952781115-tps51125b.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1795952784480-tps51125c.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1795952788452-tps51225.jpg"
+    ],
+    "board": "",
+    "datasheet": "https://www.alldatasheet.com/datasheet-pdf/pdf/209845/TI/TPS51125.html",
+    "desc": "GOOD QULATY AND LAPTOP 3V5V REGULETAR IC",
+    "stock": true
+  }
+]
