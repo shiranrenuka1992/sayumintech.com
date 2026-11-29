@@ -130,18 +130,5 @@
     "images": [
       "https://via.placeholder.com/400x300?text=SAYUMIN+TECH"
     ]
-  },
-  {
-    "id": 10,
-    "name": "6580",
-    "price": 450,
-    "category": "Repair Components (IC, MOSFET)",
-    "img": "NO",
-    "board": "",
-    "desc": "YUYU5YU5U5U5U5",
-    "stock": true,
-    "images": [
-      "NO"
-    ]
   }
 ]
