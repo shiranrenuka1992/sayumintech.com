@@ -46,21 +46,5 @@
     "stock": true,
     "board": "",
     "desc": "Original Quality 6-Cell Laptop Battery. Long Backup. 3 Months Warranty. 100% Tested."
-  },
-  {
-    "id": 4,
-    "name": "65W Laptop Charger",
-    "price": 3200,
-    "category": "Battery / Keyboard / Charger",
-    "img": "images/charger.jpg",
-    "images": [
-      "images/charger.jpg",
-      "images/charger-2.jpg",
-      "images/charger-3.jpg",
-      "images/charger-4.jpg"
-    ],
-    "stock": true,
-    "board": "",
-    "desc": "65W Original Laptop Charger. Fast Charging. Safe & Tested. Islandwide Courier Available."
   }
 ]
