@@ -7,7 +7,7 @@
 <meta name="description" content="SAYUMIN TECH Matara - Laptop IC, ECU Board Repair IC MOSFET IGBT, Vehicle Meter Display, Schematic BoardView BIOS Download by Board Number. Islandwide Courier Sri Lanka.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/logo.png">
-<link rel="apple-touch-icon" href="images/logo.png">  
+<link rel="apple-touch-icon" href="images/logo.png">
 <meta name="theme-color" content="#020617">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -264,13 +264,29 @@ async function checkoutWhatsApp(){
    var itTot=cart[i].price*cart[i].qty;
    total+=itTot;
    lines.push('• '+cart[i].name+' x'+cart[i].qty+' - Rs '+itTot);
+   if(cart[i].img){
+     var photoUrl = cart[i].img;
+     if(photoUrl.indexOf('http') !== 0){ photoUrl = location.origin + '/' + photoUrl; }
+     lines.push('  📸 Photo: '+photoUrl);
+   }
  }
  lines.push('');
  lines.push('💰 Total: Rs '+total);
  lines.push('');
+ lines.push('🙏 *කරුණාකර මෙය කියවන්න!*');
+ lines.push('* මුදල් ගෙවීම තහවුරු වීමෙන් පසුව පමණක් Item එක Courier ආයතනය වෙත භාර දෙනු ලැබේ.');
+ lines.push('* 4.30 p.m පසුව ලැබෙන ඕඩරය එදිනම Courier කිරීම අපසු බැවින් පසු දින Courier කරනු ලැබේ.');
+ lines.push('* ඔබගේ Item එකට අදාල Tracking අංකය ඔබගේ WhatsApp අංකයට අප විසින් එවනු ලැබේ.');
+ lines.push('* අප Prompt XP Courier සේවය භාවිතා කරයි, ඔබට පහසු නම් වෙනත් සේවාවක් මගින් එවිය හැකිය.');
+ lines.push('* ඔබ විසින් Courier මුදල ගෙවිය යුතුය.');
+ lines.push('* COD පහසුකම නොමැත.');
+ lines.push('* Digital (BIOS / Schematic) WhatsApp / Email මගින් එවනු ලැබේ.');
+ lines.push('* කරුණාකර Slip එක පැහැදිලිව එවන්න.');
+ lines.push('');
  lines.push('📸 Slip Photo එක මේ Message එකත් එක්ක එවනවා 👇');
  var message=lines.join('\n');
- if(navigator.canShare && navigator.canShare({files:[slipFile]})){
+ var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints>0 && window.innerWidth<900);
+ if(isMobile && navigator.canShare && navigator.canShare({files:[slipFile]})){
    try{ await navigator.share({title:'SAYUMIN TECH - New Order', text:message, files:[slipFile]}); return; }
    catch(e){ if(e.name==='AbortError') return; }
  }
