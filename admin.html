@@ -37,7 +37,7 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <p id="passErr" style="color:#ff5252;display:none">Wrong Password!</p>
 </div>
 <div id="main" style="display:none">
-<h2>SayuminTech Admin - Laptop + Vehicle ECU + Display</h2>
+<h2>SayuminTech Admin - Laptop IC + ECU Board Repair + Meter Display</h2>
 <input id="tokenInput" placeholder="GitHub Token - For Auto Sync" style="background:#222;color:#fff">
 <button class="btn btn3" style="margin-top:2px" onclick="saveToken()">Save Token</button>
 <button class="btn" style="background:#333;margin-top:6px" onclick="testToken()">Test Token</button>
@@ -49,7 +49,7 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 </div>
 <p id="modeText">Now Editing: products.json</p>
 <p id="editStatus" style="color:#38bdf8;font-weight:bold;display:none">Editing: <span id="editName"></span> - <button onclick="cancelEdit()" style="background:#333;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer">Cancel X</button></p>
-<input id="name" placeholder="Name - Ex: tps51125 / Dell 3520 BIOS / IRFZ44N ECU MOSFET">
+<input id="name" placeholder="Name - Ex: tps51125 / Dell 3520 BIOS / IRFZ44N ECU MOSFET / Meter Display">
 <div style="display:flex;gap:8px">
 <button class="btn3 btn" style="margin-top:6px" onclick="searchGoogle()">Search Google</button>
 <button class="btn3 btn" style="margin-top:6px;background:#333" onclick="pickPCPhoto('img')">Search Photo - PC 📁</button>
@@ -58,8 +58,8 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <label style="color:#aaa;font-size:14px">Category:</label>
 <select id="category">
 <option>Repair Components (IC, MOSFET)</option>
-<option>Vehicle ECU IC / MOSFET / IGBT</option>
-<option>Screen / Display</option>
+<option>ECU Board Repair (IC / MOSFET / IGBT)</option>
+<option>Meter Display (Vehicle Cluster)</option>
 <option>Repair Accessories</option>
 <option>Tools</option>
 <option>Chemical (Cleaner, Flux, Soldering)</option>
