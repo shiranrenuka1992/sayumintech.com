@@ -260,7 +260,18 @@ async function checkoutWhatsApp(){
  lines.push('📍 Address: '+addr);
  lines.push('');
  var total=0;
- for(var i=0;i<cart.length;i++){var itTot=cart[i].price*cart[i].qty;total+=itTot;lines.push('• '+cart[i].name+' x'+cart[i].qty+' - Rs '+itTot);if(cart[i].img){   var photoUrl = cart[i].img;   if(photoUrl.indexOf('http') !== 0){     photoUrl = location.origin + '/' + photoUrl;   }   lines.push('  📸 Photo: '+photoUrl); }}
+ for(var i=0;i<cart.length;i++){
+   var itTot=cart[i].price*cart[i].qty;
+   total+=itTot;
+   lines.push('• '+cart[i].name+' x'+cart[i].qty+' - Rs '+itTot);
+   if(cart[i].img){
+     var photoUrl = cart[i].img;
+     if(photoUrl.indexOf('http') !== 0){
+       photoUrl = location.origin + '/' + photoUrl;
+     }
+     lines.push('  📸 Photo: '+photoUrl);
+   }
+ }
  lines.push('');
  lines.push('*Total Amount: Rs '+total+'*');
  lines.push('');
@@ -281,7 +292,8 @@ async function checkoutWhatsApp(){
  lines.push('');
  lines.push('📸 *Payment Slip එක පහලින් එවමි*');
  var message=lines.join('\n');
- if(navigator.canShare && navigator.canShare({files:[slipFile]})){
+ var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+ if(isMobile && navigator.canShare && navigator.canShare({files:[slipFile]})){
    try{ await navigator.share({title:'SAYUMIN TECH - New Order', text:message, files:[slipFile]}); return; }
    catch(e){ if(e.name==='AbortError') return; }
  }
