@@ -260,7 +260,7 @@ async function checkoutWhatsApp(){
  lines.push('📍 Address: '+addr);
  lines.push('');
  var total=0;
- for(var i=0;i<cart.length;i++){var itTot=cart[i].price*cart[i].qty;total+=itTot;lines.push('• '+cart[i].name+' x'+cart[i].qty+' - Rs '+itTot);if(cart[i].img){lines.push('  📸 Photo: '+location.origin+'/'+cart[i].img);}}
+ for(var i=0;i<cart.length;i++){var itTot=cart[i].price*cart[i].qty;total+=itTot;lines.push('• '+cart[i].name+' x'+cart[i].qty+' - Rs '+itTot);if(cart[i].img){   var photoUrl = cart[i].img;   if(photoUrl.indexOf('http') !== 0){     photoUrl = location.origin + '/' + photoUrl;   }   lines.push('  📸 Photo: '+photoUrl); }}
  lines.push('');
  lines.push('*Total Amount: Rs '+total+'*');
  lines.push('');
