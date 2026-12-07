@@ -166,11 +166,6 @@ if(localStorage.getItem('sayumin_unlocked')==='yes'){document.getElementById('si
 </label>
 <div id="slipPreview" style="margin-top:8px;text-align:center"></div>
 </div>
-<div id="slipPCMsg" style="display:none;background:#fee2e2;border:1px solid #ef4444;padding:12px;border-radius:10px;margin-top:10px;color:#991b1b;font-size:13px;line-height:1.6;text-align:left">
-<b>📸 Slip එක වෙනම එවන්න!</b><br>
-PC එකෙන් Slip එක මෙතන දාන්න බෑ.<br>
-Checkout කරාට පස්සේ WhatsApp එක Open වුනාම, WhatsApp එකේ <b>📎 Clip Icon</b> එකෙන් Slip Photo එක Select කරලා Send කරන්න!
-</div>
 <div class="cart-notes">
 <h4 style="margin:0 0 10px 0;color:#92400e;font-size:14px;">🙏 කරුණාකර මෙය කියවන්න!</h4>
 <p style="font-size:13px;line-height:1.7">
@@ -202,7 +197,7 @@ var currentPage=1; var itemsPerPage=60; var filteredProducts=[]; var filteredDow
 var currentGallery=[]; var currentGalleryIndex=0;
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 function isMobileDevice(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);}
-function updateSlipUI(){var m=isMobileDevice();var s=document.getElementById('slipSection');var p=document.getElementById('slipPCMsg');if(s) s.style.display=m?'block':'none';if(p) p.style.display=m?'none':'block';}
+function updateSlipUI(){var m=isMobileDevice();var s=document.getElementById('slipSection');if(s) s.style.display=m?'block':'none';}
 window.addEventListener('load',updateSlipUI);
 function showSection(s){document.getElementById('shopSection').style.display=s==='shop'?'block':'none';document.getElementById('downloadsSection').style.display=s==='downloads'?'block':'none';window.scrollTo({top:0,behavior:'smooth'});filterAll();}
 function loadCategories(){var h="";for(var i=0;i<categories.length;i++){var c=categories[i];h+='<button class="cat-btn '+(c===currentCategory?'active':'')+'" onclick="selectCategory(\''+c+'\')">'+c+'</button>';}document.getElementById('categoryList').innerHTML=h;}
@@ -292,13 +287,6 @@ async function checkoutWhatsApp(){
  lines.push('* COD පහසුකම නොමැත.');
  lines.push('* Digital (BIOS / Schematic) WhatsApp / Email මගින් එවනු ලැබේ.');
  lines.push('* කරුණාකර Slip එක පැහැදිලිව එවන්න.');
- lines.push('');
- if(isMobile){
-   lines.push('📸 Slip Photo එක මේ Message එකත් එක්ක එවනවා 👇');
- }
-
-   
- }
  var message=lines.join('\n');
  if(isMobile && slipFile && navigator.canShare && navigator.canShare({files:[slipFile]})){
    try{ await navigator.share({title:'SAYUMIN TECH - New Order', text:message, files:[slipFile]}); return; }
