@@ -295,9 +295,9 @@ async function checkoutWhatsApp(){
  lines.push('');
  if(isMobile){
    lines.push('📸 Slip Photo එක මේ Message එකත් එක්ක එවනවා 👇');
- } else {
-   lines.push('📸 *Slip Photo එක වෙනම එවනවා!*');
-   lines.push('WhatsApp එකේ 📎 Clip Icon එකෙන් Slip එක Select කරලා Send කරනවා!');
+ }
+
+   
  }
  var message=lines.join('\n');
  if(isMobile && slipFile && navigator.canShare && navigator.canShare({files:[slipFile]})){
