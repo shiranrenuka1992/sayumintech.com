@@ -264,31 +264,23 @@ async function checkoutWhatsApp(){
    var itTot=cart[i].price*cart[i].qty;
    total+=itTot;
    lines.push('• '+cart[i].name+' x'+cart[i].qty+' - Rs '+itTot);
-   if(cart[i].img){
-     var photoUrl = cart[i].img;
-     if(photoUrl.indexOf('http') !== 0){
-       photoUrl = location.origin + '/' + photoUrl;
-     }
-     lines.push('  📸 Photo: '+photoUrl);
-   }
  }
- lines.push('🙏 *කරුණාකර මෙය කියවන්න!*');
- lines.push('* මුදල් ගෙවීම තහවුරු වීමෙන් පසුව පමණක් Item එක Courier ආයතනය වෙත භාර දෙනු ලැබේ.');
- lines.push('* 4.30 p.m පසුව ලැබෙන ඕඩරය එදිනම Courier කිරීම අපසු බැවින් පසු දින Courier කරනු ලැබේ.');
- lines.push('* ඔබගේ Item එකට අදාල Tracking අංකය ඔබගේ WhatsApp අංකයට අප විසින් එවනු ලැබේ.');
- lines.push('* අප Prompt XP Courier සේවය භාවිතා කරයි, ඔබට පහසු නම් වෙනත් සේවාවක් මගින් එවිය හැකිය.');
- lines.push('* ඔබ විසින් Courier මුදල ගෙවිය යුතුය.');
- lines.push('* COD පහසුකම නොමැත.');
- lines.push('* Digital (BIOS / Schematic) WhatsApp / Email මගින් එවනු ලැබේ.');
- lines.push('* කරුණාකර Slip එක පැහැදිලිව එවන්න.');
+ lines.push('');
+ lines.push('💰 Total: Rs '+total);
+ lines.push('');
+ lines.push('📸 Slip Photo එක මේ Message එකත් එක්ක එවනවා 👇');
  var message=lines.join('\n');
- var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
- if(isMobile && navigator.canShare && navigator.canShare({files:[slipFile]})){
+ if(navigator.canShare && navigator.canShare({files:[slipFile]})){
    try{ await navigator.share({title:'SAYUMIN TECH - New Order', text:message, files:[slipFile]}); return; }
    catch(e){ if(e.name==='AbortError') return; }
  }
+ try{ await navigator.clipboard.writeText(message); }catch(e){}
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(slipFile);
+ a.download='SAYUMIN-SLIP-'+slipFile.name;
+ document.body.appendChild(a); a.click(); a.remove();
  window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message),'_blank');
- setTimeout(function(){alert('Order එක WhatsApp එකට ගියා! ✅\nදැන් Slip Photo එකත් මේ Chat එකටම Send කරන්න! 📸');},500);
+ setTimeout(function(){alert('Order Message එක Copy වුනා! ✅\nSlip Photo එක Download වුනා! 📸\n\nදැන් WhatsApp එකේ Paste කරලා, Download වුන Slip Photo එකත් Drag කරලා Send කරන්න!');},600);
 }
 window.onclick=function(e){if(e.target==document.getElementById('cartModal'))closeCart();if(e.target==document.getElementById('detailModal'))closeDetail();};
 Promise.all([fetch('products.json?v='+Date.now()).then(r=>r.json()).catch(()=>[]),fetch('downloads.json?v='+Date.now()).then(r=>r.json()).catch(()=>[])]).then(function(res){products=res[0];downloads=res[1];products.sort(function(a,b){return CAT_ORDER.indexOf(a.category)-CAT_ORDER.indexOf(b.category);});loadCategories();filterAll();});
