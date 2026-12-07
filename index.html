@@ -272,25 +272,15 @@ async function checkoutWhatsApp(){
      lines.push('  📸 Photo: '+photoUrl);
    }
  }
- lines.push('');
- lines.push('*Total Amount: Rs '+total+'*');
- lines.push('');
- lines.push('----------------------------');
- lines.push('*Bank Details*');
- lines.push('BOC - Matara - 93857905 - K A U SHEHARA');
- lines.push("People's Bank - Matara Dharmapala Mawatha - 152-2-001-3-0073420 - SHEHARA KANDE ARACHCHIGE USHANI");
- lines.push('----------------------------');
- lines.push('');
  lines.push('🙏 *කරුණාකර මෙය කියවන්න!*');
- lines.push('* මුදල් ගෙවීම තහවුරු කිරීමෙන් පසුව පමණක් පාර්සලය කුරියර් ආයතනය වෙත භාරදීම සිදුකරයි.');
- lines.push('* 4.30 p.m පසු ඇණවුම් කරනු ලබන භාණ්ඩ එදිනම කූරිය කිරීමට අපහසු බැවින් පසුදින කූරිය ආයතනය වෙත භාරදීම සිදුවන බව කරුණාවෙන් සලකන්න.');
- lines.push('* ඔබගේ පාර්සලයට අදාළ ට්‍රැකින් අංකය ඔබගේ WhatsApp අංකයට අප විසින් එවනු ලැබේ.');
- lines.push('* අප සාමාන්‍යයෙන් Prompt XP කුරියර් සේවය භාවිතා කරයි, ඔබට අවශ්‍ය නම් වෙනත් සේවාවන් මගින් එවිය හැකිය.');
- lines.push('* ඔබ විසින් කුරියර් ගාස්තු ගෙවිය යුතුය.');
- lines.push('* COD පහසුකම් සැපයීමට නොහැක.');
- lines.push('* Digital (BIOS / Schematic) ඇණවුම් WhatsApp / Email මගින් එවනු ලැබේ.');
- lines.push('');
- lines.push('📸 *Payment Slip එක පහලින් එවමි*');
+ lines.push('* මුදල් ගෙවීම තහවුරු වීමෙන් පසුව පමණක් Item එක Courier ආයතනය වෙත භාර දෙනු ලැබේ.');
+ lines.push('* 4.30 p.m පසුව ලැබෙන ඕඩරය එදිනම Courier කිරීම නොහැකි බැවින් පසු දින Courier කරනු ලැබේ.');
+ lines.push('* ඔබගේ Item එකට අදාල Tracking අංකය ඔබගේ WhatsApp අංකයට අප විසින් එවනු ලැබේ.');
+ lines.push('* අප සාමාන්‍යයෙන් Prompt XP Courier සේවය භාවිතා කරයි, ඔබට අවශ්‍ය නම් වෙනත් සේවාවක් මගින් එවිය හැකිය.');
+ lines.push('* ඔබ විසින් Courier මුදල ගෙවිය යුතුය.');
+ lines.push('* COD පහසුකම නොමැත.');
+ lines.push('* Digital (BIOS / Schematic) ඕඩරය WhatsApp / Email මගින් එවනු ලැබේ.');
+ lines.push('* කරුණාකර Slip එක පැහැදිලිව එවන්න.');
  var message=lines.join('\n');
  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
  if(isMobile && navigator.canShare && navigator.canShare({files:[slipFile]})){
