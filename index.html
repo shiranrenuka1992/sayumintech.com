@@ -286,22 +286,18 @@ async function checkoutWhatsApp(){
  lines.push('📸 Slip Photo එක මේ Message එකත් එක්ක එවනවා 👇');
  var message=lines.join('\n');
  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+ // PHONE එකේ විතරක් - Slip එක ඉබේම යනවා
  if(isMobile && navigator.canShare && navigator.canShare({files:[slipFile]})){
    try{ await navigator.share({title:'SAYUMIN TECH - New Order', text:message, files:[slipFile]}); return; }
    catch(e){ if(e.name==='AbortError') return; }
  }
+ // PC එකේ - Download වෙන්නේ නෑ! Slip එක දැනටමත් PC එකේ තියෙනවා!
  try{ await navigator.clipboard.writeText(message); }catch(e){}
- if(isMobile){
-   var a=document.createElement('a');
-   a.href=URL.createObjectURL(slipFile);
-   a.download='SAYUMIN-SLIP-'+slipFile.name;
-   document.body.appendChild(a); a.click(); a.remove();
- }
  window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message),'_blank');
  if(isMobile){
-   setTimeout(function(){alert('✅ Message එක ගියා!\n📸 Slip එක Download වුනා!\n\nSlip එක ඉබේම ආවේ නැත්නම්, WhatsApp එකේ 📎 එකෙන් Slip එක Select කරලා Send කරන්න!');},600);
+   setTimeout(function(){alert('✅ Message එක ගියා!\n\nSlip එක ඉබේම ආවේ නැත්නම් WhatsApp එකේ 📎 එකෙන් Slip එක Select කරලා Send කරන්න!');},600);
  } else {
-   setTimeout(function(){alert('✅ Message එක WhatsApp එකට ගියා!\n\nදැන් WhatsApp එකේ 📎 Camera / Clip Icon එකෙන් PC එකේ Slip Photo එක Select කරලා Send කරන්න!');},600);
+   setTimeout(function(){alert('✅ Message එක WhatsApp එකට ගියා!\n\nPC එකට Download වෙන්නේ නෑ!\n\nදැන් WhatsApp එකේ 📎 Clip Icon එකෙන්,\nPC එකේ තියෙන ඒ Slip Photo එකම ආපහු Select කරලා Send කරන්න!');},600);
  }
 }
 window.onclick=function(e){if(e.target==document.getElementById('cartModal'))closeCart();if(e.target==document.getElementById('detailModal'))closeDetail();};
