@@ -285,13 +285,19 @@ async function checkoutWhatsApp(){
  lines.push('');
  lines.push('📸 Slip Photo එක මේ Message එකත් එක්ක එවනවා 👇');
  var message=lines.join('\n');
+ var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
  try{ await navigator.clipboard.writeText(message); }catch(e){}
- var a=document.createElement('a');
- a.href=URL.createObjectURL(slipFile);
- a.download='SAYUMIN-SLIP-'+slipFile.name;
- document.body.appendChild(a); a.click(); a.remove();
- window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message),'_blank');
- setTimeout(function(){alert('✅ Order Message එක WhatsApp එකට ගියා!\n📸 Slip Photo එක Download වුනා!\n\nදැන් WhatsApp එකේ Camera Icon 📎 එකෙන් Download වුන Slip Photo එක Select කරලා Send කරන්න!');},600);
+ if(isMobile){
+   var a=document.createElement('a');
+   a.href=URL.createObjectURL(slipFile);
+   a.download='SAYUMIN-SLIP-'+slipFile.name;
+   document.body.appendChild(a); a.click(); a.remove();
+   window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message),'_blank');
+   setTimeout(function(){alert('✅ Message එක WhatsApp එකට ගියා!\n📸 Slip එක Download වුනා!\n\nදැන් WhatsApp එකේ Camera Icon එකෙන් Download වුන Slip එක Select කරලා Send කරන්න!');},600);
+ } else {
+   window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message),'_blank');
+   setTimeout(function(){alert('✅ Message එක WhatsApp එකට ගියා!\n\nදැන් WhatsApp එකේ Camera / Clip Icon 📎 එකෙන්,\nඔයා දැන් Select කරපු ඒ Slip Photo එකම ආපහු Select කරලා Send කරන්න!\nPC එකට ආපහු Download කරගන්න ඕනේ නෑ!');},600);
+ }
 }
 window.onclick=function(e){if(e.target==document.getElementById('cartModal'))closeCart();if(e.target==document.getElementById('detailModal'))closeDetail();};
 Promise.all([fetch('products.json?v='+Date.now()).then(r=>r.json()).catch(()=>[]),fetch('downloads.json?v='+Date.now()).then(r=>r.json()).catch(()=>[])]).then(function(res){products=res[0];downloads=res[1];products.sort(function(a,b){return CAT_ORDER.indexOf(a.category)-CAT_ORDER.indexOf(b.category);});loadCategories();filterAll();});
