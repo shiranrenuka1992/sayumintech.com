@@ -160,11 +160,16 @@ if(localStorage.getItem('sayumin_unlocked')==='yes'){document.getElementById('si
 <button onclick="navigator.clipboard.writeText('152-2-001-3-0073420');alert('People\'s No CopyYes')" style="margin-top:6px;background:#dc2626;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer">📋 Copy People's No</button>
 </div>
 </div>
-<div style="margin-top:10px">
+<div style="margin-top:10px" id="slipSection">
 <label style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;text-align:center;font-weight:700;font-size:16px;cursor:pointer">📸 <span style="font-size:13px">Slip</span> ➕
 <input type="file" id="slipFile" accept="image/*,.pdf" onchange="showSlipPreview(this)" style="display:none">
 </label>
 <div id="slipPreview" style="margin-top:8px;text-align:center"></div>
+</div>
+<div id="slipPCMsg" style="display:none;background:#fee2e2;border:1px solid #ef4444;padding:12px;border-radius:10px;margin-top:10px;color:#991b1b;font-size:13px;line-height:1.6;text-align:left">
+<b>📸 Slip එක වෙනම එවන්න!</b><br>
+PC එකෙන් Slip එක මෙතන දාන්න බෑ.<br>
+Checkout කරාට පස්සේ WhatsApp එක Open වුනාම, WhatsApp එකේ <b>📎 Clip Icon</b> එකෙන් Slip Photo එක Select කරලා Send කරන්න!
 </div>
 <div class="cart-notes">
 <h4 style="margin:0 0 10px 0;color:#92400e;font-size:14px;">🙏 කරුණාකර මෙය කියවන්න!</h4>
@@ -196,6 +201,9 @@ var products=[];var downloads=[];var cart=[];var currentCategory="All";
 var currentPage=1; var itemsPerPage=60; var filteredProducts=[]; var filteredDownloads=[]; var currentDownloadPage=1;
 var currentGallery=[]; var currentGalleryIndex=0;
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+function isMobileDevice(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);}
+function updateSlipUI(){var m=isMobileDevice();var s=document.getElementById('slipSection');var p=document.getElementById('slipPCMsg');if(s) s.style.display=m?'block':'none';if(p) p.style.display=m?'none':'block';}
+window.addEventListener('load',updateSlipUI);
 function showSection(s){document.getElementById('shopSection').style.display=s==='shop'?'block':'none';document.getElementById('downloadsSection').style.display=s==='downloads'?'block':'none';window.scrollTo({top:0,behavior:'smooth'});filterAll();}
 function loadCategories(){var h="";for(var i=0;i<categories.length;i++){var c=categories[i];h+='<button class="cat-btn '+(c===currentCategory?'active':'')+'" onclick="selectCategory(\''+c+'\')">'+c+'</button>';}document.getElementById('categoryList').innerHTML=h;}
 function selectCategory(c){currentCategory=c;loadCategories();if(c==="BIOS / Schematic / BoardView"){showSection('downloads');}else{showSection('shop');}filterAll();}
@@ -219,7 +227,7 @@ function openWhatsAppTrack(){window.open('https://wa.me/'+CONFIG.whatsapp+'?text
 function addToCart(pid){var prod=null;for(var i=0;i<products.length;i++)if(products[i].id===pid)prod=products[i];if(!prod||!prod.stock)return;for(var i=0;i<cart.length;i++)if(cart[i].id===pid){cart[i].qty++;updateCartCount();return;}cart.push({id:pid,name:prod.name,price:prod.price,category:prod.category,qty:1,img:prod.img});updateCartCount();}
 function requestStock(pid){var p=null;for(var i=0;i<products.length;i++)if(products[i].id===pid)p=products[i];var msg='SAYUMIN TECH - Stock Request\n\n• Item: '+p.name+'\n• Category: '+p.category+'\n\nStock thiyenawada?';window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg),'_blank');}
 function updateCartCount(){var t=0;for(var i=0;i<cart.length;i++)t+=cart[i].qty;document.getElementById('cartCount').textContent=t;}
-function openCart(){var m=document.getElementById('cartModal');var ci=document.getElementById('cartItems');var ct=document.getElementById('cartTotal');if(cart.length===0){ci.innerHTML='<div style="color:#64748b;padding:20px;text-align:center">Cart empty 🛒</div>';ct.innerHTML='';}else{var h='';var tot=0;for(var i=0;i<cart.length;i++){var it=cart[i];var itTot=it.price*it.qty;tot+=itTot;h+='<div class="cart-item"><div><div style="font-weight:600;font-size:13px">'+it.name+'</div><div style="margin-top:6px"><button class="qty-btn" onclick="changeQty('+i+',-1)">-</button><span style="margin:0 10px;font-weight:700">'+it.qty+'</span><button class="qty-btn" onclick="changeQty('+i+',1)">+</button></div></div><div style="text-align:right"><div style="font-weight:700;color:#38bdf8">Rs '+itTot+'</div><button class="remove-btn" onclick="removeFromCart('+i+')">X</button></div></div>';}ci.innerHTML=h;ct.innerHTML='Total: Rs '+tot;}m.style.display='flex';}
+function openCart(){updateSlipUI();var m=document.getElementById('cartModal');var ci=document.getElementById('cartItems');var ct=document.getElementById('cartTotal');if(cart.length===0){ci.innerHTML='<div style="color:#64748b;padding:20px;text-align:center">Cart empty 🛒</div>';ct.innerHTML='';}else{var h='';var tot=0;for(var i=0;i<cart.length;i++){var it=cart[i];var itTot=it.price*it.qty;tot+=itTot;h+='<div class="cart-item"><div><div style="font-weight:600;font-size:13px">'+it.name+'</div><div style="margin-top:6px"><button class="qty-btn" onclick="changeQty('+i+',-1)">-</button><span style="margin:0 10px;font-weight:700">'+it.qty+'</span><button class="qty-btn" onclick="changeQty('+i+',1)">+</button></div></div><div style="text-align:right"><div style="font-weight:700;color:#38bdf8">Rs '+itTot+'</div><button class="remove-btn" onclick="removeFromCart('+i+')">X</button></div></div>';}ci.innerHTML=h;ct.innerHTML='Total: Rs '+tot;}m.style.display='flex';}
 function changeQty(i,c){cart[i].qty+=c;if(cart[i].qty<=0)cart.splice(i,1);updateCartCount();openCart();}
 function closeCart(){document.getElementById('cartModal').style.display='none';}
 function removeFromCart(i){cart.splice(i,1);updateCartCount();openCart();}
@@ -248,9 +256,13 @@ async function checkoutWhatsApp(){
  var p2=document.getElementById('custPhone2').value.trim();
  var addr=document.getElementById('custAddress').value.trim();
  if(!name||!p1||!p2||!addr){alert('කරුණාකර Name, Phone 1, Phone 2, Address ඔක්කොම පුරවන්න!');return;}
+ var isMobile=isMobileDevice();
  var slipInput=document.getElementById('slipFile');
- if(!slipInput.files || slipInput.files.length===0){alert('කරුණාකර Slip එක Upload කරන්න! 📸');return;}
- var slipFile=slipInput.files[0];
+ var slipFile=null;
+ if(isMobile){
+   if(!slipInput.files || slipInput.files.length===0){alert('කරුණාකර Slip එක Upload කරන්න! 📸');return;}
+   slipFile=slipInput.files[0];
+ }
  var lines=[];
  lines.push('*SAYUMIN TECH - New Order*');
  lines.push('');
@@ -265,9 +277,7 @@ async function checkoutWhatsApp(){
    total+=itTot;
    lines.push('• '+cart[i].name+' x'+cart[i].qty+' - Rs '+itTot);
    if(cart[i].img){
-     var photoUrl = cart[i].img;
-     if(photoUrl.indexOf('http') !== 0){ photoUrl = location.origin + '/' + photoUrl; }
-     lines.push('  📸 Photo: '+photoUrl);
+     lines.push('  📸 Photo: '+cart[i].img);
    }
  }
  lines.push('');
@@ -283,21 +293,21 @@ async function checkoutWhatsApp(){
  lines.push('* Digital (BIOS / Schematic) WhatsApp / Email මගින් එවනු ලැබේ.');
  lines.push('* කරුණාකර Slip එක පැහැදිලිව එවන්න.');
  lines.push('');
- lines.push('📸 Slip Photo එක මේ Message එකත් එක්ක එවනවා 👇');
+ if(isMobile){
+   lines.push('📸 Slip Photo එක මේ Message එකත් එක්ක එවනවා 👇');
+ } else {
+   lines.push('📸 *Slip Photo එක වෙනම එවනවා!*');
+   lines.push('WhatsApp එකේ 📎 Clip Icon එකෙන් Slip එක Select කරලා Send කරනවා!');
+ }
  var message=lines.join('\n');
- var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
- // PHONE එකේ විතරක් - Slip එක ඉබේම යනවා
- if(isMobile && navigator.canShare && navigator.canShare({files:[slipFile]})){
+ if(isMobile && slipFile && navigator.canShare && navigator.canShare({files:[slipFile]})){
    try{ await navigator.share({title:'SAYUMIN TECH - New Order', text:message, files:[slipFile]}); return; }
    catch(e){ if(e.name==='AbortError') return; }
  }
- // PC එකේ - Download වෙන්නේ නෑ! Slip එක දැනටමත් PC එකේ තියෙනවා!
  try{ await navigator.clipboard.writeText(message); }catch(e){}
  window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message),'_blank');
  if(isMobile){
-   setTimeout(function(){alert('✅ Message එක ගියා!\n\nSlip එක ඉබේම ආවේ නැත්නම් WhatsApp එකේ 📎 එකෙන් Slip එක Select කරලා Send කරන්න!');},600);
- } else {
-   setTimeout(function(){alert('✅ Message එක WhatsApp එකට ගියා!\n\nPC එකට Download වෙන්නේ නෑ!\n\nදැන් WhatsApp එකේ 📎 Clip Icon එකෙන්,\nPC එකේ තියෙන ඒ Slip Photo එකම ආපහු Select කරලා Send කරන්න!');},600);
+   setTimeout(function(){alert('✅ Message එක + Slip එක ගියා!');},600);
  }
 }
 window.onclick=function(e){if(e.target==document.getElementById('cartModal'))closeCart();if(e.target==document.getElementById('detailModal'))closeDetail();};
