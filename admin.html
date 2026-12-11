@@ -50,8 +50,9 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <p id="modeText">Now Editing: products.json</p>
 <p id="editStatus" style="color:#38bdf8;font-weight:bold;display:none">Editing: <span id="editName"></span> - <button onclick="cancelEdit()" style="background:#333;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer">Cancel X</button></p>
 <input id="name" placeholder="Name - Ex: tps51125 / Dell 3520 BIOS / IRFZ44N ECU MOSFET">
-<label style="color:#ff9800;font-size:14px;font-weight:bold">Admin Order No (1-100) - Site eke penne na, Admin eke vitharak:</label>
-<input id="orderNo" type="number" min="1" max="100" placeholder="Order No - Ex: 10, 20, 30 (Ita thiyala danna, aluth eka maddata danna lesi)">
+<label style="color:#ff9800;font-size:14px;font-weight:bold">Admin Order No - Site eke penne na, Admin eke vitharak:</label>
+<input id="orderNo" type="number" min="1" max="100" step="0.5" placeholder="RT: 1,2,3... | SY: 20,21,22... | BQ: 51,52,53... | Madda: 22.5">
+<p style="color:#aaa;font-size:12px;margin:0">RT = 1-19 | SY = 20-39 | BQ = 51-69 | Aluth eka maddata danna nam 22.5 wage dapan</p>
 <div style="display:flex;gap:8px">
 <button class="btn3 btn" style="margin-top:6px" onclick="searchGoogle()">Search Google</button>
 <button class="btn3 btn" style="margin-top:6px;background:#333" onclick="pickPCPhoto('img')">Search Photo - PC 📁</button>
@@ -98,6 +99,8 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 var MY_PASS = "4504286ARBE";
 var GH_OWNER = "shiranrenuka1992";
 var GH_REPO = "sayumintech.com";
+var CAT_ORDER=["Laptop Repair Components","ECU Components (IC / MOSFET / IGBT)","Repair Accessories","Tools","Chemical (Cleaner, Flux, Soldering)","Electronic Devices","Battery / Keyboard / Charger","BIOS / Schematic / BoardView","Software"];
+function sortByOrder(list){ list.sort(function(a,b){ var ca=CAT_ORDER.indexOf(a.category); if(ca===-1) ca=99; var cb=CAT_ORDER.indexOf(b.category); if(cb===-1) cb=99; if(ca!==cb) return ca-cb; var sa=(a.sortOrder===undefined||a.sortOrder===null)?999:a.sortOrder; var sb=(b.sortOrder===undefined||b.sortOrder===null)?999:b.sortOrder; if(sa!==sb) return sa-sb; return (a.name||'').localeCompare(b.name||''); }); }
 function checkPass(){
   var v = document.getElementById('passInput').value;
   if(v === MY_PASS){ document.getElementById('lock').style.display='none'; document.getElementById('main').style.display='block'; }
@@ -163,7 +166,7 @@ async function uploadPCPhoto(file, targetId){
     log('Photo Uploaded! '+targetId+' - GitHub OK!','#00ff00');
   }catch(e){ log('Photo Upload Error: '+e.message,'#ff5252'); alert('Photo Upload Error! '+e.message); }
 }
-function getOrderNo(){ let v=parseInt(document.getElementById('orderNo').value); if(isNaN(v)) return 999; return v; }
+function getOrderNo(){ let v=parseFloat(document.getElementById('orderNo').value); if(isNaN(v)) return 999; return v; }
 function clearForm(){ document.getElementById('name').value=''; document.getElementById('orderNo').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value=''; document.getElementById('datasheet').value=''; document.getElementById('img').value=''; document.getElementById('img2').value=''; document.getElementById('img3').value=''; document.getElementById('img4').value=''; }
 function cancelEdit(){ editIndex=-1; document.getElementById('editStatus').style.display='none'; document.getElementById('addBtn').innerText='+ ADD - Auto Sync to GitHub'; document.getElementById('addBtn').style.background='#00c853'; clearForm(); }
 function editItem(i){ let p=data[mode][i]; if(!p) return; editIndex=i; document.getElementById('name').value=p.name||''; document.getElementById('orderNo').value=(p.sortOrder!==undefined && p.sortOrder!==999)?p.sortOrder:''; document.getElementById('price').value=p.price||''; document.getElementById('category').value=p.category||'Laptop Repair Components'; document.getElementById('stockSelect').value=p.stock?'true':'false'; let imgs=p.images||[p.img]; document.getElementById('img').value=imgs[0]||''; document.getElementById('img2').value=imgs[1]||''; document.getElementById('img3').value=imgs[2]||''; document.getElementById('img4').value=imgs[3]||''; document.getElementById('file').value=p.file||''; document.getElementById('board').value=p.board||''; document.getElementById('datasheet').value=p.datasheet||''; document.getElementById('desc').value=p.desc||''; document.getElementById('editName').innerText=p.name; document.getElementById('editStatus').style.display='block'; document.getElementById('addBtn').innerText='UPDATE - Save Edit'; document.getElementById('addBtn').style.background='#38bdf8'; window.scrollTo({top:0,behavior:'smooth'}); }
@@ -174,7 +177,7 @@ async function addItem(){
   if(mode=='downloads') item.file=document.getElementById('file').value;
   if(!item.name||!item.price){alert('Enter Name and Price!');return;}
   if(editIndex>=0){ arr[editIndex]=item; } else { arr.push(item); }
-  arr.sort((a,b)=> (a.sortOrder??999)-(b.sortOrder??999));
+  sortByOrder(arr);
   save(); cancelEdit(); showList(); let ok=await autoSync(true); if(ok) alert('Saved!');
 }
 async function toggleStock(i){
@@ -186,7 +189,7 @@ async function toggleStock(i){
 }
 function showList(){
   let arr=data[mode];
-  let sorted = arr.map((p,i)=>({p,i})).sort((a,b)=> (a.p.sortOrder??999)-(b.p.sortOrder??999));
+  let sorted = arr.map((p,i)=>({p,i})).sort((a,b)=>{ var ca=CAT_ORDER.indexOf(a.p.category); if(ca===-1) ca=99; var cb=CAT_ORDER.indexOf(b.p.category); if(cb===-1) cb=99; if(ca!==cb) return ca-cb; var sa=(a.p.sortOrder===undefined||a.p.sortOrder===null)?999:a.p.sortOrder; var sb=(b.p.sortOrder===undefined||b.p.sortOrder===null)?999:b.p.sortOrder; if(sa!==sb) return sa-sb; return (a.p.name||'').localeCompare(b.p.name||''); });
   document.getElementById('list').innerHTML = sorted.map(({p,i})=>`
     <div class="card">
       <img src="${p.img||''}" onerror="this.src='https://via.placeholder.com/60'">
@@ -206,7 +209,7 @@ async function del(i){
   if(ok) log('Deleted!', '#00ff00');
 }
 function downloadJSON(){ let blob=new Blob([JSON.stringify(data[mode],null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=mode+'.json'; a.click(); }
-async function loadOld(){ try{ let res=await fetch(mode+'.json?v='+Date.now()); let j=await res.json(); j.forEach(x=>{ if(x.stock===undefined) x.stock=true; if(!x.images) x.images=[x.img]; if(x.sortOrder===undefined) x.sortOrder=999; }); j.sort((a,b)=> (a.sortOrder??999)-(b.sortOrder??999)); data[mode]=j; save(); showList(); alert('Old Items Loaded!'); }catch(e){ alert('Load Failed!'); } }
+async function loadOld(){ try{ let res=await fetch(mode+'.json?v='+Date.now()); let j=await res.json(); j.forEach(x=>{ if(x.stock===undefined) x.stock=true; if(!x.images) x.images=[x.img]; if(x.sortOrder===undefined) x.sortOrder=999; }); sortByOrder(j); data[mode]=j; save(); showList(); alert('Old Items Loaded!'); }catch(e){ alert('Load Failed!'); } }
 function safeBtoa(str){ return btoa(String.fromCharCode.apply(null, new TextEncoder().encode(str))); }
 async function autoSync(showAlert){
   if(!GH_TOKEN){ if(showAlert) alert('No Token! Saved Local Only. Add Token!'); log('No Token - Saved Local Only','#fbbf24'); return false; }
