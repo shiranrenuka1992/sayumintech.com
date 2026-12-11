@@ -50,6 +50,8 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;bor
 <p id="modeText">Now Editing: products.json</p>
 <p id="editStatus" style="color:#38bdf8;font-weight:bold;display:none">Editing: <span id="editName"></span> - <button onclick="cancelEdit()" style="background:#333;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer">Cancel X</button></p>
 <input id="name" placeholder="Name - Ex: tps51125 / Dell 3520 BIOS / IRFZ44N ECU MOSFET">
+<label style="color:#ff9800;font-size:14px;font-weight:bold">Admin Order No (1-100) - Site eke penne na, Admin eke vitharak:</label>
+<input id="orderNo" type="number" min="1" max="100" placeholder="Order No - Ex: 10, 20, 30 (Ita thiyala danna, aluth eka maddata danna lesi)">
 <div style="display:flex;gap:8px">
 <button class="btn3 btn" style="margin-top:6px" onclick="searchGoogle()">Search Google</button>
 <button class="btn3 btn" style="margin-top:6px;background:#333" onclick="pickPCPhoto('img')">Search Photo - PC 📁</button>
@@ -161,16 +163,18 @@ async function uploadPCPhoto(file, targetId){
     log('Photo Uploaded! '+targetId+' - GitHub OK!','#00ff00');
   }catch(e){ log('Photo Upload Error: '+e.message,'#ff5252'); alert('Photo Upload Error! '+e.message); }
 }
-function clearForm(){ document.getElementById('name').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value=''; document.getElementById('datasheet').value=''; document.getElementById('img').value=''; document.getElementById('img2').value=''; document.getElementById('img3').value=''; document.getElementById('img4').value=''; }
+function getOrderNo(){ let v=parseInt(document.getElementById('orderNo').value); if(isNaN(v)) return 999; return v; }
+function clearForm(){ document.getElementById('name').value=''; document.getElementById('orderNo').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value=''; document.getElementById('datasheet').value=''; document.getElementById('img').value=''; document.getElementById('img2').value=''; document.getElementById('img3').value=''; document.getElementById('img4').value=''; }
 function cancelEdit(){ editIndex=-1; document.getElementById('editStatus').style.display='none'; document.getElementById('addBtn').innerText='+ ADD - Auto Sync to GitHub'; document.getElementById('addBtn').style.background='#00c853'; clearForm(); }
-function editItem(i){ let p=data[mode][i]; if(!p) return; editIndex=i; document.getElementById('name').value=p.name||''; document.getElementById('price').value=p.price||''; document.getElementById('category').value=p.category||'Laptop Repair Components'; document.getElementById('stockSelect').value=p.stock?'true':'false'; let imgs=p.images||[p.img]; document.getElementById('img').value=imgs[0]||''; document.getElementById('img2').value=imgs[1]||''; document.getElementById('img3').value=imgs[2]||''; document.getElementById('img4').value=imgs[3]||''; document.getElementById('file').value=p.file||''; document.getElementById('board').value=p.board||''; document.getElementById('datasheet').value=p.datasheet||''; document.getElementById('desc').value=p.desc||''; document.getElementById('editName').innerText=p.name; document.getElementById('editStatus').style.display='block'; document.getElementById('addBtn').innerText='UPDATE - Save Edit'; document.getElementById('addBtn').style.background='#38bdf8'; window.scrollTo({top:0,behavior:'smooth'}); }
+function editItem(i){ let p=data[mode][i]; if(!p) return; editIndex=i; document.getElementById('name').value=p.name||''; document.getElementById('orderNo').value=(p.sortOrder!==undefined && p.sortOrder!==999)?p.sortOrder:''; document.getElementById('price').value=p.price||''; document.getElementById('category').value=p.category||'Laptop Repair Components'; document.getElementById('stockSelect').value=p.stock?'true':'false'; let imgs=p.images||[p.img]; document.getElementById('img').value=imgs[0]||''; document.getElementById('img2').value=imgs[1]||''; document.getElementById('img3').value=imgs[2]||''; document.getElementById('img4').value=imgs[3]||''; document.getElementById('file').value=p.file||''; document.getElementById('board').value=p.board||''; document.getElementById('datasheet').value=p.datasheet||''; document.getElementById('desc').value=p.desc||''; document.getElementById('editName').innerText=p.name; document.getElementById('editStatus').style.display='block'; document.getElementById('addBtn').innerText='UPDATE - Save Edit'; document.getElementById('addBtn').style.background='#38bdf8'; window.scrollTo({top:0,behavior:'smooth'}); }
 async function addItem(){
   let arr=data[mode];
   let imgs=[document.getElementById('img').value,document.getElementById('img2').value,document.getElementById('img3').value,document.getElementById('img4').value].filter(x=>x.trim()!=='');
-  let item={id:editIndex>=0?arr[editIndex].id:arr.length+1,name:document.getElementById('name').value,price:Number(document.getElementById('price').value),category:document.getElementById('category').value,img:imgs[0]||'',images:imgs,board:document.getElementById('board').value,datasheet:document.getElementById('datasheet').value,desc:document.getElementById('desc').value,stock:document.getElementById('stockSelect').value==='true'};
+  let item={id:editIndex>=0?arr[editIndex].id:arr.length+1,sortOrder:getOrderNo(),name:document.getElementById('name').value,price:Number(document.getElementById('price').value),category:document.getElementById('category').value,img:imgs[0]||'',images:imgs,board:document.getElementById('board').value,datasheet:document.getElementById('datasheet').value,desc:document.getElementById('desc').value,stock:document.getElementById('stockSelect').value==='true'};
   if(mode=='downloads') item.file=document.getElementById('file').value;
   if(!item.name||!item.price){alert('Enter Name and Price!');return;}
   if(editIndex>=0){ arr[editIndex]=item; } else { arr.push(item); }
+  arr.sort((a,b)=> (a.sortOrder??999)-(b.sortOrder??999));
   save(); cancelEdit(); showList(); let ok=await autoSync(true); if(ok) alert('Saved!');
 }
 async function toggleStock(i){
@@ -182,10 +186,11 @@ async function toggleStock(i){
 }
 function showList(){
   let arr=data[mode];
-  document.getElementById('list').innerHTML = arr.map((p,i)=>`
+  let sorted = arr.map((p,i)=>({p,i})).sort((a,b)=> (a.p.sortOrder??999)-(b.p.sortOrder??999));
+  document.getElementById('list').innerHTML = sorted.map(({p,i})=>`
     <div class="card">
       <img src="${p.img||''}" onerror="this.src='https://via.placeholder.com/60'">
-      <div style="flex:1"><b>${p.id}. ${p.name||''}</b><br>Rs.${p.price} - ${p.category||''}<br>Photos: ${(p.images||[p.img]).length} | <span style="color:${p.stock?'#00ff00':'#ff5252'}">${p.stock?'In Stock':'Out of Stock'}</span>${p.datasheet?'<br><span style="color:#ff9800">Datasheet: Yes</span>':''}</div>
+      <div style="flex:1"><b><span style="color:#ff9800">No: ${p.sortOrder!==undefined && p.sortOrder!==999 ? p.sortOrder : '-'}</span> - ${p.name||''}</b><br>Rs.${p.price} - ${p.category||''}<br>Photos: ${(p.images||[p.img]).length} | <span style="color:${p.stock?'#00ff00':'#ff5252'}">${p.stock?'In Stock':'Out of Stock'}</span>${p.datasheet?'<br><span style="color:#ff9800">Datasheet: Yes</span>':''}</div>
       <button class="stockBtn ${p.stock?'inS':'outS'}" onclick="toggleStock(${i})">${p.stock?'In Stock':'Out of Stock'}</button>
       <button class="editBtn" onclick="editItem(${i})">Edit</button>
       <button class="delBtn" onclick="del(${i})">Delete</button>
@@ -201,7 +206,7 @@ async function del(i){
   if(ok) log('Deleted!', '#00ff00');
 }
 function downloadJSON(){ let blob=new Blob([JSON.stringify(data[mode],null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=mode+'.json'; a.click(); }
-async function loadOld(){ try{ let res=await fetch(mode+'.json?v='+Date.now()); let j=await res.json(); j.forEach(x=>{ if(x.stock===undefined) x.stock=true; if(!x.images) x.images=[x.img]; }); data[mode]=j; save(); showList(); alert('Old Items Loaded!'); }catch(e){ alert('Load Failed!'); } }
+async function loadOld(){ try{ let res=await fetch(mode+'.json?v='+Date.now()); let j=await res.json(); j.forEach(x=>{ if(x.stock===undefined) x.stock=true; if(!x.images) x.images=[x.img]; if(x.sortOrder===undefined) x.sortOrder=999; }); j.sort((a,b)=> (a.sortOrder??999)-(b.sortOrder??999)); data[mode]=j; save(); showList(); alert('Old Items Loaded!'); }catch(e){ alert('Load Failed!'); } }
 function safeBtoa(str){ return btoa(String.fromCharCode.apply(null, new TextEncoder().encode(str))); }
 async function autoSync(showAlert){
   if(!GH_TOKEN){ if(showAlert) alert('No Token! Saved Local Only. Add Token!'); log('No Token - Saved Local Only','#fbbf24'); return false; }
