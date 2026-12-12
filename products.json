@@ -1,21 +1,5 @@
 [
   {
-    "id": 1797062570836,
-    "icType": "",
-    "sortOrder": 1,
-    "name": "TPS51125",
-    "price": 850,
-    "category": "Laptop Repair Components",
-    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797062335361-images-1.jpg",
-    "images": [
-      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797062335361-images-1.jpg"
-    ],
-    "board": "",
-    "datasheet": "",
-    "desc": "\nThe TPS51125 is a part number for a specific integrated circuit (IC). This IC is a dual-synchronous, step-down controller designed for notebook and mobile PC power supply systems. It is manufactured by Texas Instruments and is widely used for its power management capabilities.\n\nGeneral characteristics of the TPS51125 include:\n\nDual Channels: It has two synchronous buck regulator controllers that provide 5-V and 3.3-V LDOs (Low-Dropout Regulators) with integrated power MOSFETs.\nInput Voltage Range: Typically supports a wide input voltage range, suitable for battery-operated equipment.\nSwitching Frequency: The IC operates at a high switching frequency, which allows for the use of smaller external components, reducing the overall solution size.\nOutput Voltage: Provides adjustable output voltage, typically down to a low voltage that suits the needs of modern processors and chipsets.\nEfficiency: Designed for high efficiency, which is critical in battery-powered devices to extend battery life.\nPower Sequencing: The TPS51125 often includes power sequencing features which are essential for systems that require multiple power rails to power up or down in a certain order.\nProtection Features: Includes over-voltage, under-voltage, and over-current protection to safeguard the device and the load from various fault conditions.\nSoft Start: Minimizes inrush current during startup, providing a gradual increase in output voltage to avoid any sudden jolts to the electrical system.\nThermal Shutdown: Provides a shutdown feature that is triggered by excessive temperatures to prevent thermal damage.\n\n*This information is for general informational purposes only, we will not be liable for any loss or damage caused by the above information",
-    "stock": true
-  },
-  {
     "id": 1797064230254,
     "icType": "",
     "sortOrder": 19,
