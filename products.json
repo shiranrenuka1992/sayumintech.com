@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": 1797058384758,
+    "icType": "",
+    "sortOrder": 1,
+    "name": "TPS51125",
+    "price": 300,
+    "category": "Laptop Repair Components",
+    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797058168539-images-1.jpg",
+    "images": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797058168539-images-1.jpg"
+    ],
+    "board": "",
+    "datasheet": "https://www.google.com/search?q=TPS51125%20datasheet%20pdf",
+    "desc": "",
+    "stock": true
+  }
+]
