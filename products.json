@@ -1,6 +1,8 @@
 [
   {
     "id": 1,
+    "icType": "",
+    "sortOrder": 999,
     "name": "AREH",
     "price": 200,
     "category": "Repair Components (IC, MOSFET)",
