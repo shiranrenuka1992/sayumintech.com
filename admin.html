@@ -4,280 +4,136 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Admin - SAYUMIN TECH</title>
+<title>Super Admin - SAYUMIN TECH</title>
 <style>
-body{font-family:sans-serif;padding:15px;background:#111;color:#fff}
-.tab{display:flex;gap:10px}
-.tab button{flex:1;padding:12px;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
-.active{background:#00c853;color:#fff}
-.inactive{background:#333;color:#aaa}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:none;box-sizing:border-box}
-.btn{width:100%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:10px;font-size:16px;margin-top:10px;font-weight:bold;cursor:pointer}
-.btn2{background:#ff9800}
-.btn3{background:#2196f3}
-.card{background:#222;padding:10px;border-radius:10px;margin-top:10px;display:flex;gap:10px;align-items:center}
-.card img{width:60px;height:60px;object-fit:cover;border-radius:8px}
-#lock{position:fixed;top:0;left:0;width:100%;height:100%;background:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;box-sizing:border-box;z-index:999}
-#lock input{max-width:300px;text-align:center;font-size:18px;letter-spacing:2px}
-.stockBtn{border:none;padding:8px 10px;border-radius:8px;color:#fff;font-weight:bold;cursor:pointer;min-width:90px}
-.inS{background:#00c853} .outS{background:#ff5252}
-.editBtn{background:#38bdf8;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
-.delBtn{background:red;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
-.pcBtn{background:#333;color:#fff;border:none;padding:11px 14px;border-radius:8px;cursor:pointer;font-weight:bold;white-space:nowrap;margin:6px 0}
-.photoRow{display:flex;gap:8px;align-items:center}
-.photoRow input{flex:1}
-.chip{display:inline-block;background:#333;padding:6px 10px;border-radius:20px;margin:3px;font-size:13px}
-.chip b{color:#ff9800}
+*{box-sizing:border-box} body{font-family:sans-serif;background:#0f172a;color:#fff;margin:0;padding:10px}
+h2{margin:5px 0} input,select,textarea{width:100%;padding:9px;margin:5px 0;border-radius:8px;border:none}
+.btn{width:100%;padding:11px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;color:#fff;margin-top:6px}
+.wrap{display:flex;gap:10px;align-items:flex-start}
+.left{width:40%;background:#1e293b;padding:12px;border-radius:12px;position:sticky;top:10px}
+.right{width:60%;background:#1e293b;padding:12px;border-radius:12px}
+@media(max-width:800px){.wrap{flex-direction:column}.left,.right{width:100%;position:static}}
+.card{background:#0f172a;padding:10px;border-radius:10px;margin-top:8px;display:flex;gap:8px;align-items:center}
+.card img{width:55px;height:55px;object-fit:cover;border-radius:8px;background:#fff}
+.small{font-size:12px;color:#aaa}
+.pill{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;color:#fff;white-space:nowrap}
+.g{background:#22c55e}.y{background:#eab308;color:#000}.p{background:#a855f7}.pink{background:#ec4899}.r{background:#ef4444}
+.mini{padding:7px 10px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;color:#fff}
+.tot{background:#111;padding:10px;border-radius:10px;margin-top:10px;font-weight:bold;color:#f59e0b}
 </style>
 </head>
 <body>
-<div id="lock">
-<h2>SAYUMIN TECH</h2>
-<p style="color:#aaa">Enter Password</p>
-<input id="passInput" type="password" placeholder="Password">
-<button class="btn" style="max-width:300px" onclick="checkPass()">UNLOCK</button>
-<p id="passErr" style="color:#ff5252;display:none">Wrong Password!</p>
-</div>
-<div id="main" style="display:none">
-<h2>SayuminTech Admin - Laptop IC + ECU Components</h2>
-<input id="tokenInput" placeholder="GitHub Token - For Auto Sync" style="background:#222;color:#fff">
-<button class="btn btn3" style="margin-top:2px" onclick="saveToken()">Save Token</button>
-<button class="btn" style="background:#333;margin-top:6px" onclick="testToken()">Test Token</button>
-<p id="syncStatus" style="color:#aaa">Auto Sync: Checking...</p>
-<p id="syncLog" style="color:#aaa;font-size:12px"></p>
-<div class="tab">
-<button id="btnP" class="active" onclick="switchMode('products')">Products</button>
-<button id="btnD" class="inactive" onclick="switchMode('downloads')">Downloads</button>
-</div>
-<p id="modeText">Now Editing: products.json</p>
-<p id="editStatus" style="color:#38bdf8;font-weight:bold;display:none">Editing: <span id="editName"></span> - <button onclick="cancelEdit()" style="background:#333;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer">Cancel X</button></p>
-
-<!-- IC TYPE SETTINGS - COMMON -->
-<div style="background:#1a1a1a;border:1px solid #333;padding:10px;border-radius:10px;margin:8px 0">
-<label style="color:#ff9800;font-size:14px;font-weight:bold">⭐ My IC Types - Ube kamathi Number Set eka meke hadaganin:</label>
-<div style="display:flex;gap:6px">
-<input id="newIcType" placeholder="IC Type - Ex: RT / SY / BQ / TPS" style="flex:1">
-<input id="newIcStart" type="number" step="0.5" placeholder="Start No - Ex: 1" style="flex:1">
-<button onclick="addIcType()" style="background:#ff9800;color:#fff;border:none;padding:11px 14px;border-radius:8px;font-weight:bold;cursor:pointer;white-space:nowrap">+ ADD TYPE</button>
-</div>
-<div id="icTypeList" style="margin-top:6px"></div>
-<p style="color:#aaa;font-size:12px;margin:4px 0 0">Ex: RT-1, SY-20, BQ-1 kiyala danne puluwan. Ube hithata ona widiyata. Aluth wargayak awoth mekenma ekathu karapan.</p>
+<h2>⚡ SAYUMIN SUPER ADMIN - 40% Form + 60% Stock</h2>
+<div class="wrap">
+<!-- LEFT 40% FORM -->
+<div class="left">
+<label>GitHub Token - Auto Sync</label>
+<input id="tokenInput" placeholder="Token eka meke dapan">
+<button class="btn" style="background:#2196f3" onclick="saveToken()">Save Token</button>
+<p id="syncStatus" class="small">Sync: Checking...</p>
+<hr>
+<input id="name" placeholder="Name - Ex: TPS51125 / BIOS">
+<div style="display:flex;gap:6px"><input id="icType" placeholder="IC Type - RT/SY/BQ"><input id="orderNo" type="number" placeholder="Order No"></div>
+<input id="price" type="number" placeholder="Sell Price - Ex: 3200">
+<input id="cost" type="number" placeholder="In Price / Cost - Ex: 195.5">
+<input id="qtyBought" type="number" placeholder="Qty Bought - Ex: 10">
+<input id="qtyLeft" type="number" placeholder="How Much Left - Ex: 8">
+<select id="category"><option>Laptop Repair Components</option><option>ECU Components (IC / MOSFET / IGBT)</option><option>Repair Accessories</option><option>Tools</option><option>Chemical (Cleaner, Flux, Soldering)</option><option>Electronic Devices</option><option>Battery / Keyboard / Charger</option><option>BIOS / Schematic / BoardView</option><option>Software</option></select>
+<input id="img" placeholder="Photo 1 - Main">
+<input id="board" placeholder="Board No">
+<input id="datasheet" placeholder="Datasheet Link">
+<textarea id="desc" placeholder="Description"></textarea>
+<select id="orderPlaced"><option value="NO">Order Placed? NO</option><option value="YES">Order Placed? YES</option></select>
+<button class="btn" id="addBtn" style="background:#22c55e" onclick="addItem()">+ ADD / UPDATE</button>
+<button class="btn" style="background:#f59e0b" onclick="cancelEdit()">Cancel Edit</button>
+<button class="btn" style="background:#333" onclick="downloadJSON()">Download products.json Backup</button>
+<div class="tot" id="totBox">Loading...</div>
 </div>
 
-<input id="name" placeholder="Name - Ex: tps51125 / Dell 3520 BIOS / IRFZ44N ECU MOSFET">
-<label style="color:#ff9800;font-size:14px;font-weight:bold">IC Type + Admin Order No - Site eke penne na:</label>
-<div style="display:flex;gap:6px">
-<select id="icTypeSelect" onchange="onIcTypeChange()" style="flex:1">
-<option value="">-- IC Type Thoranna (Optional) --</option>
-</select>
-<input id="orderNo" type="number" min="1" max="1000" step="0.5" ...>
-</div>
-<p style="color:#aaa;font-size:12px;margin:0">IC Type eka thorapu gaman Order No eka thaniyama enawa. Uba kamathi nam eka wenas karannath puluwan.</p>
-<div style="display:flex;gap:8px">
-<button class="btn3 btn" style="margin-top:6px" onclick="searchGoogle()">Search Google</button>
-<button class="btn3 btn" style="margin-top:6px;background:#333" onclick="pickPCPhoto('img')">Search Photo - PC 📁</button>
-</div>
-<input id="price" type="number" placeholder="Price - Ex: 3200">
-<label style="color:#aaa;font-size:14px">Category:</label>
-<select id="category">
-<option>Laptop Repair Components</option>
-<option>ECU Components (IC / MOSFET / IGBT)</option>
-<option>Repair Accessories</option>
-<option>Tools</option>
-<option>Chemical (Cleaner, Flux, Soldering)</option>
-<option>Electronic Devices</option>
-<option>Battery / Keyboard / Charger</option>
-<option>BIOS / Schematic / BoardView</option>
-<option>Software</option>
-</select>
-<label style="color:#aaa;font-size:14px">Stock Status:</label>
-<select id="stockSelect">
-<option value="true">In Stock</option>
-<option value="false">Out of Stock</option>
-</select>
-<label style="color:#00c853;font-size:14px;font-weight:bold">Photos - You can add 4: (PC Button = PC eken Photo eka GitHub ekata)</label>
-<div class="photoRow"><input id="img" placeholder="Photo 1 - Main Photo"><button class="pcBtn" onclick="pickPCPhoto('img')">📁 PC</button></div>
-<div class="photoRow"><input id="img2" placeholder="Photo 2"><button class="pcBtn" onclick="pickPCPhoto('img2')">📁 PC</button></div>
-<div class="photoRow"><input id="img3" placeholder="Photo 3"><button class="pcBtn" onclick="pickPCPhoto('img3')">📁 PC</button></div>
-<div class="photoRow"><input id="img4" placeholder="Photo 4"><button class="pcBtn" onclick="pickPCPhoto('img4')">📁 PC</button></div>
-<input id="file" placeholder="Download File Link - Downloads Only">
-<input id="board" placeholder="Board No - DA0X8QMB8E0">
-<input id="datasheet" placeholder="Datasheet PDF Link">
-<button class="btn3 btn" style="margin-top:6px;background:#ff9800" onclick="searchDatasheet()">Find Datasheet</button>
-<textarea id="desc" placeholder="Description - English Only"></textarea>
-<button class="btn" id="addBtn" onclick="addItem()">+ ADD - Auto Sync to GitHub</button>
-<button class="btn btn2" onclick="downloadJSON()">Download <span id="dlText">products.json</span> Backup</button>
-<button class="btn btn3" onclick="loadOld()">Load Old JSON</button>
-<h3>Added Items:</h3>
+<!-- RIGHT 60% STOCK -->
+<div class="right">
+<h3>📦 STOCK - 60% - Hodatama Penne Mekai!</h3>
+<p class="small">🟢 &gt;5 IN | 🟡 4-5 LOW | 🟣 2-3 ORDER SOON | 🩷 1 LAST - ASK | 🔴 0 OUT<br>1k thiyenakota Site eke penne "LAST 1 - ASK" - Customer ahanawa, Ube Repair ekata Reserve!</p>
+<input id="searchBox" placeholder="🔍 Search IC..." oninput="render()">
 <div id="list"></div>
-<h3>Copy Code - Paste to GitHub JSON:</h3>
-<textarea id="copyBox" rows="8" readonly style="background:#000;color:#00ff00;font-size:12px"></textarea>
-<button class="btn" style="background:#fff;color:#000" onclick="copyCode()">Copy Code</button>
 </div>
-<input type="file" id="pcFileInput" accept="image/*" style="display:none">
+</div>
+
 <script>
+// *** UBE SETTINGS MEKE DAPAN ***
+var GH_OWNER = "YOUR_GITHUB_USERNAME";
+var GH_REPO = "YOUR_REPO_NAME";
 var MY_PASS = "4504286ARBE";
-var GH_OWNER = "shiranrenuka1992";
-var GH_REPO = "sayumintech.com";
-var CAT_ORDER=["Laptop Repair Components","ECU Components (IC / MOSFET / IGBT)","Repair Accessories","Tools","Chemical (Cleaner, Flux, Soldering)","Electronic Devices","Battery / Keyboard / Charger","BIOS / Schematic / BoardView","Software"];
-function sortByOrder(list){ list.sort(function(a,b){ var ca=CAT_ORDER.indexOf(a.category); if(ca===-1) ca=99; var cb=CAT_ORDER.indexOf(b.category); if(cb===-1) cb=99; if(ca!==cb) return ca-cb; var sa=(a.sortOrder===undefined||a.sortOrder===null)?999:a.sortOrder; var sb=(b.sortOrder===undefined||b.sortOrder===null)?999:b.sortOrder; if(sa!==sb) return sa-sb; return (a.name||'').localeCompare(b.name||''); }); }
-function checkPass(){
-  var v = document.getElementById('passInput').value;
-  if(v === MY_PASS){ document.getElementById('lock').style.display='none'; document.getElementById('main').style.display='block'; }
-  else { document.getElementById('passErr').style.display='block'; }
-}
-document.getElementById('passInput').addEventListener('keyup', function(e){ if(e.key==='Enter') checkPass(); });
-let mode = 'products';
-let editIndex = -1;
-let data = { products: JSON.parse(localStorage.getItem('products')||'[]'), downloads: JSON.parse(localStorage.getItem('downloads')||'[]') };
-let icTypes = JSON.parse(localStorage.getItem('icTypes')||'[{"name":"RT","start":1},{"name":"SY","start":20},{"name":"BQ","start":51}]');
+// Password check - simple lock
+var p = prompt("SAYUMIN SUPER ADMIN - Password:");
+if(p !== MY_PASS){ document.body.innerHTML="<h2 style='text-align:center;margin-top:100px'>Wrong Password!</h2>"; throw new Error("wrong"); }
+
+let mode='products';
+let editIndex=-1;
+let data = JSON.parse(localStorage.getItem('super_products')||'[]');
 let GH_TOKEN = (localStorage.getItem('gh_token')||'').trim();
 document.getElementById('tokenInput').value = GH_TOKEN;
-updateSyncStatus();
-function saveIcTypes(){ localStorage.setItem('icTypes', JSON.stringify(icTypes)); renderIcTypes(); }
-function renderIcTypes(){
-  var sel=document.getElementById('icTypeSelect');
-  sel.innerHTML='<option value="">-- IC Type Thoranna (Optional) --</option>' + icTypes.map(function(t){ return '<option value="'+t.name+'">'+t.name+' - Start: '+t.start+'</option>'; }).join('');
-  document.getElementById('icTypeList').innerHTML = icTypes.map(function(t,i){ return '<span class="chip"><b>'+t.name+'</b> : '+t.start+' <button onclick="delIcType('+i+')" style="background:red;color:#fff;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;margin-left:4px">x</button></span>'; }).join('') || '<span style="color:#aaa;font-size:12px">Thama IC Type ekak na. Udin ekathu karapan.</span>';
+function saveToken(){ GH_TOKEN=document.getElementById('tokenInput').value.trim(); localStorage.setItem('gh_token',GH_TOKEN); updateSync(); alert('Token Saved!'); }
+function updateSync(){ document.getElementById('syncStatus').innerText = GH_TOKEN ? 'Auto Sync: ON' : 'Auto Sync: OFF - Token Dapan'; }
+updateSync();
+
+function stockInfo(left){
+  left = parseInt(left)||0;
+  if(left<=0) return {txt:'🔴 OUT OF STOCK', cls:'r', site:'Out of Stock'};
+  if(left===1) return {txt:'🩷 LAST 1 - ASK STOCK', cls:'pink', site:'Last 1 - Ask Stock'};
+  if(left<=3) return {txt:'🟣 ORDER SOON - '+left+' Left', cls:'p', site:'In Stock'};
+  if(left<=5) return {txt:'🟡 LOW STOCK - '+left+' Left', cls:'y', site:'In Stock'};
+  return {txt:'🟢 IN STOCK - '+left+' Left', cls:'g', site:'In Stock'};
 }
-function addIcType(){
-  var n=document.getElementById('newIcType').value.trim().toUpperCase();
-  var s=parseFloat(document.getElementById('newIcStart').value);
-  if(!n){ alert('IC Type eka dapan! Ex: RT'); return; }
-  if(isNaN(s)) s=1;
-  var ex=icTypes.findIndex(function(x){ return x.name===n; });
-  if(ex>=0) icTypes[ex].start=s; else icTypes.push({name:n,start:s});
-  document.getElementById('newIcType').value=''; document.getElementById('newIcStart').value='';
-  saveIcTypes();
+function save(){ localStorage.setItem('super_products', JSON.stringify(data)); }
+function cancelEdit(){ editIndex=-1; document.getElementById('addBtn').innerText='+ ADD / UPDATE'; ['name','icType','orderNo','price','cost','qtyBought','qtyLeft','img','board','datasheet','desc'].forEach(id=>document.getElementById(id).value=''); }
+function addItem(){
+  let name=document.getElementById('name').value.trim();
+  let price=parseFloat(document.getElementById('price').value)||0;
+  if(!name||!price){ alert('Name + Price Dapan!'); return; }
+  let cost=parseFloat(document.getElementById('cost').value)||0;
+  let qtyBought=parseInt(document.getElementById('qtyBought').value)||0;
+  let qtyLeft=parseInt(document.getElementById('qtyLeft').value)||qtyBought;
+  let sold=Math.max(0, qtyBought-qtyLeft);
+  let nowProfit=sold*price;
+  let pure=sold*(price-cost);
+  let item={ id: editIndex>=0?data[editIndex].id:Date.now(), icType:document.getElementById('icType').value||'', sortOrder:parseFloat(document.getElementById('orderNo').value)||999, name:name, price:price, cost:cost, qtyBought:qtyBought, qtyLeft:qtyLeft, sold:sold, nowProfit:nowProfit, pure:pure, category:document.getElementById('category').value, img:document.getElementById('img').value||'', images:[document.getElementById('img').value].filter(x=>x), board:document.getElementById('board').value||'', datasheet:document.getElementById('datasheet').value||'', desc:document.getElementById('desc').value||'', stock: qtyLeft>0, orderPlaced:document.getElementById('orderPlaced').value };
+  if(editIndex>=0) data[editIndex]=item; else data.push(item);
+  save(); cancelEdit(); render(); autoSync();
 }
-function delIcType(i){ if(confirm('Delete '+icTypes[i].name+' ?')){ icTypes.splice(i,1); saveIcTypes(); } }
-function onIcTypeChange(){
-  var t=document.getElementById('icTypeSelect').value;
-  if(!t) return;
-  var found=icTypes.find(function(x){ return x.name===t; });
-  var start=found?found.start:1;
-  var arr=data[mode];
-  var max=null;
-  arr.forEach(function(p){ if(p.icType===t && p.sortOrder!==undefined && p.sortOrder!==999){ if(max===null||p.sortOrder>max) max=p.sortOrder; } });
-  var next = (max===null)? start : Math.floor(max)+1;
-  if(next<start) next=start;
-  document.getElementById('orderNo').value=next;
+function editItem(i){ let p=data[i]; if(!p) return; editIndex=i; document.getElementById('name').value=p.name; document.getElementById('icType').value=p.icType||''; document.getElementById('orderNo').value=p.sortOrder!==999?p.sortOrder:''; document.getElementById('price').value=p.price; document.getElementById('cost').value=p.cost||''; document.getElementById('qtyBought').value=p.qtyBought||''; document.getElementById('qtyLeft').value=p.qtyLeft||''; document.getElementById('category').value=p.category; document.getElementById('img').value=p.img||''; document.getElementById('board').value=p.board||''; document.getElementById('datasheet').value=p.datasheet||''; document.getElementById('desc').value=p.desc||''; document.getElementById('orderPlaced').value=p.orderPlaced||'NO'; document.getElementById('addBtn').innerText='UPDATE - Save Edit'; window.scrollTo({top:0,behavior:'smooth'}); }
+function delItem(i){ if(!confirm('Delete '+data[i].name+' ?')) return; data.splice(i,1); save(); render(); autoSync(); }
+function sellOne(i){
+  if(data[i].qtyLeft<=1){ alert('Nawaththu! 1k Ube Repair ekata Reserve! 🩷 LAST 1 - ASK'); return; }
+  data[i].qtyLeft--; recalc(i); save(); render(); autoSync();
 }
-renderIcTypes();
-function log(msg,color){ document.getElementById('syncLog').innerText = msg; document.getElementById('syncLog').style.color = color||'#aaa'; }
-function saveToken(){ GH_TOKEN = document.getElementById('tokenInput').value.trim(); localStorage.setItem('gh_token', GH_TOKEN); updateSyncStatus(); alert('Token Saved! Now Test it!'); }
-function updateSyncStatus(){ document.getElementById('syncStatus').innerText = GH_TOKEN ? 'Auto Sync: ON - Token Found' : 'Auto Sync: OFF - Add Token'; document.getElementById('syncStatus').style.color = GH_TOKEN ? '#00ff00' : '#ff5252'; }
-async function testToken(){
-  if(!GH_TOKEN){ alert('Add Token First!'); return; }
-  log('Testing Token...','#fbbf24');
-  try{
-    let r = await fetch('https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+mode+'.json', {headers:{Authorization:'token '+GH_TOKEN}});
-    if(r.status===401){ log('Token Wrong! Create New Token', '#ff5252'); alert('Token Wrong! Create New Token with repo tick!'); return; }
-    if(r.status===404){ log('Repo / File Not Found', '#ff5252'); alert('Repo Not Found!'); return; }
-    if(r.ok){ log('Token OK! Sync Working!', '#00ff00'); alert('Token OK!'); }
-    else { log('Error: '+r.status, '#ff5252'); alert('Error: '+r.status); }
-  }catch(e){ log('Net Error: '+e.message, '#ff5252'); alert('Net Error! '+e.message); }
+function addOne(i){ data[i].qtyLeft++; recalc(i); save(); render(); autoSync(); }
+function recalc(i){ let p=data[i]; p.sold=Math.max(0,(p.qtyBought||0)-p.qtyLeft); p.nowProfit=p.sold*p.price; p.pure=p.sold*(p.price-(p.cost||0)); p.stock=p.qtyLeft>0; }
+function render(){
+  let q=(document.getElementById('searchBox').value||'').toLowerCase();
+  let list=data.filter(p=>p.name.toLowerCase().includes(q));
+  let tp=0, pureT=0, inC=0, outC=0;
+  data.forEach(p=>{ tp+=p.nowProfit||0; pureT+=p.pure||0; if(p.qtyLeft>0) inC++; else outC++; });
+  document.getElementById('totBox').innerHTML=`💰 NOW PROFIT: Rs.${tp} | 💵 PURE LABAYA: Rs.${pureT} | 🟢 IN: ${inC} | 🔴 OUT: ${outC} | 📋 TOTAL: ${data.length}`;
+  document.getElementById('list').innerHTML = list.map((p,idx)=>{
+    let realIdx=data.indexOf(p); let s=stockInfo(p.qtyLeft);
+    return `<div class="card"><img src="${p.img||''}" onerror="this.src='https://via.placeholder.com/55'"><div style="flex:1"><b>${p.icType? p.icType+' - '+p.sortOrder+' - ':''}${p.name}</b><br><span class="small">Cost: ${p.cost} | Sell: Rs.${p.price} | Bought: ${p.qtyBought} | Sold: ${p.sold} | Left: ${p.qtyLeft}</span><br><b style="color:#f59e0b">NOW: ${p.nowProfit} | PURE: ${p.pure}</b> | Order: ${p.orderPlaced||'NO'}</div><div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end"><span class="pill ${s.cls}">${s.txt}</span><div><button class="mini" style="background:#ef4444" onclick="sellOne(${realIdx})">SELL -1</button> <button class="mini" style="background:#22c55e" onclick="addOne(${realIdx})">+1</button></div><div><button class="mini" style="background:#38bdf8" onclick="editItem(${realIdx})">Edit</button> <button class="mini" style="background:red" onclick="delItem(${realIdx})">Del</button></div></div></div>`;
+  }).join('') || 'No Items Yet - Wam Patthen Add Karapan';
 }
-function switchMode(m){ cancelEdit(); mode=m; document.getElementById('btnP').className=m=='products'?'active':'inactive'; document.getElementById('btnD').className=m=='downloads'?'active':'inactive'; document.getElementById('modeText').innerText='Now Editing: '+m+'.json'; document.getElementById('dlText').innerText=m+'.json'; showList(); }
-function save(){ localStorage.setItem('products', JSON.stringify(data.products)); localStorage.setItem('downloads', JSON.stringify(data.downloads)); updateCopyBox(); }
-function searchGoogle(){ var n=document.getElementById('name').value; if(!n){alert('Enter Name First!');return;} window.open('https://www.google.com/search?q='+encodeURIComponent(n),'_blank'); }
-function searchDatasheet(){ var n=document.getElementById('name').value; if(!n){alert('Enter IC Name First!');return;} window.open('https://www.google.com/search?q='+encodeURIComponent(n+' datasheet pdf'),'_blank'); }
-let currentPhotoTarget = 'img';
-function pickPCPhoto(targetId){
-  if(!GH_TOKEN){ alert('Token nathnam Photo eka GitHub ekata yanne na! Token eka dala Save karapan!'); }
-  currentPhotoTarget = targetId || 'img';
-  document.getElementById('pcFileInput').value = '';
-  document.getElementById('pcFileInput').click();
-}
-document.getElementById('pcFileInput').addEventListener('change', function(){
-  let file = this.files[0];
-  if(!file) return;
-  uploadPCPhoto(file, currentPhotoTarget);
-});
-async function uploadPCPhoto(file, targetId){
-  if(!GH_TOKEN){ alert('Add Token First! Photo upload karanna Token ona!'); return; }
-  log('Uploading Photo to GitHub... Please Wait...','#fbbf24');
-  try{
-    let base64 = await new Promise((res, rej)=>{
-      let r = new FileReader();
-      r.onload = ()=>res(r.result.split(',')[1]);
-      r.onerror = rej;
-      r.readAsDataURL(file);
-    });
-    let safeName = file.name.replace(/\s/g,'-').replace(/[^a-zA-Z0-9.\-_]/g,'');
-    let fileName = 'images/' + Date.now() + '-' + safeName;
-    let putRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${fileName}`, {
-      method:'PUT',
-      headers:{Authorization:'token '+GH_TOKEN, 'Content-Type':'application/json'},
-      body: JSON.stringify({message:'Add photo '+safeName, content: base64})
-    });
-    if(!putRes.ok){ let e = await putRes.json(); log('Photo Upload Fail: '+(e.message||putRes.status),'#ff5252'); alert('Photo Upload Fail! '+(e.message||putRes.status)); return; }
-    let url = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${fileName}`;
-    document.getElementById(targetId).value = url;
-    log('Photo Uploaded! '+targetId+' - GitHub OK!','#00ff00');
-  }catch(e){ log('Photo Upload Error: '+e.message,'#ff5252'); alert('Photo Upload Error! '+e.message); }
-}
-function getOrderNo(){ let v=parseFloat(document.getElementById('orderNo').value); if(isNaN(v)) return 999; return v; }
-function clearForm(){ document.getElementById('name').value=''; document.getElementById('icTypeSelect').value=''; document.getElementById('orderNo').value=''; document.getElementById('price').value=''; document.getElementById('desc').value=''; document.getElementById('file').value=''; document.getElementById('board').value=''; document.getElementById('datasheet').value=''; document.getElementById('img').value=''; document.getElementById('img2').value=''; document.getElementById('img3').value=''; document.getElementById('img4').value=''; }
-function cancelEdit(){ editIndex=-1; document.getElementById('editStatus').style.display='none'; document.getElementById('addBtn').innerText='+ ADD - Auto Sync to GitHub'; document.getElementById('addBtn').style.background='#00c853'; clearForm(); }
-function editItem(i){ let p=data[mode][i]; if(!p) return; editIndex=i; document.getElementById('name').value=p.name||''; document.getElementById('icTypeSelect').value=p.icType||''; document.getElementById('orderNo').value=(p.sortOrder!==undefined && p.sortOrder!==999)?p.sortOrder:''; document.getElementById('price').value=p.price||''; document.getElementById('category').value=p.category||'Laptop Repair Components'; document.getElementById('stockSelect').value=p.stock?'true':'false'; let imgs=p.images||[p.img]; document.getElementById('img').value=imgs[0]||''; document.getElementById('img2').value=imgs[1]||''; document.getElementById('img3').value=imgs[2]||''; document.getElementById('img4').value=imgs[3]||''; document.getElementById('file').value=p.file||''; document.getElementById('board').value=p.board||''; document.getElementById('datasheet').value=p.datasheet||''; document.getElementById('desc').value=p.desc||''; document.getElementById('editName').innerText=p.name; document.getElementById('editStatus').style.display='block'; document.getElementById('addBtn').innerText='UPDATE - Save Edit'; document.getElementById('addBtn').style.background='#38bdf8'; window.scrollTo({top:0,behavior:'smooth'}); }
-async function addItem(){
-  let arr=data[mode];
-  let imgs=[document.getElementById('img').value,document.getElementById('img2').value,document.getElementById('img3').value,document.getElementById('img4').value].filter(x=>x.trim()!=='');
-  let item={id:editIndex>=0?arr[editIndex].id:arr.length+1,icType:document.getElementById('icTypeSelect').value||'',sortOrder:getOrderNo(),name:document.getElementById('name').value,price:Number(document.getElementById('price').value),category:document.getElementById('category').value,img:imgs[0]||'',images:imgs,board:document.getElementById('board').value,datasheet:document.getElementById('datasheet').value,desc:document.getElementById('desc').value,stock:document.getElementById('stockSelect').value==='true'};
-  if(mode=='downloads') item.file=document.getElementById('file').value;
-  if(!item.name||!item.price){alert('Enter Name and Price!');return;}
-  if(editIndex>=0){ arr[editIndex]=item; } else { arr.push(item); }
-  sortByOrder(arr);
-  save(); cancelEdit(); showList(); let ok=await autoSync(true); if(ok) alert('Saved!');
-}
-async function toggleStock(i){
-  if(!data[mode][i]){ alert('Item Not Found! Load Again'); return; }
-  data[mode][i].stock = !data[mode][i].stock;
-  save(); showList();
-  let ok = await autoSync(true);
-  if(ok) log('Stock Changed: ' + (data[mode][i].stock?'In Stock':'Out of Stock'), '#00ff00');
-}
-function showList(){
-  let arr=data[mode];
-  let sorted = arr.map((p,i)=>({p,i})).sort((a,b)=>{ var ca=CAT_ORDER.indexOf(a.p.category); if(ca===-1) ca=99; var cb=CAT_ORDER.indexOf(b.p.category); if(cb===-1) cb=99; if(ca!==cb) return ca-cb; var sa=(a.p.sortOrder===undefined||a.p.sortOrder===null)?999:a.p.sortOrder; var sb=(b.p.sortOrder===undefined||b.p.sortOrder===null)?999:b.p.sortOrder; if(sa!==sb) return sa-sb; return (a.p.name||'').localeCompare(b.p.name||''); });
-  document.getElementById('list').innerHTML = sorted.map(({p,i})=>`
-    <div class="card">
-      <img src="${p.img||''}" onerror="this.src='https://via.placeholder.com/60'">
-      <div style="flex:1"><b><span style="color:#ff9800">${p.icType? p.icType+' - No: '+ (p.sortOrder!==undefined && p.sortOrder!==999 ? p.sortOrder : '-') : 'No: '+ (p.sortOrder!==undefined && p.sortOrder!==999 ? p.sortOrder : '-')}</span> - ${p.name||''}</b><br>Rs.${p.price} - ${p.category||''}<br>Photos: ${(p.images||[p.img]).length} | <span style="color:${p.stock?'#00ff00':'#ff5252'}">${p.stock?'In Stock':'Out of Stock'}</span>${p.datasheet?'<br><span style="color:#ff9800">Datasheet: Yes</span>':''}</div>
-      <button class="stockBtn ${p.stock?'inS':'outS'}" onclick="toggleStock(${i})">${p.stock?'In Stock':'Out of Stock'}</button>
-      <button class="editBtn" onclick="editItem(${i})">Edit</button>
-      <button class="delBtn" onclick="del(${i})">Delete</button>
-    </div>`).join('') || 'No Items Yet';
-  updateCopyBox();
-}
-function updateCopyBox(){ document.getElementById('copyBox').value = JSON.stringify(data[mode], null, 2); }
-async function del(i){
-  if(!data[mode][i]) return;
-  if(!confirm('Delete this? '+data[mode][i].name)){ return; }
-  data[mode].splice(i,1); data[mode].forEach((p,idx)=>p.id=idx+1); save(); showList();
-  let ok = await autoSync(true);
-  if(ok) log('Deleted!', '#00ff00');
-}
-function downloadJSON(){ let blob=new Blob([JSON.stringify(data[mode],null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=mode+'.json'; a.click(); }
-async function loadOld(){ try{ let res=await fetch(mode+'.json?v='+Date.now()); let j=await res.json(); j.forEach(x=>{ if(x.stock===undefined) x.stock=true; if(!x.images) x.images=[x.img]; if(x.sortOrder===undefined) x.sortOrder=999; if(!x.icType) x.icType=''; }); sortByOrder(j); data[mode]=j; save(); showList(); alert('Old Items Loaded!'); }catch(e){ alert('Load Failed!'); } }
+function downloadJSON(){ let out=data.map(p=>({id:p.id,icType:p.icType,sortOrder:p.sortOrder,name:p.name,price:p.price,category:p.category,img:p.img,images:p.images,board:p.board,datasheet:p.datasheet,desc:p.desc,stock:p.qtyLeft>0})); let blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='products.json'; a.click(); }
 function safeBtoa(str){ return btoa(String.fromCharCode.apply(null, new TextEncoder().encode(str))); }
-async function autoSync(showAlert){
-  if(!GH_TOKEN){ if(showAlert) alert('No Token! Saved Local Only. Add Token!'); log('No Token - Saved Local Only','#fbbf24'); return false; }
+async function autoSync(){
+  if(!GH_TOKEN){ return; }
   try{
-    log('Syncing...','#fbbf24');
-    let getRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${mode}.json`, {headers:{Authorization:'token '+GH_TOKEN}});
-    if(!getRes.ok){ log('Sync Fail: '+getRes.status+' - Check Token','#ff5252'); if(showAlert) alert('GitHub Sync Fail! Status: '+getRes.status+' Token Wrong!'); return false; }
-    let getData = await getRes.json();
-    let content = safeBtoa(JSON.stringify(data[mode], null, 2));
-    let putRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${mode}.json`, { method:'PUT', headers:{Authorization:'token '+GH_TOKEN, 'Content-Type':'application/json'}, body: JSON.stringify({message:'Update '+mode+'.json via Admin', content: content, sha: getData.sha}) });
-    if(!putRes.ok){ log('Put Fail: '+putRes.status,'#ff5252'); if(showAlert) alert('Put Fail! '+putRes.status); return false; }
-    log('GitHub Sync OK!','#00ff00');
-    return true;
-  }catch(e){ console.log(e); log('Sync Error: '+e.message,'#ff5252'); if(showAlert) alert('Sync Error! '+e.message); return false; }
+    let out=data.map(p=>({id:p.id,icType:p.icType,sortOrder:p.sortOrder,name:p.name,price:p.price,category:p.category,img:p.img,images:p.images,board:p.board,datasheet:p.datasheet,desc:p.desc,stock:p.qtyLeft>0}));
+    let getRes=await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/products.json`,{headers:{Authorization:'token '+GH_TOKEN}});
+    if(!getRes.ok) return;
+    let getData=await getRes.json();
+    await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/products.json`,{method:'PUT',headers:{Authorization:'token '+GH_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({message:'Super Admin Update',content:safeBtoa(JSON.stringify(out,null,2)),sha:getData.sha})});
+    document.getElementById('syncStatus').innerText='Sync OK! ✅';
+  }catch(e){ console.log(e); }
 }
-function copyCode(){ var t=document.getElementById('copyBox'); t.select(); document.execCommand('copy'); alert('Copied!'); }
-showList();
+render();
 </script>
 </body>
 </html>
