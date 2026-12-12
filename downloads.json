@@ -2,9 +2,9 @@
   {
     "id": 1797073408951,
     "name": "HP",
-    "price": -1,
-    "desc": "",
-    "file": "",
+    "price": 0,
+    "desc": "What Is Schematic Diagram?\nSchematic diagram is a drawing which by means of standard symbols, shows all the significant components, tasks, parts, connections of a circuit, and flow of any particular laptop or object. It uses lines to represent the wires and symbols to represent the components.\n\nPurpose Of Schematic Diagrams:\nThese diagrams are used by electricians and technicians to trace the circuit with ease. It is generally used for:\n-For troubleshooting issues\n-For instructional purposes.\n-For the analysis of circuits.\n\nIt has various and symbols that identify the components of the circuit. Like:\n-Various symbols with shapes and pins.\n-Different values like ohms, capacitance, etc.\n-Various components footprints like for resistors 0402 or 0805.\n-Manufacturer part number and much more.",
+    "file": "https://www.alisaler.com/dell-inspiron-15-3542-wistron-cedar-13269-1-fx3mc-schematics/",
     "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797073368050-images-1.jpg",
     "images": [
       "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797073368050-images-1.jpg"
