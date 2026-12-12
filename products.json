@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": 1797067818545,
+    "icType": "TPS",
+    "sortOrder": 1,
+    "name": "TPS51125",
+    "price": 550,
+    "category": "Laptop Repair Components",
+    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797067723768-images-1.jpg",
+    "images": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797067723768-images-1.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797067726666-images-1.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797067729972-images-1.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797067732690-images-1.jpg"
+    ],
+    "board": "",
+    "datasheet": "https://www.google.com/search?q=TPS51125%20datasheet%20pdf",
+    "desc": "Texas Instruments Synchronous, Step-Down Controller with Out-of-Audio??Operation and 100-mA LDOs for Notebook System Power. File Size 870.34 Kbytes",
+    "stock": true
+  }
+]
