@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": 1797061995789,
+    "icType": "",
+    "sortOrder": 1,
+    "name": "1",
+    "price": 500,
+    "category": "Laptop Repair Components",
+    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797061960312-images-1.jpg",
+    "images": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797061960312-images-1.jpg"
+    ],
+    "board": "",
+    "datasheet": "",
+    "desc": "",
+    "stock": true
+  }
+]
