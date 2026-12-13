@@ -298,7 +298,7 @@ function filterAll(){var s=document.getElementById('searchInput').value.toLowerC
 function renderProducts(arr){
 var list=document.getElementById('productList');
 if(arr.length===0){
-  if(currentSubCategory==="All" && currentCategory!=="All"){
+  list.innerHTML=''; return;
     list.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px 20px;color:#cbd5e1"><div style="font-size:40px">🚗💻</div><div style="font-size:22px;font-weight:800;color:#fff;margin-top:10px">'+currentCategory+'</div><div style="color:#94a3b8;font-size:16px;margin-top:8px;line-height:1.6">Select a Sub Category Above 👆<br>New Stock Coming Soon... 🔥</div><br><button onclick="openWhatsAppRepair()" style="padding:12px 22px;background:#25D366;border:none;color:white;border-radius:12px;font-weight:700;cursor:pointer;font-size:16px">Ask on WhatsApp 💬</button></div>';
     return;
   }
