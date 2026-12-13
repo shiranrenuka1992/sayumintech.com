@@ -118,16 +118,18 @@ function copyBank(num,msg){ if(navigator.clipboard && navigator.clipboard.writeT
 <div class="hero">
   <div class="code-banner">
     <div class="code-banner-small">⚡ SAYUMIN TECH • MATARA • SRI LANKA ⚡</div>
-    <div class="code-banner-main">ORIGINAL <span>LAPTOP IC</span> + <span>ECU COMPONENTS</span></div>
-    <div class="code-banner-sub">100% Tested IC / MOSFET / IGBT • ECU Components Only - Not Complete ECU<br>Get All Your Parts Within 2 Days! • Islandwide Courier • No COD</div>
+    <div class="code-banner-main">ORIGINAL <span>LAPTOP IC</span> + <span>ECU</span> + <span>ALL REPAIR PARTS</span></div>
+    <div class="code-banner-sub">100% Tested Component & Accessories<br>Get All Your Parts Within 2 Days! • Islandwide Courier • No COD</div>
     <div class="ic-row">
-      <div class="ic-chip"><b>💻 LAPTOP IC</b><span>TPS51125 • PU1</span></div>
-      <div class="ic-chip"><b>🚗 ECU IC</b><span>MOSFET • IGBT</span></div>
+      <div class="ic-chip"><b>💻 LAPTOP COMPONENT</b></div>
+      <div class="ic-chip"><b>🚗 ECU COMPONENT</b></div>
+      <div class="ic-chip"><b>🔧 TOOLS</b></div>
       <div class="ic-chip"><b>📥 BIOS</b><span>SCHEMATIC</span></div>
     </div>
     <div class="banner-btns">
-      <button class="banner-btn" onclick="selectCategory('Laptop Repair Component')">💻 LAPTOP IC</button>
-      <button class="banner-btn" onclick="selectCategory('ECU Repair Component')">🚗 ECU COMPONENTS</button>
+      <button class="banner-btn" onclick="selectCategory('Laptop Repair Component')">💻 LAPTOP</button>
+      <button class="banner-btn" onclick="selectCategory('ECU Repair Component')">🚗 ECU</button>
+      <button class="banner-btn" onclick="selectCategory('Tools')">🔧 TOOLS</button>
       <button class="banner-btn2" onclick="selectCategory('BIOS / Schematic / BoardView')">📥 BIOS / SCHEMATIC</button>
     </div>
   </div>
@@ -257,16 +259,16 @@ function copyBank(num,msg){ if(navigator.clipboard && navigator.clipboard.writeT
 </div>
 <script>
 var CONFIG={whatsapp:"94721352940"};
-var categories=["All","Laptop Repair Component","ECU Repair Component","Programming Components","Tools","Soldering / Chemical / Thermal","Other Components","BIOS / Schematic / BoardView"];
+var categories=["All","Laptop Repair Component","ECU Repair Component","Programming Accessories","Tools","Soldering / Chemical / Thermal","Other Components","BIOS / Schematic / BoardView"];
 var SUB_CATS={
 "Laptop Repair Component":["Charging IC","PWM / DC-DC Conversion IC","CPU Core / GPU Power","RAM VTT / VDDQ","Super IO / EC","BIOS IC","MOSFET","Capacitor","Resistor","LVDS / EDP / HDD Cable","DC Jack / Port / Connector","Cooling Fan"],
 "ECU Repair Component":["Auto ECU Chip","ECU Driver IC","Power IC","Communication IC - CAN IC","Dashboard IC","Bosch ECU IC","Car EEPROM","Vehicle Repair Other Components"],
-"Programming Components":["BIOS Programmer","CH341A Programmer","RT809H Programmer","Programmer Adapter","SOIC Clip"],
+"Programming Accessories":["Programmer","Programming Socket & Adapter","Programming Ribbon & Flex"],
 "Tools":["Soldering Tools","Digital Tools","Stencil","Other Repair Tools"],
 "Soldering / Chemical / Thermal":["Solder Wire","Solder Paste","Flux","PCB Cleaner","IPA Cleaner","Thermal Paste","Thermal Pad"],
 "Other Components":[]
 };
-var CAT_ORDER=["Laptop Repair Component","ECU Repair Component","Programming Components","Tools","Soldering / Chemical / Thermal","Other Components","Charging IC","PWM / DC-DC Conversion IC","CPU Core / GPU Power","RAM VTT / VDDQ","Super IO / EC","BIOS IC","MOSFET","Capacitor","Resistor","LVDS Cable","EDP Cable","HDD Cable","Cooling Fan","Auto ECU Chip","ECU Driver IC","Power IC","Communication IC - CAN IC","Dashboard IC","Bosch ECU IC","Car EEPROM","Vehicle Repair Other Components","BIOS Programmer","CH341A Programmer","RT809H Programmer","Programmer Adapter","SOIC Clip","Soldering Tools","Digital Tools","Stencil","Other Repair Tools","Solder Wire","Solder Paste","Flux","PCB Cleaner","IPA Cleaner","Thermal Paste","Thermal Pad","BIOS / Schematic / BoardView"];
+var CAT_ORDER=["Laptop Repair Component","ECU Repair Component","Programming Accessories","Tools","Soldering / Chemical / Thermal","Other Components","Charging IC","PWM / DC-DC Conversion IC","CPU Core / GPU Power","RAM VTT / VDDQ","Super IO / EC","BIOS IC","MOSFET","Capacitor","Resistor","LVDS Cable","EDP Cable","HDD Cable","Cooling Fan","Auto ECU Chip","ECU Driver IC","Power IC","Communication IC - CAN IC","Dashboard IC","Bosch ECU IC","Car EEPROM","Vehicle Repair Other Components","Programmer","Programming Socket & Adapter","Programming Ribbon & Flex","Soldering Tools","Digital Tools","Stencil","Other Repair Tools","Solder Wire","Solder Paste","Flux","PCB Cleaner","IPA Cleaner","Thermal Paste","Thermal Pad","BIOS / Schematic / BoardView"];
 var products=[];var downloads=[];var cart=[];var currentCategory="All";var currentSubCategory="All";
 var currentPage=1; var itemsPerPage=60; var filteredProducts=[]; var filteredDownloads=[]; var currentDownloadPage=1;
 var currentGallery=[]; var currentGalleryIndex=0; var reviews=[]; var revStar=0;
