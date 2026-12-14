@@ -112,7 +112,7 @@ function copyBank(num,msg){ if(navigator.clipboard && navigator.clipboard.writeT
 </script>
 <div class="header">
 <div class="logo"><img src="images/logo.png" style="width:45px; height:45px; border-radius:50%; object-fit:cover; vertical-align:middle;"> SAYUMIN</div>
-<input type="text" id="searchInput" class="search-box" placeholder="Search product" oninput="filterAll()">
+<div style="display:flex;flex:1;max-width:340px;gap:0;align-items:center">   <input type="text" id="searchInput" class="search-box" placeholder="Search product" oninput="filterAll()" style="border-radius:20px 0 0 20px;max-width:none">   <button onclick="document.getElementById('searchInput').focus();filterAll()" style="background:linear-gradient(90deg,#38bdf8,#6366f1);border:none;color:#fff;padding:12px 14px;border-radius:0 20px 20px 0;cursor:pointer;font-size:16px;flex-shrink:0">🔍</button> </div>
 <div class="cart-icon" onclick="openCart()">🛒 <span id="cartCount">0</span></div>
 </div>
 <div class="hero">
