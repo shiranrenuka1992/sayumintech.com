@@ -20,16 +20,15 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 .cart-icon{cursor:pointer;background:linear-gradient(90deg,#38bdf8,#6366f1);color:white;padding:12px 15px;border-radius:20px;font-weight:700;font-size:16px;white-space:nowrap;flex-shrink:0;box-shadow:0 0 15px rgba(56,189,248,0.5);animation:cartPulse 2.5s infinite}
 @keyframes cartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .hero{padding:12px 12px 6px;max-width:1200px;margin:0 auto}
-.code-banner{background:linear-gradient(135deg,#0284c7 0%,#0369a1 35%,#2563eb 65%,#1d4ed8 100%);border-radius:14px;padding:22px 16px 24px;text-align:center;box-shadow:0 0 35px rgba(2,132,199,0.5);border:1px solid #38bdf8;position:relative;overflow:hidden}
-.code-banner-small{font-size:22px;font-weight:800;letter-spacing:2px;background:linear-gradient(90deg,#fde047,#ffffff,#38bdf8,#ffffff,#fde047);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 3.5s linear infinite}
+.code-banner{background:linear-gradient(135deg,#0284c7 0%,#0369a1 35%,#2563eb 65%,#1d4ed8 100%);border-radius:14px;padding:26px 16px 26px;text-align:center;box-shadow:0 0 35px rgba(2,132,199,0.5);border:1px solid #38bdf8;position:relative;overflow:hidden}
+.code-banner-small{font-size:48px;font-weight:800;letter-spacing:3px;background:linear-gradient(90deg,#fde047,#ffffff,#38bdf8,#ffffff,#fde047);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 3.5s linear infinite;line-height:1.1}
 @keyframes shine{to{background-position:200% center}}
-.code-banner-main{font-size:32px;font-weight:800;color:#fff;line-height:1.25;margin:10px 0}
-.code-banner-main span{color:#fde047}
-.code-banner-sub{color:#e0e7ff;font-size:16px;line-height:1.6}
-.ic-row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.ic-chip{background:rgba(15,23,42,0.9);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:12px 14px;min-width:95px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.4)}
-.ic-chip b{color:#38bdf8;font-size:13px;display:block}
-.ic-chip span{color:#fff;font-size:12px;font-weight:700}
+.code-banner-main{font-size:16px;font-weight:800;color:#fff;letter-spacing:4px;margin:8px 0 14px}
+.banner-list{color:#fff;font-size:18px;line-height:2;font-weight:600}
+.banner-list span{color:#fde047;font-weight:800}
+.all-cat-btn{display:inline-block;margin-top:16px;background:#fff;color:#000;padding:13px 32px;border-radius:28px;font-weight:800;font-size:17px;cursor:pointer;border:none;box-shadow:0 6px 20px rgba(0,0,0,0.3)}
+.all-cat-btn:active{transform:scale(0.97)}
+.code-banner-sub{color:#e0e7ff;font-size:15px;line-height:1.6;margin-top:12px}
 .hero-title{font-size:28px;line-height:1.3;color:#fff;margin-top:14px}
 .hero-sub{color:#94a3b8;font-size:16px;margin-top:8px;line-height:1.6}
 .categories{display:flex;gap:8px;padding:14px 16px 6px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;position:sticky;top:69px;z-index:90;background:#020617;padding-top:10px;padding-bottom:10px}
@@ -78,7 +77,7 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 @media(min-width:701px){ .detail-flex{display:flex;gap:24px} .detail-flex-left{width:58%;flex-shrink:0} .detail-flex-right{width:42%} }
 .pag-btn{padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:700;background:#1e293b;color:white;border:1px solid #334155;font-size:16px}
 .pag-btn.active{background:#38bdf8;color:#020617;border-color:#38bdf8}
-@media(max-width:700px){.product-grid{grid-template-columns:repeat(2,1fr)} .hero{padding:10px 10px 4px} .code-banner-main{font-size:24px} .code-banner-small{font-size:18px} .logo{font-size:16px} .search-box{max-width:160px;font-size:14px} .cart-icon{padding:9px 11px;font-size:13px} .zoom-pane{display:none!important} #detailModal{padding:0} #detailModal .modal-content{max-width:100%;height:100%;max-height:100%;border-radius:0;padding:14px} .detail-main{height:420px}}
+@media(max-width:700px){.product-grid{grid-template-columns:repeat(2,1fr)} .hero{padding:10px 10px 4px} .code-banner-main{font-size:14px;letter-spacing:3px} .code-banner-small{font-size:36px} .banner-list{font-size:17px} .logo{font-size:16px} .search-box{max-width:160px;font-size:14px} .cart-icon{padding:9px 11px;font-size:13px} .zoom-pane{display:none!important} #detailModal{padding:0} #detailModal .modal-content{max-width:100%;height:100%;max-height:100%;border-radius:0;padding:14px} .detail-main{height:420px}}
 .cart-input{width:100%;padding:13px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff;outline:none;margin-bottom:8px;font-size:17px}
 .review-card{background:#0f172a;border:1px solid #1e40af;border-radius:14px;padding:18px;min-width:280px}
 .review-stars{color:#fbbf24;font-size:22px;letter-spacing:2px}
@@ -91,6 +90,9 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 .marquee-wrap{overflow:hidden;white-space:nowrap}
 .marquee-track{display:inline-flex;gap:12px;animation:marquee 30s linear infinite}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.slider-slide{min-width:100%;flex-shrink:0;padding:28px 18px;text-align:center;cursor:pointer;position:relative;overflow:hidden}
+.slider-slide img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.slider-slide .slide-text{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -115,21 +117,21 @@ function copyBank(num,msg){ if(navigator.clipboard && navigator.clipboard.writeT
 </div>
 <div class="hero">
   <div class="code-banner">
-    <div class="code-banner-small">⚡ SAYUMIN TECH • MATARA • SRI LANKA ⚡</div>
-    <div class="code-banner-main">Original <span>Laptop Component</span><br>Original <span>ECU Computer Component</span><br><span style="font-size:22px">And All Repair Accessories + Tools</span></div>
-    <div class="code-banner-sub">100% Tested Component & Accessories<br>Get All Your Parts Within 2 Days! • Islandwide Courier • No COD</div>
-    <div class="ic-row">
-      <div class="ic-chip"><b>💻 LAPTOP COMPONENT</b></div>
-      <div class="ic-chip"><b>🚗 ECU COMPONENT</b></div>
-      <div class="ic-chip"><b>🔧 TOOLS</b></div>
-      <div class="ic-chip"><b>📥 BIOS</b><span>SCHEMATIC</span></div>
+    <div class="code-banner-small">SAYUMIN</div>
+    <div class="code-banner-main">MATARA • SRI LANKA</div>
+    <div class="banner-list">
+      Original Laptop Component<br>
+      Original ECU Component<br>
+      Tool And Accessories
     </div>
+    <button class="all-cat-btn" onclick="document.getElementById('categoryList').scrollIntoView({behavior:'smooth'})">ALL CATEGORY ↓</button>
+    <div class="code-banner-sub">100% Tested Component & Accessories<br>Get All Your Parts Within 2 Days! • Islandwide Courier • No COD</div>
   </div>
   <div id="heroSlider" style="margin-top:14px;position:relative;border-radius:14px;overflow:hidden;border:1px solid #38bdf8">
-    <div id="sliderTrack" style="display:flex;transition:transform 0.5s ease">
-      <div onclick="selectCategory('Laptop Repair Component')" style="min-width:100%;background:linear-gradient(135deg,#0ea5e9,#1d4ed8);padding:28px 18px;text-align:center;cursor:pointer"><div style="font-size:40px">💻</div><div style="font-size:22px;font-weight:800;color:#fff">Original Laptop Component</div><div style="color:#e0f2fe">IC • MOSFET • Charging IC • BIOS</div><div style="margin-top:10px;background:#fff;color:#000;display:inline-block;padding:8px 16px;border-radius:20px;font-weight:800">Shop Now →</div></div>
-      <div onclick="selectCategory('ECU Repair Component')" style="min-width:100%;background:linear-gradient(135deg,#f97316,#dc2626);padding:28px 18px;text-align:center;cursor:pointer"><div style="font-size:40px">🚗</div><div style="font-size:22px;font-weight:800;color:#fff">Original ECU Computer Component</div><div style="color:#ffedd5">ECU IC • Driver IC • CAN IC • EEPROM</div><div style="margin-top:10px;background:#fff;color:#000;display:inline-block;padding:8px 16px;border-radius:20px;font-weight:800">Shop Now →</div></div>
-      <div onclick="selectCategory('Tools')" style="min-width:100%;background:linear-gradient(135deg,#22c55e,#0f766e);padding:28px 18px;text-align:center;cursor:pointer"><div style="font-size:40px">🔧</div><div style="font-size:22px;font-weight:800;color:#fff">All Repair Accessories + Tools</div><div style="color:#dcfce7">Soldering • Stencil • Thermal • Cleaner</div><div style="margin-top:10px;background:#fff;color:#000;display:inline-block;padding:8px 16px;border-radius:20px;font-weight:800">Shop Now →</div></div>
+    <div id="sliderTrack" style="display:flex;transition:transform 0.8s ease">
+      <div onclick="selectCategory('Laptop Repair Component')" class="slider-slide" style="background:linear-gradient(135deg,#0ea5e9,#1d4ed8)"><div class="slide-text"><div style="font-size:22px;font-weight:800;color:#fff">Original Laptop Component</div><div style="color:#e0f2fe">IC • MOSFET • Charging IC • BIOS</div><div style="margin-top:10px;background:#fff;color:#000;display:inline-block;padding:8px 16px;border-radius:20px;font-weight:800">Shop Now →</div></div></div>
+      <div onclick="selectCategory('ECU Repair Component')" class="slider-slide" style="background:linear-gradient(135deg,#f97316,#dc2626)"><div class="slide-text"><div style="font-size:22px;font-weight:800;color:#fff">Original ECU Component</div><div style="color:#ffedd5">ECU IC • Driver IC • CAN IC • EEPROM</div><div style="margin-top:10px;background:#fff;color:#000;display:inline-block;padding:8px 16px;border-radius:20px;font-weight:800">Shop Now →</div></div></div>
+      <div onclick="selectCategory('Tools')" class="slider-slide" style="background:linear-gradient(135deg,#22c55e,#0f766e)"><div class="slide-text"><div style="font-size:22px;font-weight:800;color:#fff">Tool And Accessories</div><div style="color:#dcfce7">Soldering • Stencil • Thermal • Cleaner</div><div style="margin-top:10px;background:#fff;color:#000;display:inline-block;padding:8px 16px;border-radius:20px;font-weight:800">Shop Now →</div></div></div>
     </div>
     <div style="text-align:center;padding:8px;background:#020617"><span onclick="goSlide(0)" class="slideDot" style="cursor:pointer;font-size:20px;color:#38bdf8">●</span> <span onclick="goSlide(1)" class="slideDot" style="cursor:pointer;font-size:20px;color:#64748b">●</span> <span onclick="goSlide(2)" class="slideDot" style="cursor:pointer;font-size:20px;color:#64748b">●</span></div>
   </div>
@@ -373,7 +375,22 @@ function filterAllReviews(){ var q=(document.getElementById('reviewSearch').valu
 window.onclick=function(e){if(e.target==document.getElementById('cartModal'))closeCart();if(e.target==document.getElementById('detailModal'))closeDetail();if(e.target==document.getElementById('reviewModal'))closeReviewForm();if(e.target==document.getElementById('allReviewsModal'))closeAllReviews();};
 var slideIdx=0;
 function goSlide(n){slideIdx=n;var t=document.getElementById('sliderTrack');if(t) t.style.transform='translateX(-'+(n*100)+'%)';var dots=document.querySelectorAll('.slideDot');for(var i=0;i<dots.length;i++) dots[i].style.color=(i===n?'#38bdf8':'#64748b');}
-setInterval(function(){goSlide((slideIdx+1)%3);},4000);
+setInterval(function(){goSlide((slideIdx+1)%3);},7000);
+function loadSliderPhotos(){
+  fetch('slider.json?v='+Date.now()).then(function(r){return r.json()}).then(function(data){
+    if(!data || !data.length) return;
+    var slides=document.querySelectorAll('.slider-slide');
+    for(var i=0;i<Math.min(3,data.length);i++){
+      if(data[i].img && slides[i]){
+        var oldImg=slides[i].querySelector('img'); if(oldImg) oldImg.remove();
+        var im=document.createElement('img'); im.src=data[i].img; im.alt=data[i].title||'';
+        slides[i].insertBefore(im, slides[i].firstChild);
+        slides[i].style.background='#000';
+      }
+    }
+  }).catch(function(){});
+}
+loadSliderPhotos();
 Promise.all([fetch('products.json?v='+Date.now()).then(r=>r.json()).catch(()=>[]),fetch('downloads.json?v='+Date.now()).then(r=>r.json()).catch(()=>[]),fetch('reviews.json?v='+Date.now()).then(r=>r.json()).catch(()=>[])]).then(function(res){products=res[0];downloads=res[1];reviews=res[2]||[];function sortByOrder(list){list.sort(function(a,b){var ca=CAT_ORDER.indexOf(a.category); if(ca===-1) ca=99; var cb=CAT_ORDER.indexOf(b.category); if(cb===-1) cb=99; if(ca!==cb) return ca-cb; var sa=(a.sortOrder===undefined||a.sortOrder===null)?999:a.sortOrder; var sb=(b.sortOrder===undefined||b.sortOrder===null)?999:b.sortOrder; if(sa!==sb) return sa-sb; return (a.name||'').localeCompare(b.name||'');});} sortByOrder(products); sortByOrder(downloads);loadCategories();filterAll();renderReviews();});
 loadCategories();
 </script>
