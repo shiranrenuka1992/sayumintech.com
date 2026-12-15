@@ -119,7 +119,7 @@ if(localStorage.getItem('sayumin_unlocked')==='yes'){document.getElementById('si
 function copyBank(num,msg){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(num).then(function(){alert(msg);}).catch(function(){alert(msg);}); } else { var ta=document.createElement('textarea');ta.value=num;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);alert(msg); } }
 </script>
 <div class="header">
-<div class="logo"><img src="images/logo.jpg" style="width:52px; height:52px; border-radius:50%; object-fit:cover; vertical-align:middle; border:2px solid #fde047; box-shadow:0 0 10px rgba(253,224,71,0.6);"> SAYUMIN</div>
+<div class="logo"> <img src="images/logo.jpeg" style="width:52px; height:52px; border-radius:50%; object-fit:cover; vertical-align:middle; border:2px solid #fde047; box-shadow:0 0 10px rgba(253,224,71,0.6);"> SAYUMIN</div>
 <div style="position:relative;flex:1;max-width:340px">   <input type="text" id="searchInput" class="search-box" placeholder="Search product" oninput="filterAll()" style="width:100%;max-width:none;padding-right:42px">   <span onclick="document.getElementById('searchInput').focus()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;cursor:pointer;background:none;border:none">🔍</span> </div>
 <div class="cart-icon" onclick="openCart()">🛒 <span id="cartCount">0</span></div>
 </div>
