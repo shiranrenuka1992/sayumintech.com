@@ -418,6 +418,18 @@ function loadSliderPhotos(){
   }).catch(function(){});
 }
 loadSliderPhotos();
+function loadNotice(){
+  fetch('notice.json?v='+Date.now()).then(function(r){return r.json()}).then(function(n){
+    var box=document.getElementById('noticeBox');
+    if(!box||!n||n.show===false||(!n.title&&!n.message&&!n.img)){return;}
+    box.className='notice-box'; box.innerHTML='';
+    if(n.img){var im=document.createElement('img');im.src=n.img;im.onerror=function(){this.remove();};box.appendChild(im);}
+    if(n.title){var t=document.createElement('div');t.className='notice-title';t.textContent=n.title;box.appendChild(t);}
+    if(n.message){var m=document.createElement('div');m.className='notice-msg';m.textContent=n.message;box.appendChild(m);}
+    box.style.display='block';
+  }).catch(function(){});
+}
+loadNotice();  
 Promise.all([fetch('products.json?v='+Date.now()).then(r=>r.json()).catch(()=>[]),fetch('downloads.json?v='+Date.now()).then(r=>r.json()).catch(()=>[]),fetch('reviews.json?v='+Date.now()).then(r=>r.json()).catch(()=>[])]).then(function(res){products=res[0];downloads=res[1];reviews=res[2]||[];function sortByOrder(list){list.sort(function(a,b){var ca=CAT_ORDER.indexOf(a.category); if(ca===-1) ca=99; var cb=CAT_ORDER.indexOf(b.category); if(cb===-1) cb=99; if(ca!==cb) return ca-cb; var sa=(a.sortOrder===undefined||a.sortOrder===null)?999:a.sortOrder; var sb=(b.sortOrder===undefined||b.sortOrder===null)?999:b.sortOrder; if(sa!==sb) return sa-sb; return (a.name||'').localeCompare(b.name||'');});} sortByOrder(products); sortByOrder(downloads);loadCategories();filterAll();renderReviews();});
 loadCategories();
 </script>
