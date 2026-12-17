@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": 1797502763665,
+    "icType": "",
+    "sortOrder": 2,
+    "name": "TPS51125RUK",
+    "price": 500,
+    "category": "PWM / DC-DC Conversion IC",
+    "condition": "Brand New",
+    "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg",
+    "images": [
+      "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg",
+      "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg",
+      "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg",
+      "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg"
+    ],
+    "board": "",
+    "datasheet": "https://www.google.com/search?q=TPS51125RUK%20datasheet%20pdf",
+    "desc": "150/46Pcs Heavy Duty CR-V Socket Wrench Ratchet Set Auto Mechanical Repair Kit with Storage Case\n\nThis 150/46-piece tool set is forged from premium chrome vanadium steel (CR-V), complete with sockets, ratchet wrenches and assorted accessories. It comes with a portable storage case, ideal for auto mechanical repair and daily maintenance work.\n\n● 150/46-piece optional kits include various sizes of sockets, ratchet wrenches and matching accessories, fully satisfy different auto repair and daily maintenance demands\n● Premium chrome vanadium steel (CR-V) forging delivers high hardness and superior torque resistance, wear-resistant and durable for long-term heavy mechanical repair work\n● Precision ratchet mechanism ensures smooth and labor-saving operation, effectively improves work efficiency and reduces hand fatigue during repair tasks\n● Classified storage case enables neat organization and easy portability, prevents parts loss and is convenient for both workshop and outdoor use\n● Widely applicable to auto mechanical repair, home appliance maintenance, furniture assembly and daily disassembly, a practical essential toolkit for daily use\n\n【Product Parameters】\n● Product Name:150/46Pcs Socket Wrench Repair Tool Set\n● Material:Premium Chrome Vanadium Steel (CR-V)\n● Specifications:150Pcs / 46Pcs Optional\n● Feature:Complete Assortment, High Hardness, Precision Ratchet, Portable Storage Case, Wide Application\n● Applicable Scenes:Auto mechanical repair, home maintenance, furniture assembly, workshop work",
+    "stock": true,
+    "qtyLeft": 50,
+    "qtyBought": 50,
+    "variants": [
+      {
+        "label": "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg",
+        "price": 500,
+        "stock": true,
+        "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg"
+      },
+      {
+        "label": "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg",
+        "price": 500,
+        "stock": true,
+        "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg"
+      },
+      {
+        "label": "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg",
+        "price": 500,
+        "stock": true,
+        "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1797094667/images_1.jpg"
+      }
+    ]
+  }
+]
