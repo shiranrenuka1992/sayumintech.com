@@ -21,5 +21,60 @@
     "qtyLeft": 0,
     "qtyBought": 10,
     "variants": []
+  },
+  {
+    "id": 1797602114281,
+    "icType": "",
+    "sortOrder": 1,
+    "name": "TPS51125",
+    "price": 700,
+    "category": "PWM / DC-DC Conversion IC",
+    "condition": "Brand New",
+    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797601820715-1b04be8d-34b7-44ec-84c9-6062f21924d9.jpg",
+    "images": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797601820715-1b04be8d-34b7-44ec-84c9-6062f21924d9.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797601830294-c80167dd-7cc4-4a20-b03e-6538e3704415.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797601848601-WhatsApp-Image-2026-10-31-at-18.38.37.jpeg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797601858494-WhatsApp-Image-2026-11-07-at-14.08.44.jpeg"
+    ],
+    "board": "",
+    "datasheet": "https://www.google.com/search?q=TPS51125%20datasheet%20pdf",
+    "desc": "ආ හරි මචං, හොයන්න අමාරු නම් මමම දාලා සම්පූර්ණ එක දෙන්නම් 🙏 මේකම copy කරලා දාපන්, වෙන මොකුත් හොයන්න ඕන නෑ.",
+    "descImages": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797601913882-WhatsApp-Image-2026-11-07-at-14.08.44.jpeg"
+    ],
+    "stock": true,
+    "qtyLeft": 70,
+    "qtyBought": 70,
+    "variants": [
+      {
+        "label": "TPS51125",
+        "price": 700,
+        "stock": true,
+        "qtyLeft": 10,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797602064210-1b04be8d-34b7-44ec-84c9-6062f21924d9.jpg"
+      },
+      {
+        "label": "TPS51126",
+        "price": 800,
+        "stock": true,
+        "qtyLeft": 15,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797602072730-WhatsApp-Image-2026-10-31-at-18.38.37.jpeg"
+      },
+      {
+        "label": "TPS51127",
+        "price": 900,
+        "stock": true,
+        "qtyLeft": 20,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797602085165-c80167dd-7cc4-4a20-b03e-6538e3704415.jpg"
+      },
+      {
+        "label": "TPS51128",
+        "price": 1000,
+        "stock": true,
+        "qtyLeft": 25,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797602094786-1b04be8d-34b7-44ec-84c9-6062f21924d9.jpg"
+      }
+    ]
   }
 ]
