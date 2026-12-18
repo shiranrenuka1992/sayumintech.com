@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": 1797583061466,
+    "icType": "",
+    "sortOrder": 1,
+    "name": "TPS51125",
+    "price": 600,
+    "category": "PWM / DC-DC Conversion IC",
+    "condition": "Brand New",
+    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797582764428-pngtree-laptop-yellow-motherboard-with-video-card-microchip-electrical-handling-photo-image_3412015.jpg",
+    "images": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797582764428-pngtree-laptop-yellow-motherboard-with-video-card-microchip-electrical-handling-photo-image_3412015.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797582773686-images.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797582819358-WhatsApp-Image-2026-10-25-at-14.17.27.jpeg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797582831985-images.jpg"
+    ],
+    "board": "",
+    "datasheet": "https://www.alldatasheet.com/datasheet-pdf/pdf/209845/TI/TPS51125.html",
+    "desc": "Texas Instruments Datasheets — Tps51125 Datasheet Texas Instruments. You can find Tps51125 Datasheet. Update Datasheet Everyday. Datasheet Search Engine. ALLDATASHEET- World's 1st. Distributors and Pricing. 10,000,000+ Users/Month. Types: transistor, diode, capacitor, Amplifier, MCU, Sensor.",
+    "descImages": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797583009201-images-1.png",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797583018968-download.jpg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797583034810-images.png",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797583044090-pngtree-laptop-yellow-motherboard-with-video-card-microchip-electrical-handling-photo-image_3412015.jpg"
+    ],
+    "stock": true,
+    "qtyLeft": 30,
+    "qtyBought": 30,
+    "variants": [
+      {
+        "label": "TPS51126",
+        "price": 350,
+        "stock": true,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797582690992-images.jpg"
+      },
+      {
+        "label": "TPS51127",
+        "price": 250,
+        "stock": true,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797582702267-images-1.jpg"
+      }
+    ]
+  }
+]
