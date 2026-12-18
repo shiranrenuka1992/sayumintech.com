@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": 1797599398200,
+    "icType": "",
+    "sortOrder": 1,
+    "name": "TPS51125",
+    "price": 150,
+    "category": "PWM / DC-DC Conversion IC",
+    "condition": "Used Tested",
+    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797599264344-images.jpg",
+    "images": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797599264344-images.jpg"
+    ],
+    "board": "",
+    "datasheet": "https://www.google.com/search?q=TPS51125%20datasheet%20pdf",
+    "desc": "TANKE 28 32 36 hole MTB bicycle 6 pawls 6 sealed bearings 120 clicks hubFor QR (quick release) / 142 TA (Thru alxe) Interchangeable styles.\n\n*Brand: TANKE\n\n*Model: TH-390\n\n*Material: high strength aluminum alloy\n\n*Clicks:120\n\n*Type: mountain bike, 6 nails\n\n*Number of holes: 32 holes * 14g / 36 holes * 14g\n\n*Spokes: curved spokes\n\n*Sealed bearing: front 2 and rear 4\n\n*Freehub: 7-12 speed cassette cogs\n\n*Tooth density: 6 pawls\n\n*Color: Black / Red / Pink / Purple / Colorful\n\n*Brake type: disc brake\n\n100mm / 135mm quick release\n\n100 mm / 142 mm through shaft\n\n*End cap:\n\n9mm / 10mm quick release\n\n15mm / 12mm thru alxe\n\nWeight:\n\nrear hub: 310 ± 10G\n\nfront hub: 210 ± 10G",
+    "descImages": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797599389817-WhatsApp-Image-2026-11-07-at-14.08.44.jpeg"
+    ],
+    "stock": true,
+    "qtyLeft": 50,
+    "qtyBought": 50,
+    "variants": []
+  }
+]
