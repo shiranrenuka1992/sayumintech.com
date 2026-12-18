@@ -1,5 +1,44 @@
 [
   {
+    "id": 1797600008681,
+    "icType": "",
+    "sortOrder": 50,
+    "name": "RT5680",
+    "price": 100,
+    "category": "Charging IC",
+    "condition": "Brand New",
+    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797599910579-WhatsApp-Image-2026-11-07-at-14.08.44.jpeg",
+    "images": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797599910579-WhatsApp-Image-2026-11-07-at-14.08.44.jpeg"
+    ],
+    "board": "",
+    "datasheet": "https://www.google.com/search?q=RT5680%20datasheet%20pdf",
+    "desc": "• Components: Laptop and ECU repair parts (ICs, MOSFETs, IGBTs—ECU components only, not complete ECUs), plus batteries, keyboards, chargers, tools, and chemicals (cleaner, flux, soldering supplies).\n• Repair Files & Services: Schematics, BoardView files, and BIOS downloads searchable by board number (for repair and educational use), alongside laptop motherboard repair services.\n• Social Presence: Also active as Sayumin Tec on Sayumin Tec Facebook (listed under reverse engineering).⁠",
+    "descImages": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797599978912-WhatsApp-Image-2026-10-31-at-18.38.37.jpeg",
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797600002154-WhatsApp-Image-2026-10-31-at-18.38.37.jpeg"
+    ],
+    "stock": true,
+    "qtyLeft": 45,
+    "qtyBought": 45,
+    "variants": [
+      {
+        "label": "RT5680",
+        "price": 100,
+        "stock": true,
+        "qtyLeft": 20,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797599858800-1b04be8d-34b7-44ec-84c9-6062f21924d9.jpg"
+      },
+      {
+        "label": "RT5689",
+        "price": 150,
+        "stock": true,
+        "qtyLeft": 25,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1797599894913-c80167dd-7cc4-4a20-b03e-6538e3704415.jpg"
+      }
+    ]
+  },
+  {
     "id": 1797599398200,
     "icType": "",
     "sortOrder": 1,
