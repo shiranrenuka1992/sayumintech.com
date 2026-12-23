@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": 1798048394992,
+    "icType": "",
+    "sortOrder": 1,
+    "name": "RT8223BGQW RT8223B RT 8223B 8223 DS=CA DS=CF DS=BJ DS=CD",
+    "price": 650,
+    "postFee": 260,
+    "courierFee": 480,
+    "category": "PWM / DC-DC Conversion IC",
+    "condition": "Brand New",
+    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798048100153-RT8223BGQW.jpg",
+    "images": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798048100153-RT8223BGQW.jpg"
+    ],
+    "board": "",
+    "datasheet": "",
+    "desc": "\nRT8223BGQW Product details\nGeneral Description\n\nThe RT8223A/B dual step-down, switch-mode power supply controller generates logic-supply voltages in battery-powered systems. The RT8223A/B includes two pulse-width modulation (PWM) controllers fixed at 5V/3.3V or adjustable from 2V to 5.5V. This device also features 2 linear regulators providing fixed 5V and 3.3V outputs. The linear regulator each provides up to 70mA output current with automatic linear-regulator bootstrapping to the PWM outputs. The RT8223A/B includes on-board power-up sequencing, the power good output, internal soft start, and internal soft-discharge output that prevents negative voltages on shutdown.\n\nA constant on-time PWM control scheme operates without sense resistor and provides 100ns response to load transients while maintaining a relatively constant switching frequency. The unique ultrasonic mode maintains the switching frequency above 25kHz, which eliminates noise in audio applications. Other features include diode emulation mode (DEM), which maximizes efficiency in light-load applications, and fixed-frequency PWM mode, which reduces RF interference in sensitive application.\n\n\n\nFeatures\n\n• Wide Input Voltage Range 6V to 25V\n\n• Dual Fixed 5V/3.3V Outputs or Adjustable from 2V to 5.5V, 1.5% Accuracy\n\n• Fixed 3.3V and 5V LDO Output : 70mA\n\n• 2V Reference Voltage ±1% : 50μA\n\n• Constant ON-Time Control with 100ns Load Step Response\n\n• Frequency Selectable via TONSEL Setting\n\n• RDS(ON) Current Sensing and Programmable Current Limit combined with Enable Control\n\n• Selectable PWM, DEM, or Ultrasonic Mode\n\n• Internal Soft-Start and Soft-Discharge\n\n• High Efficiency up to 97%\n\n• 5mW Quiescent Power Dissipation\n\n• Thermal Shutdown\n\n• RoHS Compliant and Halogen Free\n\n",
+    "descImages": [],
+    "stock": true,
+    "qtyLeft": 5,
+    "qtyBought": 5,
+    "variants": []
+  }
+]
