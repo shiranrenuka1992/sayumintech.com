@@ -324,7 +324,7 @@ function isMobileDevice(){return /Android|iPhone|iPad|iPod/i.test(navigator.user
 function updateSlipUI(){var m=isMobileDevice();var s=document.getElementById('slipSection');if(s) s.style.display=m?'block':'none';}
 window.addEventListener('load',updateSlipUI);
 function maskName(n){ if(!n) return ''; n=n.trim(); if(n.length<=2) return n.charAt(0)+'*'; return n.substring(0,2)+'***'+n.charAt(n.length-1); }
-function conditionBadge(p,big){ if(!p.condition) return ''; var bg=p.condition==='Brand New'?'#22c55e':(p.condition==='Used Tested'?'#0ea5e9':'#f97316'); return '<span class="condition-badge'+(big?' big':'')+'" style="background:'+bg+'">'+p.condition+'</span>'; }
+function conditionBadge(p,big){ return ''; }
 function isPaid(d){return d.paid===true||(d.paid===undefined&&d.price>0);}
 function includesHtml(d,big){var x=d.includes||{};if(!d.includes)return '';var mark=function(ok){return ok?'✅':'❌';};
 if(big)return '<div class="includes-box"><b>📋 Package Includes:</b><br>'+mark(x.bios)+' BIOS<br>'+mark(x.schematic)+' Schematic<br>'+mark(x.boardview)+' BoardView<br>'+mark(x.mbphoto)+' MB High Quality Photo</div>';
