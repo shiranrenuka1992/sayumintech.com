@@ -397,6 +397,36 @@ function openWhatsAppTrack(){window.open('https://wa.me/'+CONFIG.whatsapp+'?text
 function addToCart(pid,variantIdx){var prod=null;for(var i=0;i<products.length;i++)if(products[i].id===pid)prod=products[i];if(!prod)return;var itemName=prod.name+(prod.condition?' ('+prod.condition+')':'');var itemPrice=prod.price;var itemImg=prod.img;if(variantIdx!==undefined&&variantIdx!==null&&prod.variants&&prod.variants[variantIdx]){var v=prod.variants[variantIdx];if(!variantInStock(v))return;itemName=prod.name+' - '+v.label+(prod.condition?' ('+prod.condition+')':'');itemPrice=v.price;if(v.img)itemImg=v.img;}else if(!prod.stock)return;for(var i=0;i<cart.length;i++)if(cart[i].id===pid&&cart[i].name===itemName){cart[i].qty++;updateCartCount();return;}cart.push({id:pid,name:itemName,price:itemPrice, category:prod.category,qty:1,img:itemImg, postFee:(prod.postFee===undefined?210:prod.postFee), courierFee:(prod.courierFee===undefined?380:prod.courierFee)});updateCartCount();}
 function requestStock(pid){var p=null;for(var i=0;i<products.length;i++)if(products[i].id===pid)p=products[i];var varTxt='';if(p.variants&&selectedVariantIndex>=0&&p.variants[selectedVariantIndex])varTxt='\n• Option: '+p.variants[selectedVariantIndex].label;if(p.condition)varTxt+='\n• Condition: '+p.condition;var msg='SAYUMIN TECH - Stock Request\n\n• Item: '+p.name+varTxt+'\n• Category: '+p.category+'\n\nStock thiyenawada?';window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg),'_blank');}
 function updateCartCount(){var t=0;for(var i=0;i<cart.length;i++)t+=cart[i].qty;document.getElementById('cartCount').textContent=t;}
+ function getDeliveryFees(){
+var post=0,courier=0,postOk=true;
+for(var i=0;i<cart.length;i++){
+var pf=(cart[i].postFee===undefined?210:cart[i].postFee);
+var cf=(cart[i].courierFee===undefined?380:cart[i].courierFee);
+if(pf===0)postOk=false;
+if(pf>post)post=pf;
+if(cf>courier)courier=cf;
+}
+return{post:post,courier:courier,postOk:postOk};
+}
+function cartSubTotal(){
+var t=0;
+for(var i=0;i<cart.length;i++)t+=cart[i].price*cart[i].qty;
+return t;
+}
+function updateDeliveryTotal(){
+var ct=document.getElementById('cartTotal');
+if(cart.length===0){ct.innerHTML='';return;}
+var fees=getDeliveryFees();
+var sel=document.querySelector(
+'input[name="deliveryMethod"]:checked');
+var method=sel?sel.value:'pronto';
+var fee=(method==='post')?fees.post:fees.courier;
+var sub=cartSubTotal();
+ct.innerHTML='Items: Rs '+sub+'<br>'
++'Delivery: Rs '+fee+'<br>'
++'<span style="color:#22c55e">Total to Pay: Rs '
++(sub+fee)+'</span>';
+} 
 function openCart(){updateSlipUI();var m=document.getElementById('cartModal');var ci=document.getElementById('cartItems');var ct=document.getElementById('cartTotal');if(cart.length===0){ci.innerHTML='<div style="color:#64748b;padding:20px;text-align:center">Cart empty 🛒</div>';ct.innerHTML='';}else{var h='';var tot=0;for(var i=0;i<cart.length;i++){var it=cart[i];var itTot=it.price*it.qty;tot+=itTot;h+='<div class="cart-item"><div><div style="font-weight:600;font-size:16px">'+it.name+'</div><div style="margin-top:6px"><button class="qty-btn" onclick="changeQty('+i+',-1)">-</button><span style="margin:0 10px;font-weight:700">'+it.qty+'</span><button class="qty-btn" onclick="changeQty('+i+',1)">+</button></div></div><div style="text-align:right"><div style="font-weight:700;color:#38bdf8">Rs '+itTot+'</div><button class="remove-btn" onclick="removeFromCart('+i+')">X</button></div></div>';}ci.innerHTML=h;ct.innerHTML='Total: Rs '+tot;}m.style.display='flex';}
 function changeQty(i,c){cart[i].qty+=c;if(cart[i].qty<=0)cart.splice(i,1);updateCartCount();openCart();}
 function closeCart(){document.getElementById('cartModal').style.display='none';}
