@@ -41,7 +41,7 @@
     "desc": "\nGeneral Description\nThe RT8207L/M provides a complete power supply for both DDRII/DDRIII/Low-Power DDRIII/DDRIV memory systems. It integrates a synchronous PWM buck controller with a 1.5A sink/source tracking linear regulator and buffered low noise reference.\n\nFeatures\n● PWM Controller\n   ► Resistor Programmable Current Limit by Low Side\n      RDS(ON) Sense\n   ► Quick Load Step Response Within 100ns\n   ► 1% VVDDQ Accuracy Over Line and Load\n   ► Fixed 1.8V (DDRII), 1.5V (DDRIII) or Adjustable\n      0.75V to 3.3V Output Range for 1.35V (Low-Power\n      DDRIII) and 1.2V (DDRIV)\n   ► 4.5V to 26V Battery Input Range\n   ► Resistor Programmable Frequency\n   ► Over/Under Voltage Protection\n   ► Internal Current Limit Ramp Soft-Start\n   ► Drives Large Synchronous-Rectifier FETs\n   ► Power Good Indicator\n● 1.5A LDO (VTT), Buffered Reference (VTTREF)\n   ► Capable to Sink and Source 1.5A\n   ► External Input Available to Minimize Power Losses\n   ► Integrated Divider Tracks 1/2 VDDQ for Both VTT\n      and VTTREF\n   ► Buffered Low Noise 10mA VTTREF Output\n   ► Remote Sensing (VTTSNS)\n   ► ±20mV Accuracy for Both VTTREF and VTT\n   ► Supports High-Z in S3 and Soft-Off in S4/S5\n● RoHS Compliant and Halogen Free",
     "descImages": [],
     "stock": true,
-    "qtyLeft": 7,
+    "qtyLeft": 6,
     "qtyBought": 7,
     "variants": []
   }
