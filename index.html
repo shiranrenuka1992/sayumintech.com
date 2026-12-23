@@ -257,7 +257,7 @@ onchange="updateDeliveryTotal()" style="width:auto">
 * Orders after 4.30 p.m will be handed to courier on next day.<br>
 * Tracking number will be sent to your WhatsApp.<br>
 * We use Prompt XP Courier, other service can be arranged if you prefer.<br>
-* Courier charges paid by customer.<br>
+* Delivery charge is included in the total above.<br>
 * No COD.<br>
 * Digital (BIOS / Schematic) sent via WhatsApp / Email.<br>
 * Please send the slip clearly.
@@ -441,7 +441,7 @@ async function checkoutWhatsApp(){
  if(isMobile){ if(!slipInput.files || slipInput.files.length===0){alert('Please Upload Slip! 📸');return;} slipFile=slipInput.files[0]; }
  var lines=[]; lines.push('*SAYUMIN TECH - New Order*'); lines.push(''); lines.push('Name: '+name); lines.push('Phone 1: '+p1); lines.push('Phone 2: '+p2); lines.push('Address: '+addr); lines.push('');
  var total=0; for(var i=0;i<cart.length;i++){ var itTot=cart[i].price*cart[i].qty; total+=itTot; lines.push('• '+cart[i].name+' x'+cart[i].qty+' - Rs '+itTot); if(cart[i].img){ lines.push('  Photo: '+cart[i].img); } }
- var fees=getDeliveryFees(); var sel=document.querySelector( 'input[name="deliveryMethod"]:checked'); var method=sel?sel.value:'pronto'; var dFee=(method==='post')?fees.post:fees.courier; var dName=(method==='post')? 'Register Post (2-5 Days)':'Pronto Express (1-2 Days)'; lines.push(''); lines.push('Items Total: Rs '+total); lines.push('Delivery: '+dName+' - Rs '+dFee); lines.push('*Total to Pay: Rs '+(total+dFee)+'*'); lines.push(''); lines.push('Please read:'); lines.push('* Items will be handed to courier only after payment confirmation.'); lines.push('* Orders after 4.30 p.m will be handed to courier on next day.'); lines.push('* Tracking number will be sent to your WhatsApp.'); lines.push('* We use Prompt XP Courier, other service can be arranged if you prefer.'); lines.push('* Courier charges paid by customer.'); lines.push('* No COD.'); lines.push('* Digital items sent via WhatsApp/Email.'); lines.push('* Please send slip clearly.');
+ var fees=getDeliveryFees(); var sel=document.querySelector( 'input[name="deliveryMethod"]:checked'); var method=sel?sel.value:'pronto'; var dFee=(method==='post')?fees.post:fees.courier; var dName=(method==='post')? 'Register Post (2-5 Days)':'Pronto Express (1-2 Days)'; lines.push(''); lines.push('Items Total: Rs '+total); lines.push('Delivery: '+dName+' - Rs '+dFee); lines.push('*Total to Pay: Rs '+(total+dFee)+'*'); lines.push(''); lines.push('Please read:'); lines.push('* Items will be handed to courier only after payment confirmation.'); lines.push('* Orders after 4.30 p.m will be handed to courier on next day.'); lines.push('* Tracking number will be sent to your WhatsApp.'); lines.push('* We use Prompt XP Courier, other service can be arranged if you prefer.'); lines.push('* Delivery charge is included in the total above.'); lines.push('* No COD.'); lines.push('* Digital items sent via WhatsApp/Email.'); lines.push('* Please send slip clearly.');
  var message=lines.join('\n');
  if(isMobile && slipFile && navigator.canShare && navigator.canShare({files:[slipFile]})){ try{ await navigator.share({title:'SAYUMIN TECH - New Order', text:message, files:[slipFile]}); return; } catch(e){ if(e.name==='AbortError') return; } }
  try{ await navigator.clipboard.writeText(message); }catch(e){}
