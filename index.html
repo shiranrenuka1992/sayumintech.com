@@ -348,7 +348,7 @@ function matchesCategory(p){
   for(var i=0;i<subs.length;i++){ if(pc===subs[i]) return true; }
   return false;
 }
-function filterAll(){var s=document.getElementById('searchInput').value.toLowerCase();filteredProducts=[];for(var i=0;i<products.length;i++){var p=products[i];var varTxt=(p.variants&&p.variants.length)?p.variants.map(function(v){return v.label||'';}).join(' ').toLowerCase():'';if(matchesCategory(p)&&(p.name.toLowerCase().includes(s)||(p.board||"").toLowerCase().includes(s)||(p.condition||"").toLowerCase().includes(s)||varTxt.includes(s)))filteredProducts.push(p);}filteredDownloads=[];for(var i=0;i<downloads.length;i++){if(downloads[i].name.toLowerCase().includes(s)||(downloads[i].board||"").toLowerCase().includes(s))filteredDownloads.push(downloads[i]);}currentPage=1;currentDownloadPage=1;renderProductsPage();renderDownloadsPage();}
+function filterAll(){var s=document.getElementById('searchInput').value.toLowerCase();filteredProducts=[];for(var i=0;i<products.length;i++){var p=products[i];var varTxt=(p.variants&&p.variants.length)?p.variants.map(function(v){return v.label||'';}).join(' ').toLowerCase():'';if(matchesCategory(p)&&(p.name.toLowerCase().includes(s)||(p.board||"").toLowerCase().includes(s)||(p.condition||"").toLowerCase().includes(s)||varTxt.includes(s)))filteredProducts.push(p);}filteredDownloads=[];for(var i=0;i<downloads.length;i++){if(downloads[i].name.toLowerCase().includes(s)||(downloads[i].board||"").toLowerCase().includes(s))filteredDownloads.push(downloads[i]);}currentPage=1;currentDownloadPage=1;shownCount=24;renderProductsPage();renderDownloadsPage();}
 function renderProducts(arr){
 var list=document.getElementById('productList');
 if(arr.length===0){
