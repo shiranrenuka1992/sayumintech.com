@@ -314,7 +314,7 @@ function copyBank(num,msg){
  else{var ta=document.createElement('textarea');ta.value=num;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();alert(msg);}
 }
 function isMobileDevice(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);}
-function updateSlipUI(){$('slipSection').style.display='block';}
+📸 Upload Payment Slip (Optional)
 window.addEventListener('load',updateSlipUI);
 function maskName(n){n=(n||'').trim();if(n.length<=2)return n.charAt(0)+'*';return n.substring(0,2)+'***'+n.charAt(n.length-1);}
 function isPaid(d){return d.paid===true||(d.paid===undefined&&d.price>0);}
