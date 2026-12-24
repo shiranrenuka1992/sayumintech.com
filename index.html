@@ -677,7 +677,7 @@ async function checkoutWhatsApp(){
  if(!name||!p1||!p2||!addr)return alert('Please fill Name, Phone 1, Phone 2, Address!');
  var mobile=isMobileDevice(),slipFile=null;
  if(mobile){
-  if(!$('slipFile').files.length)return alert('Please Upload Slip! 📸');
+  if(!$('slipFile').files.length)return showMsg('Please Upload Your Payment Slip! 📸');
   slipFile=$('slipFile').files[0];
  }
  var lines=['*SAYUMIN TECH - New Order*','','Name: '+name,'Phone 1: '+p1,'Phone 2: '+p2,'Address: '+addr,''];
