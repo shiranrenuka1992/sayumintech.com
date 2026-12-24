@@ -670,18 +670,19 @@ async function checkoutWhatsApp(){
  if(!cart.length)return alert('Cart empty!');
  var name=$('custName').value.trim(),p1=$('custPhone1').value.trim(),p2=$('custPhone2').value.trim(),addr=$('custAddress').value.trim();
  if(!name||!p1||!p2||!addr)return alert('Please fill Name, Phone 1, Phone 2, Address!');
- var mobile=isMobileDevice(),slipFile=null;
- if(mobile){
-  if(!$('slipFile').files.length)return alert('Please Upload Slip! 📸');
-  slipFile=$('slipFile').files[0];
- }
- var lines=['*SAYUMIN TECH - New Order*','','Name: '+name,'Phone 1: '+p1,'Phone 2: '+p2,'Address: '+addr,''];
+ if(!$('slipFile').files.length)return alert('Please Upload Slip! 📸');
+ var rawSlip=$('slipFile').files[0];
+ var now=new Date(),pad=function(n){return String(n).padStart(2,'0');};
+ var orderId='ST-'+String(now.getFullYear()).slice(2)+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'-'+p1.replace(/\D/g,'').slice(-4);
+ var ext=rawSlip.name.includes('.')?'.'+rawSlip.name.split('.').pop():'';
+ var slipFile=new File([rawSlip],orderId+ext,{type:rawSlip.type});
+ var lines=['*SAYUMIN TECH - New Order*','Order ID: '+orderId,'','Name: '+name,'Phone 1: '+p1,'Phone 2: '+p2,'Address: '+addr,''];
  cart.forEach(function(it){
   lines.push('• '+it.name+' x'+it.qty+' - Rs '+(it.price*it.qty));
   if(it.img)lines.push('  Photo: '+it.img);
  });
  var d=deliveryChoice(),sub=cartSubTotal();
- lines.push('','Items Total: Rs '+sub,'Delivery: '+d.name+' - Rs '+d.fee,'*Total to Pay: Rs '+(sub+d.fee)+'*','',
+ lines.push('','Items Total: Rs '+sub,'Delivery: '+d.name+' - Rs '+d.fee,'*Total to Pay: Rs '+(sub+d.fee)+'*','Slip File: '+slipFile.name,'',
  'Please read:',
  '* Items will be handed to courier only after payment confirmation.',
  '* Orders after 4.30 p.m will be handed to courier on next day.',
@@ -692,14 +693,14 @@ async function checkoutWhatsApp(){
  '* Digital items sent via WhatsApp/Email.',
  '* Please send slip clearly.');
  var message=lines.join('\n');
- if(mobile&&slipFile&&navigator.canShare&&navigator.canShare({files:[slipFile]})){
+ if(navigator.canShare&&navigator.canShare({files:[slipFile]})){
   try{await navigator.share({title:'SAYUMIN TECH - New Order',text:message,files:[slipFile]});return;}
   catch(e){if(e.name==='AbortError')return;}
  }
  try{await navigator.clipboard.writeText(message);}catch(e){}
+ alert('Order details copied! WhatsApp එක ඇරුණම paste කරලා, ඊට පස්සේ slip එකත් එවන්න. Slip file name: '+slipFile.name);
  wa(message);
 }
-
 /* ---------- REVIEWS ---------- */
 function approvedReviews(){return reviews.filter(function(r){return r.approved!==false;});}
 function reviewCard(r){
