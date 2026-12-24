@@ -319,6 +319,7 @@ function copyBank(num,msg){
 }
 function isMobileDevice(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);}
 function updateSlipUI(){$('slipSection').style.display='block';}
+function showMsg(t){$('msgText').textContent=t;$('msgModal').style.display='flex';}
 window.addEventListener('load',updateSlipUI);
 function maskName(n){n=(n||'').trim();if(n.length<=2)return n.charAt(0)+'*';return n.substring(0,2)+'***'+n.charAt(n.length-1);}
 function isPaid(d){return d.paid===true||(d.paid===undefined&&d.price>0);}
