@@ -128,8 +128,16 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 @media(max-width:700px){
 .product-grid{grid-template-columns:repeat(2,1fr)}
 .hero{padding:10px 10px 4px}.logo{font-size:16px}.search-box{font-size:14px}.cart-icon{padding:9px 11px;font-size:13px}
-#detailModal{padding:0}#detailModal .modal-content{max-width:100%;height:100%;max-height:100%;border-radius:0;padding:14px}
-.detail-main{height:420px}.hero-title{font-size:20px;margin:8px 0 4px}
+#detailModal{padding:0}#detailModal .modal-content{max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding:12px 12px 84px}
+.detail-main{height:38dvh;min-height:240px}.detail-main img{padding:6px}
+.detail-thumbs{margin-top:6px}.detail-thumbs img{width:54px;height:54px}
+#detailModal h3{font-size:21px!important;line-height:1.3!important;margin:8px 0 4px!important}
+#detailPrice{font-size:23px!important;margin:6px 0!important}
+#detailModal .detail-btn{padding:14px;font-size:17px;margin-top:10px}
+#detailAddBtn{position:fixed;left:12px;right:12px;bottom:12px;width:auto;z-index:210;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#detailModal p{font-size:16px!important;line-height:1.65!important;padding:13px!important;margin-top:12px!important}
+.variant-btn{padding:9px 12px;font-size:14px}
+.hero-title{font-size:20px;margin:8px 0 4px}
 .hero-sub{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hero-sub-2{display:none}
 .code-banner{padding:8px;margin-bottom:8px}.code-banner-small{font-size:24px;letter-spacing:4px;padding-left:4px}
@@ -236,7 +244,7 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 <button class="copy-btn" style="background:#dc2626" onclick="copyBank('152200130073420','People Bank Copied ✅')">📋 Copy People's No</button></div>
 </div>
 <div style="margin-top:10px" id="slipSection">
-<label style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;font-weight:700;cursor:pointer">📸 Slip ➕
+<label style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;font-weight:700;cursor:pointer">📸 Slip ➕ (Optional)
 <input type="file" id="slipFile" accept="image/*,.pdf" onchange="showSlipPreview(this)" style="display:none"></label>
 <div id="slipPreview" style="margin-top:8px;text-align:center"></div>
 </div>
@@ -675,11 +683,7 @@ async function checkoutWhatsApp(){
  if(!cart.length)return alert('Cart empty!');
  var name=$('custName').value.trim(),p1=$('custPhone1').value.trim(),p2=$('custPhone2').value.trim(),addr=$('custAddress').value.trim();
  if(!name||!p1||!p2||!addr)return alert('Please fill Name, Phone 1, Phone 2, Address!');
- var mobile=isMobileDevice(),slipFile=null;
- if(mobile){
-  if(!$('slipFile').files.length)return showMsg('Please Upload Your Payment Slip! 📸');
-  slipFile=$('slipFile').files[0];
- }
+ var slipFile=$('slipFile').files.length?$('slipFile').files[0]:null;
  var lines=['*SAYUMIN TECH - New Order*','','Name: '+name,'Phone 1: '+p1,'Phone 2: '+p2,'Address: '+addr,''];
  cart.forEach(function(it){
   lines.push('• '+it.name+' x'+it.qty+' - Rs '+(it.price*it.qty));
@@ -697,7 +701,7 @@ async function checkoutWhatsApp(){
  '* Digital items sent via WhatsApp/Email.',
  '* Please send slip clearly.');
  var message=lines.join('\n');
- if(mobile&&slipFile&&navigator.canShare&&navigator.canShare({files:[slipFile]})){
+ if(slipFile&&navigator.canShare&&navigator.canShare({files:[slipFile]})){
   try{await navigator.share({title:'SAYUMIN TECH - New Order',text:message,files:[slipFile]});return;}
   catch(e){if(e.name==='AbortError')return;}
  }
