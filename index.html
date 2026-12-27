@@ -241,7 +241,10 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 <button class="copy-btn" style="background:#dc2626" onclick="copyBank('152200130073420','People Bank Copied ✅')">📋 Copy People's No</button></div>
 </div>
 <div id="slipSection" style="margin-top:10px;background:#fef3c7;border:1.5px solid #fbbf24;padding:14px;border-radius:12px;color:#92400e;font-size:15px;line-height:1.7;text-align:center">
-📸 <b>Bank Slip:</b> Checkout karala order message eka yawapu pasu, <b>slip eka wenama photo ekak widihata</b> e WhatsApp chat ekatama ewanna.
+📸 <b>Bank Slip:</b> After checkout, please send the slip as a separate photo to the same WhatsApp chat.
+<button type="button" onclick="document.getElementById('slipFile').click()" style="width:100%;padding:12px;margin-top:10px;background:#f59e0b;border:none;color:#fff;border-radius:10px;font-weight:800;cursor:pointer;font-size:16px">📸 Select Slip Photo</button>
+<input type="file" id="slipFile" accept="image/*" style="display:none" onchange="showSlipPreview(this)">
+<div id="slipPreview" style="margin-top:10px"></div>
 </div>
 <div class="cart-notes"><h4 style="margin-bottom:10px;color:#92400e">🙏 Please read this!</h4>
 * Items will be handed to courier only after payment confirmation.<br>
