@@ -1,5 +1,28 @@
 [
   {
+    "id": 1798380414266,
+    "icType": "RT",
+    "sortOrder": 1,
+    "name": "RT7291AGQUF RT7291A 39=1J 39=1K 39=1C 39= RT7291BGQUF RT7291B 4M=1J 4M=3C 4M= QFN-16",
+    "price": 123,
+    "postFee": 210,
+    "courierFee": 123,
+    "category": "PWM / DC-DC Conversion IC",
+    "condition": "",
+    "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378383/RT7291BGQUF.jpg",
+    "images": [
+      "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378383/RT7291BGQUF.jpg"
+    ],
+    "board": "",
+    "datasheet": "https://datasheet4u.com/datasheets/Richtek/RT7291A/1346486",
+    "desc": "The RT7291A/B is a synchronous Buck converter with\nAdvanced Constant On-Time (ACOT®) mode control. The\nmain control loop of the RT7291A/B uses an ACOT® mode\ncontrol which provides a very fast transient response with\nno external compensators. The RT7291A/B operates from\n5V to 23V input voltage, provides a 5V LDO and a 300kHz\nCLK to drive an external charge pump. OCP, UVP and\nOVP are included in the RT7291A/B. This IC also provides\na 1.5ms internal soft-start function and an open-drain power\ngood indicator",
+    "descImages": [],
+    "stock": true,
+    "qtyLeft": 123,
+    "qtyBought": 123,
+    "variants": []
+  },
+  {
     "id": 1798381230161,
     "icType": "RT",
     "sortOrder": 2,
@@ -19,29 +42,6 @@
     "descImages": [],
     "stock": false,
     "qtyLeft": 0,
-    "qtyBought": 0,
-    "variants": []
-  },
-  {
-    "id": 1798380414266,
-    "icType": "RT",
-    "sortOrder": 1,
-    "name": "RT7291AGQUF RT7291A 39=1J 39=1K 39=1C 39= RT7291BGQUF RT7291B 4M=1J 4M=3C 4M= QFN-16",
-    "price": 1234,
-    "postFee": 210,
-    "courierFee": 380,
-    "category": "RAM VTT / VDDQ",
-    "condition": "",
-    "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378383/RT7291BGQUF.jpg",
-    "images": [
-      "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378383/RT7291BGQUF.jpg"
-    ],
-    "board": "",
-    "datasheet": "https://datasheet4u.com/datasheets/Richtek/RT7291A/1346486",
-    "desc": "The RT7291A/B is a synchronous Buck converter with\nAdvanced Constant On-Time (ACOT®) mode control. The\nmain control loop of the RT7291A/B uses an ACOT® mode\ncontrol which provides a very fast transient response with\nno external compensators. The RT7291A/B operates from\n5V to 23V input voltage, provides a 5V LDO and a 300kHz\nCLK to drive an external charge pump. OCP, UVP and\nOVP are included in the RT7291A/B. This IC also provides\na 1.5ms internal soft-start function and an open-drain power\ngood indicator",
-    "descImages": [],
-    "stock": true,
-    "qtyLeft": 4,
     "qtyBought": 0,
     "variants": []
   },
