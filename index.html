@@ -592,7 +592,7 @@ function requestStock(pid){
  var p=findById(products,pid);if(!p)return;
  var extra='';
  if(p.variants&&selectedVariantIndex>=0&&p.variants[selectedVariantIndex])extra+='\n• Option: '+p.variants[selectedVariantIndex].label;
- wa('SAYUMIN TECH - Stock Request\n\n• Item: '+p.name+extra+'\n• Category: '+p.category+'\n\nStock thiyenawada?');
+ wa('SAYUMIN TECH - Stock Request\n\n• Item: '+p.name+extra+'\n• Category: '+p.category+'\n\nIn how many days can it be purchased?');
 }
 function addToCart(pid,variantIdx){
  var prod=findById(products,pid);if(!prod)return;
