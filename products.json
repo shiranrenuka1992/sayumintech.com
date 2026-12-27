@@ -46,6 +46,29 @@
     "variants": []
   },
   {
+    "id": 1798407127583,
+    "icType": "RT",
+    "sortOrder": 4,
+    "name": "RT8205CGQW RT8205C CL=CF CL=.. QFN-24",
+    "price": 123,
+    "postFee": 210,
+    "courierFee": 380,
+    "category": "PWM / DC-DC Conversion IC",
+    "condition": "",
+    "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378386/RT8205CGQW.jpg",
+    "images": [
+      "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378386/RT8205CGQW.jpg"
+    ],
+    "board": "",
+    "datasheet": "https://www.alldatasheet.com/datasheet-pdf/marking/475849/RICHTEK/RT8205CGQW.html",
+    "desc": "The RT8205A/B/C dual step-down, switch-mode power-\nsupply controller generates logic-supply voltages in\nbattery-powered systems. The RT8205A/B/C includes two\npulse-width modulation (PWM) controllers fixed at 5V/\n3.3V or adjustable from 2V to 5.5V. An alternative LGATE1\noutput LG1_CP can be used for external charge pump\n(RT8205B). And an optional external charge pump can be\nmonitored through SECFB (RT8205C). This device also\nfeatures 2 linear regulators providing fixed 5V and 3.3V\noutputs. The linear regulator each provides up to 70mA\noutput current with automatic linear-regulator bootstrapping\nto the PWM outputs. The RT8205A/B/C includes on-board\npower-up sequencing, the power-good output, internal soft-\nstart, and internal soft-discharge output that prevents\nnegative voltages on shutdown.\nA constant on-time PWM control scheme operates without\nsense resistor and provides 100ns response to load\ntransients while maintaining a relatively constant switching\nfrequency. The unique ultrasonic mode maintains the\nswitching frequency above 25kHz, which eliminates noise\nin audio applications. Other features include diode-\nemulation mode (DEM), which maximizes efficiency in\nlight-load applications, and fixed-frequency PWM mode,\nwhich reduces RF interference in sensitive application",
+    "descImages": [],
+    "stock": true,
+    "qtyLeft": 123,
+    "qtyBought": 123,
+    "variants": []
+  },
+  {
     "id": 1798381695624,
     "icType": "RT",
     "sortOrder": 3,
