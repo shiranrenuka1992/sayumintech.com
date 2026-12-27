@@ -21,5 +21,28 @@
     "qtyLeft": 0,
     "qtyBought": 0,
     "variants": []
+  },
+  {
+    "id": 1798381230161,
+    "icType": "RT",
+    "sortOrder": 2,
+    "name": "RT8206BGQW RT8206B GQW QFN32",
+    "price": 578,
+    "postFee": 210,
+    "courierFee": 380,
+    "category": "PWM / DC-DC Conversion IC",
+    "condition": "",
+    "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378386/RT8206BGQW.jpg",
+    "images": [
+      "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378386/RT8206BGQW.jpg"
+    ],
+    "board": "",
+    "datasheet": "https://www.alldatasheet.com/datasheet-pdf/pdf/519497/RICHTEK/RT8206BGQW.html",
+    "desc": "\nThe RT8206A/B dual step-down, Switch Mode Power Supply (SMPS) controller generates logic supply voltages in battery powered systems. The RT8206A/B includes two Pulse Width Modulation (PWM) controllers fixed at 5V/3.3V or adjustable from 2V to 5.5V. An optional external charge pump can be monitored through SECFB (RT8206A). This device also features a linear regulator providing a fixed 5V output. The linear regulator provides up to 70mA output current with automatic linear regulator bootstrapping to the BYP input. The RT8206A/B includes on-board power up sequencing, the power good outputs, internal soft-start, and internal soft-discharge output that prevents negative voltages on shutdown.\nA constant on-time PWM control scheme operates without sense resistors and provides 100ns response to load transients while maintaining a relatively constant switching frequency. The unique ultrasonic mode maintains the switching frequency above 25kHz, which eliminates noise in audio applications. Other features include Diode Emulation Mode (DEM), which maximizes efficiency in light load applications, and fixed frequency PWM mode, which reduces RF interference in sensitive application.\nThe RT8206A/B is available in the WQFN-32L 5x5 package.\n\nFeatures\n● Wide Input Voltage Range 6V to 25V\n● Dual Fixed 5V/3.3V Outputs or Adjustable from 2V\n   to 5.5V, 1.5% Accuracy\n● Secondary Feedback Input Maintains Charge Pump\n   Voltage (RT8206A)\n● Independent Enable and Power Good\n● 5V Fixed LDO Output : 70mA\n● 2V Reference Voltage ±1% : 50μA\n● Constant ON-Time Control with 100ns Load Step\n   Response\n● Frequency Selectable via TON Setting\n● RDS(ON) Current Sensing and Programmable Current\n   Limit\n● Selectable PWM, DEM or Ultrasonic Mode\n● Internal Soft-Start with 5 Steps Current Limiting and\n   Soft-Discharge\n● High Efficiency Up to 97%\n● 5mW Quiescent Power Dissipation\n● Thermal Shutdown\n● RoHS Compliant and Halogen Free",
+    "descImages": [],
+    "stock": false,
+    "qtyLeft": 0,
+    "qtyBought": 0,
+    "variants": []
   }
 ]
