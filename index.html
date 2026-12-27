@@ -387,11 +387,21 @@ function selectSubCategory(s){currentSubCategory=s;loadSubCategories();filterAll
 function matchesCategory(p){
  if(currentCategory==='All'||currentCategory==='BIOS / Schematic / BoardView')return true;
  var pc=(p.category||'').trim();
- if(currentSubCategory!=='All')return pc===currentSubCategory;
- if(pc===currentCategory)return true;
- if(pc==='Laptop Repair Components'&&currentCategory==='Laptop Repair Component')return true;
- if(pc==='ECU Components (IC / MOSFET / IGBT)'&&currentCategory==='ECU Repair Component')return true;
- return (SUB_CATS[currentCategory]||[]).indexOf(pc)>=0;
+ var places=p.categories||[];
+ var map={
+ "Charging IC":"For Laptop Repair|Components","PWM / DC-DC Conversion IC":"For Laptop Repair|Components","CPU Core / GPU Power":"For Laptop Repair|Components","RAM VTT / VDDQ":"For Laptop Repair|Components","Super IO / EC":"For Laptop Repair|Components","BIOS IC":"For Laptop Repair|Components","MOSFET":"For Laptop Repair|Components","Capacitor / Resistor":"For Laptop Repair|Components","LVDS / EDP / HDD Cable":"For Laptop Repair|Components","DC Jack / Port / Connector":"For Laptop Repair|Components","Cooling Fan":"For Laptop Repair|Components","Laptop Repair Component":"For Laptop Repair|Components","Laptop Repair Components":"For Laptop Repair|Components",
+ "Auto ECU Chip":"For ECU Repair|Components","ECU Driver IC":"For ECU Repair|Components","Power IC":"For ECU Repair|Components","Communication IC - CAN IC":"For ECU Repair|Components","Dashboard IC":"For ECU Repair|Components","Bosch ECU IC":"For ECU Repair|Components","Car EEPROM":"For ECU Repair|Components","Vehicle Repair Other Components":"For ECU Repair|Components","ECU Repair Component":"For ECU Repair|Components",
+ "Other Components":"Other Electronic Repairs|Components",
+ "Programmer":"Programming|Tools","Programming Socket & Adapter":"Programming|Accessories","Programming Ribbon & Flex":"Programming|Accessories","Programming Accessories":"Programming|Accessories",
+ "Soldering Tools":"Repair Tools & Accessories|Tools","Digital Tools":"Repair Tools & Accessories|Tools","Stencil":"Repair Tools & Accessories|Tools","Other Repair Tools":"Repair Tools & Accessories|Tools","Tools":"Repair Tools & Accessories|Tools",
+ "Soldering":"Repair Tools & Accessories|Accessories","Glue & Tape":"Repair Tools & Accessories|Accessories","Cleaner & Thermal":"Repair Tools & Accessories|Accessories","Repair Accessories":"Repair Tools & Accessories|Accessories","Solder Wire":"Repair Tools & Accessories|Accessories","Solder Paste":"Repair Tools & Accessories|Accessories","Flux":"Repair Tools & Accessories|Accessories","PCB Cleaner":"Repair Tools & Accessories|Accessories","IPA Cleaner":"Repair Tools & Accessories|Accessories","Thermal Paste":"Repair Tools & Accessories|Accessories","Thermal Pad":"Repair Tools & Accessories|Accessories"};
+ if(map[pc]&&places.indexOf(map[pc])<0)places=places.concat([map[pc]]);
+ if(pc.indexOf('|')>=0&&places.indexOf(pc)<0)places=places.concat([pc]);
+ for(var i=0;i<places.length;i++){
+  var parts=String(places[i]).split('|');
+  if(parts[0]===currentCategory&&(currentSubCategory==='All'||parts[1]===currentSubCategory))return true;
+ }
+ return false;
 }
 function filterAll(){
  var s=$('searchInput').value.toLowerCase();
