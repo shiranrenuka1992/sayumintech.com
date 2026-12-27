@@ -41,7 +41,7 @@
     "desc": "The RT7291A/B is a synchronous Buck converter with\nAdvanced Constant On-Time (ACOT®) mode control. The\nmain control loop of the RT7291A/B uses an ACOT® mode\ncontrol which provides a very fast transient response with\nno external compensators. The RT7291A/B operates from\n5V to 23V input voltage, provides a 5V LDO and a 300kHz\nCLK to drive an external charge pump. OCP, UVP and\nOVP are included in the RT7291A/B. This IC also provides\na 1.5ms internal soft-start function and an open-drain power\ngood indicator",
     "descImages": [],
     "stock": true,
-    "qtyLeft": 2,
+    "qtyLeft": 4,
     "qtyBought": 0,
     "variants": []
   },
