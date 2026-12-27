@@ -668,7 +668,7 @@ function checkoutWhatsApp(){
  if(!name||!p1||!p2||!addr)return alert('Please fill Name, Phone 1, Phone 2, Address!');
 var now=new Date();
 var orderId='ST-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
- var lines=['*SAYUMIN TECH - New Order*','','Name: '+name,'Phone 1: '+p1,'Phone 2: '+p2,'Address: '+addr,''];
+ var lines=['*SAYUMIN TECH - New Order*','Order ID: '+orderId,'','Name:'+name,'Phone 1: '+p1,'Phone 2: '+p2,'Address: '+addr,''];
  cart.forEach(function(it){
   lines.push('• '+it.name+' x'+it.qty+' - Rs '+(it.price*it.qty));
   if(it.img)lines.push('  Photo: '+it.img);
