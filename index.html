@@ -828,7 +828,7 @@ loadNotice();
 Promise.all([fetchJSON('products.json'),fetchJSON('downloads.json'),fetchJSON('reviews.json')]).then(function(res){
  products=res[0]||[];downloads=res[1]||[];reviews=res[2]||[];
  sortByOrder(products);sortByOrder(downloads);
- loadCategories();filterAll();renderReviews();
+ loadCategories();filterAll();renderReviews(); var pid=new URLSearchParams(location.search).get('p'); if(pid)openProduct(parseInt(pid));
 });
 </script>
 </body></html>
