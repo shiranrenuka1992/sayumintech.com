@@ -79,12 +79,12 @@
     "icType": "RT",
     "sortOrder": 3,
     "name": "RT8207MZQW RT8207M J7 EB J7=EB J7-EB J7 FM QFN20",
-    "price": 123,
+    "price": 1000,
     "postFee": 210,
     "courierFee": 380,
     "category": "Auto ECU Chip",
     "categories": [
-      "For ECU Repair|Components"
+      "For Laptop Repair|Components"
     ],
     "condition": "",
     "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378388/RT8207MZQW.jpg",
@@ -97,8 +97,8 @@
     "descImages": [],
     "isNew": true,
     "stock": true,
-    "qtyLeft": 123,
-    "qtyBought": 123,
+    "qtyLeft": 7,
+    "qtyBought": 7,
     "variants": []
   }
 ]
