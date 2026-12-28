@@ -424,7 +424,7 @@ function searchScore(p,s){
  return -1;
 }
 function filterAll(){
- var s=$('searchInput').value.trim().toLowerCase();
+ var s=$('searchInput').value.trim().toLowerCase();  $('clearSearch').style.display=s?'block':'none';
  if(s===''){
   filteredProducts=products.filter(matchesCategory);
  }else{
