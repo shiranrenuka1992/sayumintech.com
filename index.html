@@ -643,7 +643,7 @@ function showDetail(p,type){
  gm.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;},{passive:true});
  gm.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-startX;if(dx<-50)setGalleryImage(currentGalleryIndex+1);if(dx>50)setGalleryImage(currentGalleryIndex-1);},{passive:true});
 }
-function closeDetail(){$('detailModal').style.display='none';}
+function closeDetail(){$('detailModal').style.display='none';history.replaceState({cat:currentCategory,sub:currentSubCategory},'',location.pathname);}
 function requestDownload(id){
  var d=findById(downloads,id);if(!d)return;
  wa('SAYUMIN TECH - File Request\n\n'+(d.board?'• Board: '+d.board+'\n':'')+'• File: '+d.name+includesText(d)+'\n• Price: '+(isPaid(d)?'Rs '+d.price:'FREE')+'\n\nPls send file?');
