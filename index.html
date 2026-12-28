@@ -643,8 +643,15 @@ function showDetail(p,type){
  gm.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;},{passive:true});
  gm.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-startX;if(dx<-50)setGalleryImage(currentGalleryIndex+1);if(dx>50)setGalleryImage(currentGalleryIndex-1);},{passive:true});
 }
-function closeDetail(){$('detailModal').style.display='none';history.replaceState({cat:currentCategory,sub:currentSubCategory},'',location.pathname);} function requestDownload(id){{  var p=findById(products,id);if(!p)return;  var url=location.origin+location.pathname+'?p='+id;  var txt=p.name+' - Rs '+p.price+'
-'+url;  if(navigator.share){navigator.share({title:p.name,text:txt,url:url}).catch(function(){});}  else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert('Link Copied ✅');});}  else{prompt('Copy this link:',txt);} } function closeDetail(){$('detailModal').style.display='none';history.replaceState({cat:currentCategory,sub:currentSubCategory},'',location.pathname);}
+function shareProduct(id){
+ var p=findById(products,id);if(!p)return;
+ var url=location.origin+location.pathname+'?p='+id;
+ var txt=p.name+' - Rs '+p.price+'\n'+url;
+ if(navigator.share){navigator.share({title:p.name,text:txt,url:url}).catch(function(){});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert('Link Copied ✅');});}
+ else{prompt('Copy this link:',txt);}
+}
+function closeDetail(){$('detailModal').style.display='none';history.replaceState({cat:currentCategory,sub:currentSubCategory},'',location.pathname);}
 function requestDownload(id){
  var d=findById(downloads,id);if(!d)return;
  wa('SAYUMIN TECH - File Request\n\n'+(d.board?'• Board: '+d.board+'\n':'')+'• File: '+d.name+includesText(d)+'\n• Price: '+(isPaid(d)?'Rs '+d.price:'FREE')+'\n\nPls send file?');
