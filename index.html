@@ -412,7 +412,7 @@ function matchesCategory(p){
  }
  return false;
 }
-function filterAll(){
+
 function searchScore(p,s){
  var name=(p.name||'').toLowerCase();
  var varTxt=(p.variants||[]).map(function(v){return v.label||'';}).join(' ').toLowerCase();
@@ -467,9 +467,8 @@ function pickSuggest(id){
  filterAll();openProduct(id);
 }
 document.addEventListener('click',function(e){
- if(!e.target.closest('.search-wrap'))$('searchSuggest').style.display='none';
+if(!e.target.closest('.search-wrap'))$('searchSuggest').style.display='none';
 });
-}
 function variantInStock(v){return v.qtyLeft===undefined?v.stock!==false:v.qtyLeft>0;}
 function includesHtml(d,big){
  if(!d.includes)return '';
