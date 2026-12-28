@@ -752,6 +752,7 @@ function openCart(){
  $('cartModal').style.display='flex';
 }
 function changeQty(i,c){if(c>0&&cart[i].maxQty&&cart[i].qty>=cart[i].maxQty)return;cart[i].qty+=c;if(cart[i].qty<=0)cart.splice(i,1);updateCartCount();openCart();}
+function removeFromCart(i){cart.splice(i,1);updateCartCount();openCart();}
 function closeCart(){$('cartModal').style.display='none';}
 function showSlipPreview(input){
  var f=input.files[0];if(!f)return;
