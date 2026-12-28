@@ -791,7 +791,18 @@ var orderId='ST-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).pa
  '',
  '📸 Please send the bank slip as a separate photo after this message.');
  var message=lines.join('\n');
- wa(message);
+ fetch('products.json?v='+Date.now()).then(function(r){return r.json();}).then(function(fresh){
+  var bad=[];
+  cart.forEach(function(it){
+   var p=null;for(var i=0;i<fresh.length;i++)if(fresh[i].id===it.id)p=fresh[i];
+   if(!p)return;
+   var left=p.qtyLeft;
+   if(p.variants&&p.variants.length){for(var j=0;j<p.variants.length;j++)if(it.name===p.name+' - '+p.variants[j].label)left=p.variants[j].qtyLeft;}
+   if(left!==undefined){it.maxQty=left;if(it.qty>left)bad.push(it.name+' - Only '+left+' Left!');}
+  });
+  if(bad.length){alert('⚠️ Stock Changed!\n'+bad.join('\n')+'\nPlease reduce qty!');openCart();return;}
+  wa(message);
+ }).catch(function(){wa(message);});
 }
 function approvedReviews(){return reviews.filter(function(r){return r.approved!==false;});}
 function reviewCard(r){
