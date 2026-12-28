@@ -634,7 +634,7 @@ function showDetail(p,type){
  +'<div id="detailStock" style="font-weight:700;color:'+((type==='download'||curStock)?'#4ade80':'#fb7185')+'">'
  +(type==='download'?'Digital File - Instant':(curStock?'● In Stock - Islandwide Courier':'● Out of Stock - Ask on WhatsApp'))+'</div>'
  +variantHtml+(type==='download'?includesHtml(p,true):'')+btnHtml
- +'<button onclick="openWhatsAppRepair()" style="width:100%;padding:14px;background:transparent;border:1px solid #334155;color:#94a3b8;border-radius:10px;cursor:pointer;margin-top:10px">Ask on WhatsApp 💬</button>'
+ +'<button onclick="openWhatsAppRepair()" style="width:100%;padding:14px;background:transparent;border:1px solid #334155;color:#94a3b8;border-radius:10px;cursor:pointer;margin-top:10px">Ask on WhatsApp 💬</button>'+(type==='shop'?'<button onclick="shareProduct('+p.id+')" style="width:100%;padding:14px;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:10px;cursor:pointer;margin-top:10px;font-weight:700">🔗 Share / Copy Link</button>':'')
  +'<a id="datasheetBtn" href="'+esc(ds)+'" target="_blank" class="detail-btn" style="display:'+(ds?'block':'none')+';background:#ff9800">View Datasheet PDF'+(hasVar?' - '+esc(p.variants[selectedVariantIndex].label):'')+' 📄</a>'
  +'<p style="font-size:18px;line-height:1.9;margin-top:16px;background:#0f172a;padding:18px;border-radius:12px;border:1px solid #1e293b;word-break:break-word">'+esc(p.desc||'100% Tested Original Quality. Islandwide Courier Available. No COD.')+'</p>'
  +descPhotos+'</div></div>';
