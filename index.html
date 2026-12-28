@@ -631,6 +631,12 @@ function showDetail(p,type){
  var ds=hasVar?(p.variants[selectedVariantIndex].datasheet||p.datasheet||''):(p.datasheet||'');
  var descPhotos=(type==='shop'&&p.descImages&&p.descImages.length)
   ?'<div class="desc-photos">'+p.descImages.filter(Boolean).map(function(src){return '<img src="'+esc(src)+'" loading="lazy" onclick="window.open(this.src)" onerror="this.style.display=\'none\'">';}).join('')+'</div>':'';
+var relatedHtml='';
+ if(type==='shop'){
+  var rel=products.filter(function(x){return x.id!==p.id&&x.category===p.category;}).slice(0,4);
+  if(rel.length)relatedHtml='<div style="font-weight:800;font-size:18px;margin-top:20px">You May Also Like 🔥</div><div class="related-row">'
+   +rel.map(function(x){return '<div class="related-card" onclick="openProduct('+x.id+')">'+(x.img?'<img src="'+esc(x.img)+'" onerror="this.style.display=\'none\'">':'📦')+'<div class="related-name">'+esc(x.name)+'</div><div class="related-price">Rs '+x.price+'</div></div>';}).join('')+'</div>';
+ }
  $('detailContent').innerHTML=
  '<div style="text-align:right"><button onclick="closeDetail()" style="background:#ef4444;border:none;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer">X</button></div>'
  +'<div class="detail-flex"><div class="detail-flex-left">'
