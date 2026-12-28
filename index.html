@@ -703,7 +703,7 @@ function addToCart(pid,variantIdx){
   name=prod.name+' - '+v.label;price=v.price;if(v.img)img=v.img;
  }else if(!prod.stock)return;
  for(var i=0;i<cart.length;i++)if(cart[i].id===pid&&cart[i].name===name){cart[i].qty++;updateCartCount();return;}
- cart.push({id:pid,name:name,price:price,qty:1,img:img,
+  cart.push({id:pid,name:name,price:price,qty:1,img:img,maxQty:(variantIdx!=null&&prod.variants&&prod.variants[variantIdx])?prod.variants[variantIdx].qtyLeft:prod.qtyLeft,
   postFee:prod.postFee===undefined?210:prod.postFee,
   courierFee:prod.courierFee===undefined?380:prod.courierFee});
  updateCartCount();
