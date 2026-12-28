@@ -450,6 +450,13 @@ function filterAll(){
  currentPage=1;currentDownloadPage=1;shownCount=24;
  renderProductsPage();renderDownloadsPage();
 }
+function clearSearch(){
+ $('searchInput').value='';
+ $('clearSearch').style.display='none';
+ $('searchSuggest').style.display='none';
+ filterAll();
+ $('searchInput').focus();
+}
 function showSuggest(){
  var box=$('searchSuggest'),s=$('searchInput').value.trim().toLowerCase();
  if(s.length<2){box.style.display='none';return;}
