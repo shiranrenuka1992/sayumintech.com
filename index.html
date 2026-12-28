@@ -308,6 +308,9 @@ var currentPage=1,currentDownloadPage=1,itemsPerPage=24,shownCount=24;
 var currentGallery=[],currentGalleryIndex=0,revStar=0;
 var selectedVariantIndex=-1,currentDetailProduct=null;
 var slideIdx=0,slideCount=0,slideTimer=null;
+var fromHistory=false;
+history.replaceState({cat:'All',sub:'All'},'');
+window.onpopstate=function(e){var s=e.state||{cat:'All',sub:'All'};fromHistory=true;selectCategory(s.cat);if(s.sub&&s.sub!=='All')selectSubCategory(s.sub);fromHistory=false;}; 
 function unlockSite(){if(document.getElementById('lockPass').value==='4504286ARBE'){document.getElementById('siteLock').style.display='none';localStorage.setItem('sayumin_unlocked','yes');}else alert('Wrong Password! ❌');}
 if(localStorage.getItem('sayumin_unlocked')==='yes')document.getElementById('siteLock').style.display='none';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
@@ -377,7 +380,7 @@ function loadSubCategories(){
 function selectCategory(c){
  var oldMap={"Laptop Repair Component":"For Laptop Repair","ECU Repair Component":"For ECU Repair","Tools":"Repair Tools & Accessories","Repair Accessories":"Repair Tools & Accessories","Programming Accessories":"Programming","Other Components":"Other Electronic Repairs"};
  if(oldMap[c])c=oldMap[c];
- currentCategory=c;currentSubCategory='All';loadCategories();
+ currentCategory=c;currentSubCategory='All';loadCategories();  if(!fromHistory)history.pushState({cat:c,sub:'All'},'');
  var isDl=(c==='BIOS / Schematic / BoardView');
  $('shopSection').style.display=isDl?'none':'block';
  $('downloadsSection').style.display=isDl?'block':'none';
@@ -385,7 +388,7 @@ function selectCategory(c){
  var el=isDl?$('downloadsSection'):$('shopSection');
  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});
 }
-function selectSubCategory(s){currentSubCategory=s;loadSubCategories();filterAll();}
+function selectSubCategory(s){currentSubCategory=s;loadSubCategories();filterAll();if(!fromHistory)history.pushState({cat:currentCategory,sub:s},'');}
 function matchesCategory(p){
  if(currentCategory==='All'||currentCategory==='BIOS / Schematic / BoardView')return true;
  var pc=(p.category||'').trim();
