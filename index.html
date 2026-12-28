@@ -412,7 +412,7 @@ function filterAll(){
  var s=$('searchInput').value.toLowerCase();
  filteredProducts=products.filter(function(p){
   var varTxt=(p.variants||[]).map(function(v){return v.label||'';}).join(' ').toLowerCase();
-  return matchesCategory(p)&&((p.name||'').toLowerCase().includes(s)||(p.board||'').toLowerCase().includes(s)||varTxt.includes(s));
+  return (s==='' ? matchesCategory(p) : true)&&((p.name||'').toLowerCase().includes(s)||(p.board||'').toLowerCase().includes(s)||(p.category||'').toLowerCase().includes(s)||(p.categories||[]).join(' ').toLowerCase().includes(s)||varTxt.includes(s));
  });
  filteredDownloads=downloads.filter(function(d){
   return (d.name||'').toLowerCase().includes(s)||(d.board||'').toLowerCase().includes(s);
