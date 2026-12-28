@@ -375,6 +375,8 @@ function loadSubCategories(){
  $('subCategoryList').innerHTML=h;
 }
 function selectCategory(c){
+ var oldMap={"Laptop Repair Component":"For Laptop Repair","ECU Repair Component":"For ECU Repair","Tools":"Repair Tools & Accessories","Repair Accessories":"Repair Tools & Accessories","Programming Accessories":"Programming","Other Components":"Other Electronic Repairs"};
+ if(oldMap[c])c=oldMap[c];
  currentCategory=c;currentSubCategory='All';loadCategories();
  var isDl=(c==='BIOS / Schematic / BoardView');
  $('shopSection').style.display=isDl?'none':'block';
