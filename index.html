@@ -235,7 +235,7 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 <div style="text-align:center;margin-top:25px;padding-top:15px;border-top:1px solid #1e293b;color:#64748b;font-size:14px">© 2026 SAYUMIN TECH - All Rights Reserved | Made with ⚡ in Sri Lanka<br>Files are for Repair &amp; Educational Purpose Only.</div>
 </div>
 <div class="modal" id="cartModal"><div class="modal-content">
-<h3 style="margin-bottom:12px">Your Cart 🛒</h3>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Your Cart 🛒</h3><button onclick="closeCart()" style="background:#ef4444;border:none;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:800">X</button></div>
 <div id="cartItems"></div>
 <div style="margin-top:14px;background:#0f172a;padding:12px;border-radius:12px;border:1px solid #334155">
 <input id="custName" class="cart-input" placeholder="Name *">
@@ -763,8 +763,8 @@ function openCart(){
  }
  $('cartModal').style.display='flex';
 }
-function changeQty(i,c){if(c>0&&cart[i].maxQty&&cart[i].qty>=cart[i].maxQty)return;cart[i].qty+=c;if(cart[i].qty<=0)cart.splice(i,1);updateCartCount();openCart();}
-function removeFromCart(i){cart.splice(i,1);updateCartCount();openCart();}
+function changeQty(i,c){if(c>0&&cart[i].maxQty&&cart[i].qty>=cart[i].maxQty)return;cart[i].qty+=c;if(cart[i].qty<=0)cart.splice(i,1);updateCartCount();if(!cart.length){closeCart();return;}openCart();}
+function removeFromCart(i){cart.splice(i,1);updateCartCount();if(!cart.length){closeCart();return;}openCart();}
 function closeCart(){$('cartModal').style.display='none';}
 function showSlipPreview(input){
  var f=input.files[0];if(!f)return;
