@@ -802,8 +802,8 @@ var orderId='ST-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).pa
    if(left!==undefined){it.maxQty=left;if(it.qty>left)bad.push(it.name+' - Only '+left+' Left!');}
   });
   if(bad.length){alert('⚠️ Stock Changed!\n'+bad.join('\n')+'\nPlease reduce qty!');openCart();return;}
-  wa(message);
- }).catch(function(){wa(message);});
+   sendOrder();
+ }).catch(function(){sendOrder();});
 }
 function approvedReviews(){return reviews.filter(function(r){return r.approved!==false;});}
 function reviewCard(r){
