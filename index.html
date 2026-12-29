@@ -237,11 +237,11 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 <div class="modal" id="cartModal"><div class="modal-content">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Your Cart 🛒</h3><button onclick="closeCart()" style="background:#ef4444;border:none;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:800">X</button></div>
 <div id="cartItems"></div>
-<div style="margin-top:14px;background:#0f172a;padding:12px;border-radius:12px;border:1px solid #334155">
-<input id="custName" class="cart-input" placeholder="Name *">
-<input id="custPhone1" class="cart-input" placeholder="Phone No 1 *" type="tel">
-<input id="custPhone2" class="cart-input" placeholder="Phone No 2 *" type="tel">
-<textarea id="custAddress" class="cart-input" placeholder="Address *" rows="2" style="resize:none"></textarea>
+<div id="cartForm" style="margin-top:14px;background:#0f172a;padding:12px;border-radius:12px;border:1px solid #334155">
+<input id="custName" class="cart-input" placeholder="Name *" autocomplete="name">
+<input id="custPhone1" class="cart-input" placeholder="Phone No 1 *" type="tel" autocomplete="tel">
+<input id="custPhone2" class="cart-input" placeholder="Phone No 2 *" type="tel" autocomplete="tel">
+<textarea id="custAddress" class="cart-input" placeholder="Address *" rows="2" style="resize:none" autocomplete="street-address"></textarea>
 <div style="background:#020617;border:1px solid #22c55e;border-radius:12px;padding:12px;margin:10px 0">
 <b style="color:#22c55e">🚚 Delivery Method</b>
 <label id="postLabel" style="display:block;padding:10px 0;cursor:pointer"><input type="radio" name="deliveryMethod" value="post" checked onchange="updateDeliveryTotal()"> 📮 Register Post - <b id="postFeeTxt">Rs 210</b> <span style="color:#94a3b8;font-size:14px">(2-5 Days)</span></label>
@@ -258,7 +258,7 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 After checkout, please send the slip photo from your phone<br>
 to the same WhatsApp chat, <b style="color:#14532d">from the same number</b>.
 </div>
-<div class="cart-notes"><h4 style="margin-bottom:10px;color:#92400e">🙏 Please read this!</h4>
+<div class="cart-notes" id="cartNotes"><h4 style="margin-bottom:10px;color:#92400e">🙏 Please read this!</h4>
 * Items will be handed to courier only after payment confirmation.<br>
 * Orders after 4.30 p.m will be handed to courier on next day.<br>
 * Tracking number will be sent to your WhatsApp.<br>
@@ -267,8 +267,10 @@ to the same WhatsApp chat, <b style="color:#14532d">from the same number</b>.
 * No COD.<br>
 * Digital (BIOS / Schematic) sent via WhatsApp / Email.<br>
 * Please send the slip clearly.</div>
-<div id="cartTotal" style="margin-top:16px;font-weight:800;font-size:20px;color:#38bdf8"></div>
+<div id="checkoutBar" style="position:sticky;bottom:0;background:#151f32;padding:10px 0;z-index:5">
+<div id="cartTotal" style="font-weight:800;font-size:20px;color:#38bdf8"></div>
 <button class="checkout-btn" onclick="checkoutWhatsApp()">Checkout via WhatsApp 💬</button>
+</div>
 <button class="close-btn" onclick="closeCart()">Close</button>
 </div></div>
 <div class="modal" id="msgModal" style="z-index:9998"><div class="modal-content" style="max-width:360px;text-align:center;border:2px solid #fbbf24">
@@ -739,6 +741,11 @@ function updateDeliveryTotal(){
 }
 function openCart(){
  updateSlipUI();
+ var emptyCart=!cart.length;
+ $('cartForm').style.display=emptyCart?'none':'block';
+ $('cartNotes').style.display=emptyCart?'none':'block';
+ $('checkoutBar').style.display=emptyCart?'none':'block';
+ $('slipSection').style.display=emptyCart?'none':'block';
  try{var saved=JSON.parse(localStorage.getItem('sayumin_customer')||'{}');
  if(!$('custName').value)$('custName').value=saved.name||'';
  if(!$('custPhone1').value)$('custPhone1').value=saved.p1||'';
