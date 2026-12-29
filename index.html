@@ -694,6 +694,13 @@ function requestStock(pid){
  if(p.variants&&selectedVariantIndex>=0&&p.variants[selectedVariantIndex])extra+='\n• Option: '+p.variants[selectedVariantIndex].label;
  wa('SAYUMIN TECH - Stock Request\n\n• Item: '+p.name+extra+'\n• Category: '+p.category+'\n\nIn how many days can it be purchased?');
 }
+function showAdded(name){
+ var t=document.createElement('div');
+ t.textContent='✅ Added to Cart: '+name;
+ t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22c55e;color:#fff;padding:13px 20px;border-radius:24px;font-weight:800;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:92%;text-align:center';
+ document.body.appendChild(t);
+ setTimeout(function(){t.remove();},1600);
+} 
 function addToCart(pid,variantIdx){
  var prod=findById(products,pid);if(!prod)return;
  var name=prod.name,price=prod.price,img=prod.img;
@@ -702,11 +709,11 @@ function addToCart(pid,variantIdx){
   if(!variantInStock(v))return;
   name=prod.name+' - '+v.label;price=v.price;if(v.img)img=v.img;
  }else if(!prod.stock)return;
- for(var i=0;i<cart.length;i++)if(cart[i].id===pid&&cart[i].name===name){if(cart[i].maxQty&&cart[i].qty>=cart[i].maxQty){alert('⚠️ Only '+cart[i].maxQty+' Left!');return;}cart[i].qty++;updateCartCount();return;}
+ for(var i=0;i<cart.length;i++)if(cart[i].id===pid&&cart[i].name===name){if(cart[i].maxQty&&cart[i].qty>=cart[i].maxQty){alert('⚠️ Only '+cart[i].maxQty+' Left!');return;}cart[i].qty++;updateCartCount();showAdded(name);return;}
   cart.push({id:pid,name:name,price:price,qty:1,img:img,maxQty:(variantIdx!=null&&prod.variants&&prod.variants[variantIdx])?prod.variants[variantIdx].qtyLeft:prod.qtyLeft,
   postFee:prod.postFee===undefined?210:prod.postFee,
   courierFee:prod.courierFee===undefined?380:prod.courierFee});
- updateCartCount();
+ updateCartCount();showAdded(name);
 }
 function updateCartCount(){$('cartCount').textContent=cart.reduce(function(t,i){return t+i.qty;},0);}
 function getDeliveryFees(){
@@ -775,6 +782,10 @@ function checkoutWhatsApp(){
  if(!cart.length)return alert('Cart empty!');
  var name=$('custName').value.trim(),p1=$('custPhone1').value.trim(),p2=$('custPhone2').value.trim(),addr=$('custAddress').value.trim();
  if(!name||!p1||!p2||!addr)return alert('Please fill Name, Phone 1, Phone 2, Address!');
+ var phoneOk=function(x){return /^(?:0|94)?7\d{8}$/.test(x.replace(/[\s-]/g,''));};
+ if(!phoneOk(p1))return alert('Phone No 1 is wrong! Ex: 0712345678');
+ if(!phoneOk(p2))return alert('Phone No 2 is wrong! Ex: 0712345678');
+ if(addr.length<15||addr.split(/\s+/).length<3)return alert('Please enter your full address!\nEx: No 123, Main Street, Matara'); 
 var now=new Date();
 var orderId='ST-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
  var lines=['*SAYUMIN TECH - New Order*','Order ID: '+orderId,'','Name:'+name,'Phone 1: '+p1,'Phone 2: '+p2,'Address: '+addr,''];
