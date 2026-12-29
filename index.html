@@ -791,6 +791,7 @@ var orderId='ST-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).pa
  '',
  '📸 Please send the bank slip as a separate photo after this message.');
  var message=lines.join('\n');
+ function sendOrder(){wa(message);closeCart();cart=[];updateCartCount();}
  fetch('products.json?v='+Date.now()).then(function(r){return r.json();}).then(function(fresh){
   var bad=[];
   cart.forEach(function(it){
