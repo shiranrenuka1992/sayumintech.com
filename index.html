@@ -330,7 +330,7 @@ function unlockSite(){if(document.getElementById('lockPass').value==='4504286ARB
 if(localStorage.getItem('sayumin_unlocked')==='yes')document.getElementById('siteLock').style.display='none';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 function $(id){return document.getElementById(id);}
-function fmt(n){return Number(n||0).toLocaleString('en-US');}return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmt(n){return Number(n||0).toLocaleString('en-US');} function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function copyBank(num,msg){
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(function(){alert(msg);}).catch(function(){alert(msg);});}
  else{var ta=document.createElement('textarea');ta.value=num;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();alert(msg);}
@@ -775,7 +775,7 @@ function openCart(){
    return '<div class="cart-item">'+(it.img?'<img src="'+esc(it.img)+'" style="width:54px;height:54px;object-fit:cover;border-radius:8px;background:#fff;flex-shrink:0">':'')+'<div style="flex:1"><div style="font-weight:600">'+esc(it.name)+'</div>'
    +'<div style="margin-top:6px"><button class="qty-btn" onclick="changeQty('+i+',-1)">-</button><span style="margin:0 10px;font-weight:700">'+it.qty+'</span><button class="qty-btn" '+(it.maxQty&&it.qty>=it.maxQty?'disabled style="opacity:.35;cursor:not-allowed"':'')+' onclick="changeQty('+i+',1)">+</button></div>'
    +(it.maxQty&&it.qty>=it.maxQty?'<div style="color:#fb7185;font-size:13px;font-weight:700;margin-top:4px">⚠️ Only '+it.maxQty+' Left!</div>':'')+'</div>'
-   +'<div style="font-weight:700;color:#38bdf8">Rs '+fmt(it.price*it.qty)+'</div>'<button class="remove-btn" onclick="removeFromCart('+i+')">X</button></div></div>';
+   +'<div style="font-weight:700;color:#38bdf8">Rs '+fmt(it.price*it.qty)+'</div><button class="remove-btn" onclick="removeFromCart('+i+')">X</button></div>';
   }).join('');
   var fees=getDeliveryFees();
   $('postFeeTxt').textContent='Rs '+fmt(fees.post);
