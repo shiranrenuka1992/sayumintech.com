@@ -50,6 +50,33 @@
     "variants": []
   },
   {
+    "id": 1798381695624,
+    "icType": "RT",
+    "sortOrder": 3,
+    "name": "RT8207MZQW RT8207M J7 EB J7=EB J7-EB J7 FM QFN20",
+    "price": 500,
+    "postFee": 210,
+    "courierFee": 380,
+    "category": "PWM / DC-DC Conversion IC",
+    "categories": [
+      "For Laptop Repair|Components"
+    ],
+    "condition": "",
+    "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378388/RT8207MZQW.jpg",
+    "images": [
+      "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378388/RT8207MZQW.jpg"
+    ],
+    "board": "",
+    "datasheet": "https://www.alldatasheet.com/datasheet-pdf/pdf/1179109/RICHTEK/RT8207MGQW.html",
+    "desc": "The RT8207L/M provides a complete power supply for both DDRII/DDRIII/Low-Power DDRIII/DDRIV memory systems. It integrates a synchronous PWM buck controller with a 1.5A sink/source tracking linear regulator and buffered low noise reference.\n\nFeatures\n● PWM Controller\n   ► Resistor Programmable Current Limit by Low Side\n      RDS(ON) Sense\n   ► Quick Load Step Response Within 100ns\n   ► 1% VVDDQ Accuracy Over Line and Load\n   ► Fixed 1.8V (DDRII), 1.5V (DDRIII) or Adjustable\n      0.75V to 3.3V Output Range for 1.35V (Low-Power\n      DDRIII) and 1.2V (DDRIV)\n   ► 4.5V to 26V Battery Input Range\n   ► Resistor Programmable Frequency\n   ► Over/Under Voltage Protection\n   ► Internal Current Limit Ramp Soft-Start\n   ► Drives Large Synchronous-Rectifier FETs\n   ► Power Good Indicator\n● 1.5A LDO (VTT), Buffered Reference (VTTREF)\n   ► Capable to Sink and Source 1.5A\n   ► External Input Available to Minimize Power Losses\n   ► Integrated Divider Tracks 1/2 VDDQ for Both VTT\n      and VTTREF\n   ► Buffered Low Noise 10mA VTTREF Output\n   ► Remote Sensing (VTTSNS)\n   ► ±20mV Accuracy for Both VTTREF and VTT\n   ► Supports High-Z in S3 and Soft-Off in S4/S5\n● RoHS Compliant and Halogen Free\n\nApplications",
+    "descImages": [],
+    "isNew": true,
+    "stock": true,
+    "qtyLeft": 10,
+    "qtyBought": 10,
+    "variants": []
+  },
+  {
     "id": 1798407127583,
     "icType": "RT",
     "sortOrder": 4,
@@ -72,33 +99,6 @@
     "stock": true,
     "qtyLeft": 123,
     "qtyBought": 123,
-    "variants": []
-  },
-  {
-    "id": 1798381695624,
-    "icType": "RT",
-    "sortOrder": 3,
-    "name": "RT8207MZQW RT8207M J7 EB J7=EB J7-EB J7 FM QFN20",
-    "price": 1000,
-    "postFee": 210,
-    "courierFee": 380,
-    "category": "Auto ECU Chip",
-    "categories": [
-      "For Laptop Repair|Components"
-    ],
-    "condition": "",
-    "img": "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378388/RT8207MZQW.jpg",
-    "images": [
-      "https://res.cloudinary.com/nssjwwiu/image/upload/v1798378388/RT8207MZQW.jpg"
-    ],
-    "board": "",
-    "datasheet": "https://www.alldatasheet.com/datasheet-pdf/pdf/1179109/RICHTEK/RT8207MGQW.html",
-    "desc": "The RT8207L/M provides a complete power supply for both DDRII/DDRIII/Low-Power DDRIII/DDRIV memory systems. It integrates a synchronous PWM buck controller with a 1.5A sink/source tracking linear regulator and buffered low noise reference.\n\nFeatures\n● PWM Controller\n   ► Resistor Programmable Current Limit by Low Side\n      RDS(ON) Sense\n   ► Quick Load Step Response Within 100ns\n   ► 1% VVDDQ Accuracy Over Line and Load\n   ► Fixed 1.8V (DDRII), 1.5V (DDRIII) or Adjustable\n      0.75V to 3.3V Output Range for 1.35V (Low-Power\n      DDRIII) and 1.2V (DDRIV)\n   ► 4.5V to 26V Battery Input Range\n   ► Resistor Programmable Frequency\n   ► Over/Under Voltage Protection\n   ► Internal Current Limit Ramp Soft-Start\n   ► Drives Large Synchronous-Rectifier FETs\n   ► Power Good Indicator\n● 1.5A LDO (VTT), Buffered Reference (VTTREF)\n   ► Capable to Sink and Source 1.5A\n   ► External Input Available to Minimize Power Losses\n   ► Integrated Divider Tracks 1/2 VDDQ for Both VTT\n      and VTTREF\n   ► Buffered Low Noise 10mA VTTREF Output\n   ► Remote Sensing (VTTSNS)\n   ► ±20mV Accuracy for Both VTTREF and VTT\n   ► Supports High-Z in S3 and Soft-Off in S4/S5\n● RoHS Compliant and Halogen Free\n\nApplications",
-    "descImages": [],
-    "isNew": false,
-    "stock": true,
-    "qtyLeft": 8,
-    "qtyBought": 7,
     "variants": []
   }
 ]
