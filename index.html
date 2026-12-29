@@ -316,7 +316,7 @@ var SUB_CATS={
 "Programming":["Tools","Accessories"],
 "Repair Tools & Accessories":["Tools","Accessories"]};
 var CAT_ORDER=["For Laptop Repair","For ECU Repair","Other Electronic Repairs","Programming","Repair Tools & Accessories","Components","Accessories","Tools","Laptop Repair Component","ECU Repair Component","Programming Accessories","Tools","Repair Accessories","Other Components","Charging IC","PWM / DC-DC Conversion IC","CPU Core / GPU Power","RAM VTT / VDDQ","Super IO / EC","BIOS IC","MOSFET","Capacitor / Resistor","LVDS / EDP / HDD Cable","DC Jack / Port / Connector","Cooling Fan","Auto ECU Chip","ECU Driver IC","Power IC","Communication IC - CAN IC","Dashboard IC","Bosch ECU IC","Car EEPROM","Vehicle Repair Other Components","Programmer","Programming Socket & Adapter","Programming Ribbon & Flex","Soldering Tools","Digital Tools","Stencil","Other Repair Tools","Solder Wire","Solder Paste","Flux","PCB Cleaner","IPA Cleaner","Thermal Paste","Thermal Pad","BIOS / Schematic / BoardView"];
-var products=[],downloads=[],reviews=[],cart=[];
+var products=[],downloads=[],reviews=[],cart=[]; try{cart=JSON.parse(localStorage.getItem('sayumin_cart')||'[]');}catch(e){cart=[];}
 var currentCategory="All",currentSubCategory="All";
 var filteredProducts=[],filteredDownloads=[];
 var currentPage=1,currentDownloadPage=1,itemsPerPage=24,shownCount=24;
@@ -653,7 +653,7 @@ var relatedHtml='';
    +rel.map(function(x){return '<div class="related-card" onclick="openProduct('+x.id+')">'+(x.img?'<img src="'+esc(x.img)+'" onerror="this.style.display=\'none\'">':'📦')+'<div class="related-name">'+esc(x.name)+'</div><div class="related-price">Rs '+x.price+'</div></div>';}).join('')+'</div>';
  }
  $('detailContent').innerHTML=
- '<div style="text-align:right"><button onclick="closeDetail()" style="background:#ef4444;border:none;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer">X</button></div>'
+ '<div style="position:sticky;top:0;z-index:20;text-align:right;background:#151f32;padding:6px 0"><button onclick="closeDetail()" style="background:#ef4444;border:none;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:800">X</button></div>'
  +'<div class="detail-flex"><div class="detail-flex-left">'
  +'<div class="detail-main" id="galleryMain">'
  +(mainImg?'<img id="mainImg" src="'+esc(mainImg)+'" onclick="this.classList.toggle(\'zoomed\')" onerror="this.parentElement.innerHTML=\'📦\'">':'📦')
@@ -717,7 +717,23 @@ function addToCart(pid,variantIdx){
   courierFee:prod.courierFee===undefined?380:prod.courierFee});
  updateCartCount();showAdded(name);
 }
-function updateCartCount(){$('cartCount').textContent=cart.reduce(function(t,i){return t+i.qty;},0);}
+function updateCartCount(){$('cartCount').textContent=cart.reduce(function(t,i){return t+i.qty;},0);try{localStorage.setItem('sayumin_cart',JSON.stringify(cart));}catch(e){}}
+function refreshCart(){
+ cart=cart.filter(function(it){
+  var p=findById(products,it.id);if(!p)return false;
+  if(p.variants&&p.variants.length){
+   for(var j=0;j<p.variants.length;j++)if(it.name===p.name+' - '+p.variants[j].label){
+    it.price=p.variants[j].price;it.maxQty=p.variants[j].qtyLeft;return it.maxQty>0;}
+   return false;
+  }
+  it.price=p.price;it.img=p.img;it.maxQty=p.qtyLeft;
+  it.postFee=p.postFee===undefined?210:p.postFee;
+  it.courierFee=p.courierFee===undefined?380:p.courierFee;
+  return p.stock;
+ });
+ cart.forEach(function(it){if(it.maxQty&&it.qty>it.maxQty)it.qty=it.maxQty;});
+ updateCartCount();
+}
 function getDeliveryFees(){
  var post=0,courier=0,postOk=true;
  cart.forEach(function(i){
@@ -756,7 +772,7 @@ function openCart(){
   $('cartTotal').innerHTML='';
  }else{
   $('cartItems').innerHTML=cart.map(function(it,i){
-   return '<div class="cart-item"><div><div style="font-weight:600">'+esc(it.name)+'</div>'
+   return '<div class="cart-item">'+(it.img?'<img src="'+esc(it.img)+'" style="width:54px;height:54px;object-fit:cover;border-radius:8px;background:#fff;flex-shrink:0">':'')+'<div style="flex:1"><div style="font-weight:600">'+esc(it.name)+'</div>'
    +'<div style="margin-top:6px"><button class="qty-btn" onclick="changeQty('+i+',-1)">-</button><span style="margin:0 10px;font-weight:700">'+it.qty+'</span><button class="qty-btn" '+(it.maxQty&&it.qty>=it.maxQty?'disabled style="opacity:.35;cursor:not-allowed"':'')+' onclick="changeQty('+i+',1)">+</button></div>'
    +(it.maxQty&&it.qty>=it.maxQty?'<div style="color:#fb7185;font-size:13px;font-weight:700;margin-top:4px">⚠️ Only '+it.maxQty+' Left!</div>':'')+'</div>'
    +'<div style="font-weight:700;color:#38bdf8">Rs '+fmt(it.price*it.qty)+'</div>'<button class="remove-btn" onclick="removeFromCart('+i+')">X</button></div></div>';
@@ -904,7 +920,7 @@ loadNotice();
 Promise.all([fetchJSON('products.json'),fetchJSON('downloads.json'),fetchJSON('reviews.json')]).then(function(res){
  products=res[0]||[];downloads=res[1]||[];reviews=res[2]||[];
  sortByOrder(products);sortByOrder(downloads);
- loadCategories();filterAll();renderReviews(); var pid=new URLSearchParams(location.search).get('p'); if(pid)openProduct(parseInt(pid));
+ loadCategories();filterAll();renderReviews();refreshCart(); var pid=new URLSearchParams(location.search).get('p'); if(pid)openProduct(parseInt(pid));
 });
 </script>
 </body></html>
