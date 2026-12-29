@@ -330,7 +330,7 @@ function unlockSite(){if(document.getElementById('lockPass').value==='4504286ARB
 if(localStorage.getItem('sayumin_unlocked')==='yes')document.getElementById('siteLock').style.display='none';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmt(n){return Number(n||0).toLocaleString('en-US');}return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function copyBank(num,msg){
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(function(){alert(msg);}).catch(function(){alert(msg);});}
  else{var ta=document.createElement('textarea');ta.value=num;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();alert(msg);}
@@ -514,8 +514,8 @@ function renderProducts(arr){
  list.innerHTML=arr.map(function(p){
   var hasVar=p.variants&&p.variants.length>0;
   var anyStock=hasVar?p.variants.some(variantInStock):p.stock;
-  var priceTxt=p.price;
-  if(hasVar){var pr=p.variants.map(function(v){return v.price;});var mn=Math.min.apply(null,pr),mx=Math.max.apply(null,pr);priceTxt=mn+(mx>mn?' - '+mx:'');}
+  var priceTxt=fmt(p.price);
+  if(hasVar){var pr=p.variants.map(function(v){return v.price;});var mn=Math.min.apply(null,pr),mx=Math.max.apply(null,pr);priceTxt=fmt(mn)+(mx>mn?' - '+fmt(mx):'');}
   var btn=hasVar?'<button class="add-btn" onclick="event.stopPropagation();openProduct('+p.id+')">Select 🛒</button>'
    :(p.stock?'<button class="add-btn" onclick="event.stopPropagation();addToCart('+p.id+')">Add 🛒</button>'
    :'<button class="ask-btn" onclick="event.stopPropagation();requestStock('+p.id+')">Ask Stock</button>');
@@ -592,7 +592,7 @@ function selectVariant(idx){
  selectedVariantIndex=idx;var v=p.variants[idx],ok=variantInStock(v);
  var btns=document.querySelectorAll('.variant-btn');
  for(var i=0;i<btns.length;i++)btns[i].classList.toggle('active',i===idx);
- $('detailPrice').textContent='Rs '+v.price;
+ $('detailPrice').textContent='Rs '+fmt(v.price);
  var st=$('detailStock');
  st.textContent=ok?'● In Stock - Islandwide Courier':'● Out of Stock - Ask on WhatsApp';
  st.style.color=ok?'#4ade80':'#fb7185';
@@ -664,7 +664,7 @@ var relatedHtml='';
  +'<h3 style="margin:6px 0;font-size:30px;line-height:1.35;word-break:break-word">'+esc(p.name)+'</h3>'
  +'<div style="color:#94a3b8">'+esc(p.category||'')+'</div>'
  +((type==='download'&&p.board)?'<div style="color:#38bdf8;font-weight:700;margin-top:6px">Board: '+esc(p.board)+'</div>':'')
- +'<div id="detailPrice" style="color:#38bdf8;font-weight:800;font-size:28px;margin:10px 0">'+((type==='download'&&!paid)?'FREE':'Rs '+curPrice)+'</div>'
+ +'<div id="detailPrice" style="color:#38bdf8;font-weight:800;font-size:28px;margin:10px 0">'+((type==='download'&&!paid)?'FREE':'Rs '+fmt(curPrice))+'</div>'
  +'<div id="detailStock" style="font-weight:700;color:'+((type==='download'||curStock)?'#4ade80':'#fb7185')+'">'
  +(type==='download'?'Digital File - Instant':(curStock?'● In Stock - Islandwide Courier':'● Out of Stock - Ask on WhatsApp'))+'</div>'
  +variantHtml+(type==='download'?includesHtml(p,true):'')+btnHtml
@@ -737,7 +737,7 @@ function cartSubTotal(){return cart.reduce(function(t,i){return t+i.price*i.qty;
 function updateDeliveryTotal(){
  if(!cart.length){$('cartTotal').innerHTML='';return;}
  var d=deliveryChoice(),sub=cartSubTotal();
- $('cartTotal').innerHTML='Items: Rs '+sub+'<br>Delivery: Rs '+d.fee+'<br><span style="color:#22c55e">Total to Pay: Rs '+(sub+d.fee)+'</span>';
+$('cartTotal').innerHTML='Items: Rs '+fmt(sub)+'<br>Delivery: Rs '+fmt(d.fee)+'<br><span style="color:#22c55e">Total to Pay: Rs '+fmt(sub+d.fee)+'</span>';
 }
 function openCart(){
  updateSlipUI();
@@ -759,11 +759,11 @@ function openCart(){
    return '<div class="cart-item"><div><div style="font-weight:600">'+esc(it.name)+'</div>'
    +'<div style="margin-top:6px"><button class="qty-btn" onclick="changeQty('+i+',-1)">-</button><span style="margin:0 10px;font-weight:700">'+it.qty+'</span><button class="qty-btn" '+(it.maxQty&&it.qty>=it.maxQty?'disabled style="opacity:.35;cursor:not-allowed"':'')+' onclick="changeQty('+i+',1)">+</button></div>'
    +(it.maxQty&&it.qty>=it.maxQty?'<div style="color:#fb7185;font-size:13px;font-weight:700;margin-top:4px">⚠️ Only '+it.maxQty+' Left!</div>':'')+'</div>'
-   +'<div style="text-align:right"><div style="font-weight:700;color:#38bdf8">Rs '+(it.price*it.qty)+'</div><button class="remove-btn" onclick="removeFromCart('+i+')">X</button></div></div>';
+   +'<div style="font-weight:700;color:#38bdf8">Rs '+fmt(it.price*it.qty)+'</div>'<button class="remove-btn" onclick="removeFromCart('+i+')">X</button></div></div>';
   }).join('');
   var fees=getDeliveryFees();
-  $('postFeeTxt').textContent='Rs '+fees.post;
-  $('courierFeeTxt').textContent='Rs '+fees.courier;
+  $('postFeeTxt').textContent='Rs '+fmt(fees.post);
+  $('courierFeeTxt').textContent='Rs '+fmt(fees.courier);
   $('postLabel').style.display=fees.postOk?'block':'none';
   if(!fees.postOk)document.querySelector('input[name="deliveryMethod"][value="pronto"]').checked=true;
   updateDeliveryTotal();
