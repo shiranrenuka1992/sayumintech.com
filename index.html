@@ -732,6 +732,11 @@ function updateDeliveryTotal(){
 }
 function openCart(){
  updateSlipUI();
+ try{var saved=JSON.parse(localStorage.getItem('sayumin_customer')||'{}');
+ if(!$('custName').value)$('custName').value=saved.name||'';
+ if(!$('custPhone1').value)$('custPhone1').value=saved.p1||'';
+ if(!$('custPhone2').value)$('custPhone2').value=saved.p2||'';
+ if(!$('custAddress').value)$('custAddress').value=saved.addr||'';}catch(e){}
  if(!cart.length){
   $('cartItems').innerHTML='<div style="color:#64748b;padding:20px;text-align:center">Cart empty 🛒</div>';
   $('cartTotal').innerHTML='';
@@ -791,7 +796,7 @@ var orderId='ST-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).pa
  '',
  '📸 Please send the bank slip as a separate photo after this message.');
  var message=lines.join('\n');
- function sendOrder(){wa(message);closeCart();cart=[];updateCartCount();}
+ function sendOrder(){localStorage.setItem('sayumin_customer',JSON.stringify({name:name,p1:p1,p2:p2,addr:addr}));wa(message);closeCart();cart=[];updateCartCount();}
  fetch('products.json?v='+Date.now()).then(function(r){return r.json();}).then(function(fresh){
   var bad=[];
   cart.forEach(function(it){
