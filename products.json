@@ -45,7 +45,7 @@
     "descImages": [],
     "isNew": false,
     "stock": true,
-    "qtyLeft": 123,
+    "qtyLeft": 120,
     "qtyBought": 123,
     "variants": []
   },
@@ -72,7 +72,7 @@
     "descImages": [],
     "isNew": false,
     "stock": true,
-    "qtyLeft": 4,
+    "qtyLeft": 1,
     "qtyBought": 10,
     "variants": []
   },
@@ -97,7 +97,7 @@
     "descImages": [],
     "isNew": false,
     "stock": true,
-    "qtyLeft": 122,
+    "qtyLeft": 119,
     "qtyBought": 123,
     "variants": []
   }
