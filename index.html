@@ -229,7 +229,7 @@ body{background:#020617;background-image:radial-gradient(circle at 10% 10%,rgba(
 </div>
 <div class="footer-grid">
 <div><h4>🔧 Our Services</h4><p>• Laptop Motherboard Repair<br>• BIOS / Schematic Service<br>• Sale of components for laptops, ECUs, drones, and other electronic devices<br>• Advanced Chip Level Repair</p></div>
-<div><h4>🚚 Delivery &amp; Payment</h4><p>• Prompt XP / Any Courier<br>• No COD - Bank Deposit Only<br>• Bank: BOC &amp; People's Bank<br>• Send the slip via WhatsApp<br>• Digital Items - WhatsApp / Email</p></div>
+<div><h4>🚚 Delivery &amp; Payment</h4><p>• Prompt Xpress  / Any Courier<br>• No COD - Bank Deposit Only<br>• Bank: BOC &amp; People's Bank<br>• Send the slip via WhatsApp<br>• Digital Items - WhatsApp / Email</p></div>
 <div><h4>📞 Contact Us</h4><p>• WhatsApp: 071 388 8204 <span style="color:#fde047;font-weight:800">(Message Only)</span><br>• Location: Matara<br>• Open: Every Day 07AM - 09PM<br>• Open 7 Days a Week</p></div>
 <div><h4>⭐ Why SAYUMIN TECH?</h4><p>• 100% Tested Parts<br>• Genuine Quality<br>• Fast Islandwide Delivery<br>• Trusted Repair Service<br>• 15+ Years Experienced Technician Supervised</p></div>
 </div>
@@ -263,7 +263,7 @@ to the same WhatsApp chat, <b style="color:#14532d">from the same number</b>.
 * Items will be handed to courier only after payment confirmation.<br>
 * Orders after 4.30 p.m will be handed to courier on next day.<br>
 * Tracking number will be sent to your WhatsApp.<br>
-* We use Prompt XP Courier, other service can be arranged if you prefer.<br>
+* We use Prompt Xpress  Courier, other service can be arranged if you prefer.<br>
 * Delivery charge is included in the total above.<br>
 * No COD.<br>
 * Digital (BIOS / Schematic) sent via WhatsApp / Email.<br>
@@ -748,7 +748,7 @@ function deliveryChoice(){
  var sel=document.querySelector('input[name="deliveryMethod"]:checked');
  var method=sel?sel.value:'pronto',fees=getDeliveryFees();
  return{method:method,fee:method==='post'?fees.post:fees.courier,
-  name:method==='post'?'Register Post (2-5 Days)':'Pronto Express (1-2 Days)'};
+  name:method==='post'?'Register Post (2-5 Days)':'PromptExpress (1-2 Days)'};
 }
 function cartSubTotal(){return cart.reduce(function(t,i){return t+i.price*i.qty;},0);}
 function updateDeliveryTotal(){
@@ -836,7 +836,7 @@ function checkoutWhatsApp(){
   '* Items will be handed to courier only after payment confirmation.',
   '* Orders after 4.30 p.m will be handed to courier on next day.',
   '* Tracking number will be sent to your WhatsApp.',
-  '* We use Prompt XP Courier, other service can be arranged if you prefer.',
+  '* We use Prompt  Courier, other service can be arranged if you prefer.',
   '* Delivery charge is included in the total above.',
   '* No COD.',
   '* Digital items sent via WhatsApp/Email.',
