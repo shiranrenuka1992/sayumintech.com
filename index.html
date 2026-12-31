@@ -720,20 +720,31 @@ function addToCart(pid,variantIdx){
 }
 function updateCartCount(){$('cartCount').textContent=cart.reduce(function(t,i){return t+i.qty;},0);try{localStorage.setItem('sayumin_cart',JSON.stringify(cart));}catch(e){}}
 function refreshCart(){
+ var removed=[];
  cart=cart.filter(function(it){
-  var p=findById(products,it.id);if(!p)return false;
+  var p=findById(products,it.id);if(!p){removed.push(it.name);return false;}
   if(p.variants&&p.variants.length){
    for(var j=0;j<p.variants.length;j++)if(it.name===p.name+' - '+p.variants[j].label){
-    it.price=p.variants[j].price;it.maxQty=p.variants[j].qtyLeft;return it.maxQty>0;}
-   return false;
+    it.price=p.variants[j].price;it.maxQty=p.variants[j].qtyLeft;
+    if(it.maxQty<=0)removed.push(it.name);
+    return it.maxQty>0;}
+   removed.push(it.name);return false;
   }
   it.price=p.price;it.img=p.img;it.maxQty=p.qtyLeft;
   it.postFee=p.postFee===undefined?210:p.postFee;
   it.courierFee=p.courierFee===undefined?380:p.courierFee;
+  if(!p.stock)removed.push(it.name);
   return p.stock;
  });
  cart.forEach(function(it){if(it.maxQty&&it.qty>it.maxQty)it.qty=it.maxQty;});
  updateCartCount();
+ if(removed.length){
+  var t=document.createElement('div');
+  t.textContent='⚠️ Sorry! Out of Stock, removed from cart: '+removed.join(', ')+' - Message us on WhatsApp to know when it\'s back!';
+  t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#ef4444;color:#fff;padding:13px 20px;border-radius:24px;font-weight:800;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:92%;text-align:center';
+  document.body.appendChild(t);
+  setTimeout(function(){t.remove();},5000);
+ }
 }
 function getDeliveryFees(){
  var post=0,courier=0,postOk=true;
