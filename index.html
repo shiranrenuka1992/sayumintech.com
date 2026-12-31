@@ -800,48 +800,75 @@ function showSlipPreview(input){
   r.readAsDataURL(f);
  }
 }
-function removeSlip(){$('slipFile').value='';$('slipPreview').innerHTML='';}
 function checkoutWhatsApp(){
  if(!cart.length)return alert('Cart empty!');
- var name=$('custName').value.trim(),p1=$('custPhone1').value.trim(),p2=$('custPhone2').value.trim(),addr=$('custAddress').value.trim();
+ var name=$('custName').value.trim().replace(/\s+/g,' ');
+ var fixPhone=function(x){
+  x=x.replace(/[\s\-()]/g,'');
+  if(x.indexOf('+94')===0)x='0'+x.slice(3);
+  else if(x.indexOf('0094')===0)x='0'+x.slice(4);
+  else if(x.indexOf('94')===0&&x.length===11)x='0'+x.slice(2);
+  return x;
+ };
+ var p1=fixPhone($('custPhone1').value),p2=fixPhone($('custPhone2').value);
+ var addr=$('custAddress').value.replace(/,+/g,', ').replace(/\s+/g,' ')
+  .replace(/^[\s,]+|[\s,]+$/g,'').trim();
  if(!name||!p1||!p2||!addr)return alert('Please fill Name, Phone 1, Phone 2, Address!');
- var phoneOk=function(x){return /^(?:0|94)?7\d{8}$/.test(x.replace(/[\s-]/g,''));};
+ var phoneOk=function(x){return /^07\d{8}$/.test(x);};
  if(!phoneOk(p1))return alert('Phone No 1 is wrong! Ex: 0712345678');
  if(!phoneOk(p2))return alert('Phone No 2 is wrong! Ex: 0712345678');
- if(addr.length<15||addr.split(/\s+/).length<3)return alert('Please enter your full address!\nEx: No 123, Main Street, Matara'); 
-var now=new Date();
-var orderId='ST-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
- var lines=['*SAYUMIN TECH - New Order*','Order ID: '+orderId,'','Name:'+name,'Phone 1: '+p1,'Phone 2: '+p2,'Address: '+addr,''];
+ if(addr.length<15||addr.replace(/,/g,' ').split(/\s+/).filter(Boolean).length<3)
+  return alert('Please enter your full address!\nEx: No 123, Main Street, Matara');
+ var now=new Date();
+ var orderId='ST-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')
+  +String(now.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
+ var lines=['*SAYUMIN TECH - New Order*','Order ID: '+orderId,'','Name: '+name,
+  'Phone 1: '+p1,'Phone 2: '+p2,'Address: '+addr,''];
  cart.forEach(function(it){
-  lines.push('• '+it.name+' x'+it.qty+' - Rs '+(it.price*it.qty));
+  lines.push('• '+it.name+' x'+it.qty+' - Rs '+fmt(it.price*it.qty));
   if(it.img)lines.push('  Photo: '+it.img);
  });
  var d=deliveryChoice(),sub=cartSubTotal();
- lines.push('','Items Total: Rs '+sub,'Delivery: '+d.name+' - Rs '+d.fee,'*Total to Pay: Rs '+(sub+d.fee)+'*','',
- 'Please read:',
- '* Items will be handed to courier only after payment confirmation.',
- '* Orders after 4.30 p.m will be handed to courier on next day.',
- '* Tracking number will be sent to your WhatsApp.',
- '* We use Prompt XP Courier, other service can be arranged if you prefer.',
- '* Delivery charge is included in the total above.',
- '* No COD.',
- '* Digital items sent via WhatsApp/Email.',
- '* Please send slip clearly.',
- '',
- '📸 Please send the bank slip as a separate photo after this message.');
+ lines.push('','Items Total: Rs '+fmt(sub),'Delivery: '+d.name+' - Rs '+fmt(d.fee),
+  '*Total to Pay: Rs '+fmt(sub+d.fee)+'*','',
+  'Please read:',
+  '* Items will be handed to courier only after payment confirmation.',
+  '* Orders after 4.30 p.m will be handed to courier on next day.',
+  '* Tracking number will be sent to your WhatsApp.',
+  '* We use Prompt XP Courier, other service can be arranged if you prefer.',
+  '* Delivery charge is included in the total above.',
+  '* No COD.',
+  '* Digital items sent via WhatsApp/Email.',
+  '* Please send slip clearly.','',
+  '📸 Please send the bank slip as a separate photo after this message.');
  var message=lines.join('\n');
- function sendOrder(){localStorage.setItem('sayumin_customer',JSON.stringify({name:name,p1:p1,p2:p2,addr:addr}));wa(message);closeCart();cart=[];updateCartCount();}
+ var waWindow=window.open('','_blank');
+ function sendOrder(){
+  localStorage.setItem('sayumin_customer',JSON.stringify({name:name,p1:p1,p2:p2,addr:addr}));
+  localStorage.setItem('sayumin_last_order',message);
+  var url='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message);
+  if(waWindow)waWindow.location=url;else window.open(url,'_blank');
+  closeCart();cart=[];updateCartCount();
+ }
  fetch('products.json?v='+Date.now()).then(function(r){return r.json();}).then(function(fresh){
   var bad=[];
   cart.forEach(function(it){
    var p=null;for(var i=0;i<fresh.length;i++)if(fresh[i].id===it.id)p=fresh[i];
-   if(!p)return;
-   var left=p.qtyLeft;
-   if(p.variants&&p.variants.length){for(var j=0;j<p.variants.length;j++)if(it.name===p.name+' - '+p.variants[j].label)left=p.variants[j].qtyLeft;}
+   if(!p){bad.push(it.name+' - No longer available!');return;}
+   var left=p.qtyLeft,found=!(p.variants&&p.variants.length);
+   if(p.variants&&p.variants.length){
+    for(var j=0;j<p.variants.length;j++)
+     if(it.name===p.name+' - '+p.variants[j].label){left=p.variants[j].qtyLeft;found=true;}
+   }
+   if(!found){bad.push(it.name+' - No longer available!');return;}
    if(left!==undefined){it.maxQty=left;if(it.qty>left)bad.push(it.name+' - Only '+left+' Left!');}
   });
-  if(bad.length){alert('⚠️ Stock Changed!\n'+bad.join('\n')+'\nPlease reduce qty!');openCart();return;}
-   sendOrder();
+  if(bad.length){
+   if(waWindow)waWindow.close();
+   alert('⚠️ Stock Changed!\n'+bad.join('\n')+'\nPlease reduce qty!');
+   openCart();return;
+  }
+  sendOrder();
  }).catch(function(){sendOrder();});
 }
 function approvedReviews(){return reviews.filter(function(r){return r.approved!==false;});}
