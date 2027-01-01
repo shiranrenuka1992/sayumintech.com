@@ -674,8 +674,7 @@ var relatedHtml='';
  +variantHtml+(type==='download'?includesHtml(p,true):'')+btnHtml
  +'<button onclick="openWhatsAppRepair()" style="width:100%;padding:14px;background:transparent;border:1px solid #334155;color:#94a3b8;border-radius:10px;cursor:pointer;margin-top:10px">Ask on WhatsApp 💬</button>'+(type==='shop'?'<button onclick="shareProduct('+p.id+')" style="width:100%;padding:14px;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:10px;cursor:pointer;margin-top:10px;font-weight:700">🔗 Share / Copy Link</button>':'')
  +'<a id="datasheetBtn" href="'+esc(ds)+'" target="_blank" class="detail-btn" style="display:'+(ds?'block':'none')+';background:#ff9800">View Datasheet PDF'+(hasVar?' - '+esc(p.variants[selectedVariantIndex].label):'')+' 📄</a>'
-  +'<p style="font-size:18px;line-height:1.8;margin-top:12px;background:#0f172a;padding:16px;border-radius:12px;border:1px solid #1e293b;word-break:break-word;max-height:58dvh;overflow:auto">'+esc(p.desc||'100% Tested Original Quality. Islandwide Courier Available. No COD.')+'</p>'+'</div><div class="detail-flex-desc">'
-  +'</div></div>'+relatedHtml
+  +'</div><div class="detail-flex-desc">'+'<p style="font-size:18px;line-height:1.8;margin-top:12px;background:#0f172a;padding:16px;border-radius:12px;border:1px solid #1e293b;word-break:break-word;max-height:58dvh;overflow:auto">'+esc(p.desc||'100% Tested Original Quality. Islandwide Courier Available. No COD.')+'</p>' +'</div></div>'+relatedHtml
  
   +descPhotos;
 
