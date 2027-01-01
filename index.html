@@ -660,7 +660,7 @@ var relatedHtml='';
  +(mainImg?'<img id="mainImg" src="'+esc(mainImg)+'" onclick="this.classList.toggle(\'zoomed\')" onerror="this.parentElement.innerHTML=\'📦\'">':'📦')
  +(imgs.length>1?'<button class="gallery-arrow" style="left:10px" onclick="event.stopPropagation();setGalleryImage(currentGalleryIndex-1)">‹</button><button class="gallery-arrow" style="right:10px" onclick="event.stopPropagation();setGalleryImage(currentGalleryIndex+1)">›</button>':'')
  +'<div class="gallery-counter" id="galleryCounter">1 / '+imgs.length+'</div></div>'
- +'<div class="detail-thumbs">'+imgs.map(function(src,j){return '<img src="'+esc(src)+'" class="'+(j===0?'active':'')+'" onclick="setGalleryImage('+j+')" onerror="this.style.display=\'none\'">';}).join('')+'</div>'
+ 
  +'</div><div class="detail-flex-right">'
  +'<h3 style="margin:6px 0;font-size:30px;line-height:1.35;word-break:break-word">'+esc(p.name)+'</h3>'
  +'<div style="color:#94a3b8">'+esc(p.category||'')+'</div>'
