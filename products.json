@@ -102,5 +102,65 @@
     "qtyLeft": 84,
     "qtyBought": 123,
     "variants": []
+  },
+  {
+    "id": 1798818941665,
+    "icType": "",
+    "sortOrder": 999,
+    "name": "LED",
+    "price": 20,
+    "postFee": 200,
+    "courierFee": 500,
+    "category": "Auto ECU Chip",
+    "categories": [
+      "For ECU Repair|Components"
+    ],
+    "condition": "",
+    "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798818702470-RT3601EAGQW.jpg",
+    "images": [
+      "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798818702470-RT3601EAGQW.jpg"
+    ],
+    "board": "",
+    "datasheet": "",
+    "desc": "",
+    "descImages": [],
+    "isNew": true,
+    "stock": true,
+    "qtyLeft": 47,
+    "qtyBought": 47,
+    "variants": [
+      {
+        "label": "RED",
+        "price": 35,
+        "stock": true,
+        "qtyLeft": 10,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798818758278-RT6543A.jpg",
+        "datasheet": ""
+      },
+      {
+        "label": "GREEN",
+        "price": 30,
+        "stock": true,
+        "qtyLeft": 12,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798818821174-RT6543A.jpg",
+        "datasheet": ""
+      },
+      {
+        "label": "BLU",
+        "price": 25,
+        "stock": true,
+        "qtyLeft": 15,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798818851248-RT8171C.jpg",
+        "datasheet": ""
+      },
+      {
+        "label": "PINK",
+        "price": 20,
+        "stock": true,
+        "qtyLeft": 10,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798818914580-RT8205LGQW.jpg",
+        "datasheet": ""
+      }
+    ]
   }
 ]
