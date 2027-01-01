@@ -625,8 +625,8 @@ function showDetail(p,type){
  var curPrice=hasVar?p.variants[selectedVariantIndex].price:p.price;
  var curStock=hasVar?variantInStock(p.variants[selectedVariantIndex]):p.stock;
  var paid=type==='download'&&isPaid(p);
- var variantHtml=hasVar?'<div style="margin-top:14px"><div style="font-weight:800">Select Variation:</div><div class="variant-list">'
-  +p.variants.map(function(v,j){return '<button class="variant-btn '+(j===selectedVariantIndex?'active':'')+(variantInStock(v)?'':' out')+'" onclick="selectVariant('+j+')">'+esc(v.label)+'</button>';}).join('')+'</div></div>':'';
+  var variantHtml=hasVar?'<div style="margin-top:14px"><div style="font-weight:800">Select Variation:</div><div class="variant-list">'
+  +p.variants.map(function(v,j){var vi=v.img||imgs[0]||'';return '<button class="variant-btn '+(j===selectedVariantIndex?'active':'')+(variantInStock(v)?'':' out')+'" onclick="selectVariant('+j+')">'+(vi?'<img src="'+esc(vi)+'" onerror="this.style.display=\'none\'">':'')+esc(v.label)+'</button>';}).join('')+'</div></div>':'';
  var btnHtml;
  if(type==='shop'){
   btnHtml=(hasVar||p.stock)
