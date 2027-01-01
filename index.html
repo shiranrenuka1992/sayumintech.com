@@ -653,8 +653,7 @@ var relatedHtml='';
    .sort(function(a,b){return b.score-a.score;})
    .slice(0,4).map(function(o){return o.x;});
   if(rel.length)relatedHtml='<div style="font-weight:800;font-size:18px;margin-top:20px">You May Also Like 🔥</div><div class="related-row">'
-   +rel.map(function(x){return '<div class="related-card" onclick="openProduct('+x.id+')">'+(x.img?'<img src="'+esc(x.img)+'" onerror="this.style.display=\'none\'">':'📦')+'<div class="related-name">'+esc(x.name)+'<div class="related-price">Rs '+fmt(x.price)+'</div></div>';}).join('')+'</div>';
- }
+     +rel.map(function(x){return '<div class="related-card" onclick="openProduct('+x.id+')">'+(x.img?'<img src="'+esc(x.img)+'" onerror="this.style.display=\'none\'">':'📦')+'<div class="related-name">'+esc(x.name)+'<div class="related-price">Rs '+fmt(x.price)+'</div></div></div>';}).join('')+'</div>';
  $('detailContent').innerHTML=
  '<div style="position:sticky;top:0;z-index:20;text-align:right;background:#151f32;padding:6px 0"><button onclick="closeDetail()" style="background:#ef4444;border:none;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:800">X</button></div>'
  +'<div class="detail-flex"><div class="detail-flex-left">'
