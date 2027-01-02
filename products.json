@@ -122,7 +122,7 @@
     ],
     "board": "",
     "datasheet": "",
-    "desc": "",
+    "desc": "4435 Datasheet. Specs and Replacement\nThe MOSFET 4435 is a P-channel enhancement-mode transistor widely used in power management and switching applications. It features low on-resistance and high current handling, making it suitable for load switching, DC-DC converters, motor control circuits. The device operates efficiently at voltages up to 30V and delivers fast switching speeds due to its gate capacitance characteristics. Its compact package ensures easy integration into modern electronic designs, while thermal stability allows reliable performance under varying loads. The 4435 MOSFET combines efficiency, durability, versatility in compact power circuits.\n\nType Designator: 4435  📄📄 \n\nMarking Code: 4435\n\nType of Transistor: MOSFET\n\nType of Control Channel: P-Channel\n\nAbsolute Maximum Ratings\nPd ⓘ - Maximum Power Dissipation: 3.1 W\n\n|Vds|ⓘ - Maximum Drain-Source Voltage: 30 V\n\n|Vgs|ⓘ - Maximum Gate-Source Voltage: 20 V\n\n|Id| ⓘ - Maximum Drain Current: 8 A\n\nTj ⓘ - Maximum Junction Temperature: 150 °C\n\nElectrical Characteristics\n|VGSth|ⓘ - Maximum Gate-Threshold Voltage: 2.2 V\n\nQg ⓘ - Total Gate Charge: 70 nC\n\nRDSonⓘ - Maximum Drain-Source On-State Resistance: 0.02 Ohm\n\nPackage: SOP8\n\n  📄📄 Copy \n\n 4435 substitution\n\n- MOSFET ⓘ Cross-Reference Search\n\n ",
     "descImages": [],
     "isNew": true,
     "stock": true,
