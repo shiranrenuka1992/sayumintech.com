@@ -647,9 +647,9 @@ function showDetail(p,type){
    if(x.icType&&p.icType&&x.icType===p.icType)score+=2;
    if(x.stock)score+=1;
    return {x:x,score:score};
-  }).filter(function(o){return o.x.id!==p.id&&o.score>1;})
+   }).filter(function(o){return o.x.id!==p.id;})
    .sort(function(a,b){return b.score-a.score;})
-   .slice(0,6).map(function(o){return o.x;});
+   .slice(0,10).map(function(o){return o.x;});
   if(rel.length)relatedHtml='<div style="font-weight:800;font-size:20px;margin-top:18px">You May Also Like 🔥</div><div class="related-row">'
    +rel.map(function(x){return '<div class="related-card" onclick="openProduct('+x.id+')">'+(x.img?'<img src="'+esc(x.img)+'" onerror="this.style.display=\'none\'">':'📦')+'<div class="related-name">'+esc(x.name)+'</div><div class="related-price">Rs '+fmt(x.price)+'</div></div>';}).join('')+'</div>';
  }
