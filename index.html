@@ -723,7 +723,7 @@ function addToCart(pid,variantIdx){
   courierFee:prod.courierFee===undefined?380:prod.courierFee});
  updateCartCount();showAdded(name);
 }
-function updateCartCount(){$('cartCount').textContent=cart.reduce(function(t,i){return t+i.qty;},0);try{localStorage.setItem('sayumin_cart',JSON.stringify(cart));}catch(e){}}
+function updateCartCount(){$('cartCount').textContent=cart.length;try{localStorage.setItem('sayumin_cart',JSON.stringify(cart));}catch(e){}}
 function refreshCart(){
  var removed=[];
  cart=cart.filter(function(it){
