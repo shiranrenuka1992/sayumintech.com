@@ -762,9 +762,10 @@ function getDeliveryFees(){
 }
 function deliveryChoice(){
  var sel=document.querySelector('input[name="deliveryMethod"]:checked');
- var method=sel?sel.value:'pronto',fees=getDeliveryFees();
+ if(!sel)return null;
+ var method=sel.value,fees=getDeliveryFees();
  return{method:method,fee:method==='post'?fees.post:fees.courier,
-  name:method==='post'?'Register Post (2-5 Days)':'PromptExpress (1-2 Days)'};
+  name:method==='post'?'SL Post (2-5 Days)':'Prompt Xpress (1-2 Days)'};
 }
 function cartSubTotal(){return cart.reduce(function(t,i){return t+i.price*i.qty;},0);}
 function updateDeliveryTotal(){
