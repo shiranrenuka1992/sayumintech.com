@@ -577,7 +577,7 @@ function renderDownloadsPage(){
 function goToPage(p){currentPage=p;renderProductsPage();window.scrollTo({top:350,behavior:'smooth'});}
 function goToDownloadPage(p){currentDownloadPage=p;renderDownloadsPage();window.scrollTo({top:350,behavior:'smooth'});}
 function findById(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null;}
-function openProduct(id){var p=findById(products,id);if(p){showDetail(p,'shop');history.replaceState({cat:currentCategory,sub:currentSubCategory},'',location.pathname+'?p='+id);}}
+function openProduct(id){var p=findById(products,id);if(p){showDetail(p,'shop');if(!fromHistory)history.pushState({cat:currentCategory,sub:currentSubCategory,product:id},'',location.pathname+'?p='+id);}}
 function openDownload(id){var d=findById(downloads,id);if(d)showDetail(d,'download');}
 function setGalleryImage(idx){
  if(!currentGallery.length)return;
@@ -691,7 +691,7 @@ function shareProduct(id){
  else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert('Link Copied ✅');});}
  else{prompt('Copy this link:',txt);}
 }
-function closeDetail(){$('detailModal').style.display='none';history.replaceState({cat:currentCategory,sub:currentSubCategory},'',location.pathname);}
+function closeDetail(){if(new URLSearchParams(location.search).get('p')){history.back();}else{$('detailModal').style.display='none';}}
 function requestDownload(id){
  var d=findById(downloads,id);if(!d)return;
  wa('SAYUMIN TECH - File Request\n\n'+(d.board?'• Board: '+d.board+'\n':'')+'• File: '+d.name+includesText(d)+'\n• Price: '+(isPaid(d)?'Rs '+d.price:'FREE')+'\n\nPls send file?');
@@ -953,7 +953,7 @@ loadNotice();
 Promise.all([fetchJSON('products.json'),fetchJSON('downloads.json'),fetchJSON('reviews.json')]).then(function(res){
  products=res[0]||[];downloads=res[1]||[];reviews=res[2]||[];
  sortByOrder(products);sortByOrder(downloads);
- loadCategories();filterAll();renderReviews();refreshCart(); var pid=new URLSearchParams(location.search).get('p'); if(pid)openProduct(parseInt(pid));
+ loadCategories();filterAll();renderReviews();refreshCart(); var pid=new URLSearchParams(location.search).get('p'); if(pid){fromHistory=true;openProduct(parseInt(pid));fromHistory=false;}
 });
 </script>
 </body></html>
