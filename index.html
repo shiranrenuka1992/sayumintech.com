@@ -327,7 +327,7 @@ var selectedVariantIndex=-1,currentDetailProduct=null;
 var slideIdx=0,slideCount=0,slideTimer=null;
 var fromHistory=false;
 history.replaceState({cat:'All',sub:'All'},'');
-window.onpopstate=function(e){var s=e.state||{cat:'All',sub:'All'};fromHistory=true;selectCategory(s.cat);if(s.sub&&s.sub!=='All')selectSubCategory(s.sub);fromHistory=false;};
+window.onpopstate=function(e){var s=e.state||{cat:'All',sub:'All'};if(s.product){fromHistory=true;openProduct(s.product);fromHistory=false;return;}if(document.getElementById('detailModal').style.display==='flex'){document.getElementById('detailModal').style.display='none';return;}fromHistory=true;selectCategory(s.cat);if(s.sub&&s.sub!=='All')selectSubCategory(s.sub);fromHistory=false;};
 function unlockSite(){if(document.getElementById('lockPass').value==='4504286ARBE'){document.getElementById('siteLock').style.display='none';localStorage.setItem('sayumin_unlocked','yes');}else alert('Wrong Password! ❌');}
 if(localStorage.getItem('sayumin_unlocked')==='yes')document.getElementById('siteLock').style.display='none';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
