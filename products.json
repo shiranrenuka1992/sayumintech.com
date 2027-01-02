@@ -126,8 +126,8 @@
     "descImages": [],
     "isNew": true,
     "stock": true,
-    "qtyLeft": 47,
-    "qtyBought": 47,
+    "qtyLeft": 77,
+    "qtyBought": 77,
     "variants": [
       {
         "label": "RED",
@@ -151,7 +151,7 @@
         "stock": true,
         "qtyLeft": 15,
         "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798818851248-RT8171C.jpg",
-        "datasheet": ""
+        "datasheet": "https://www.alldatasheet.com/datasheet-pdf/pdf/71337/LSI/RED.html"
       },
       {
         "label": "PINK",
@@ -159,6 +159,14 @@
         "stock": true,
         "qtyLeft": 10,
         "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798818914580-RT8205LGQW.jpg",
+        "datasheet": ""
+      },
+      {
+        "label": "WHITE",
+        "price": 32,
+        "stock": true,
+        "qtyLeft": 30,
+        "img": "https://raw.githubusercontent.com/shiranrenuka1992/sayumintech.com/main/images/1798894518109-images.png",
         "datasheet": ""
       }
     ]
