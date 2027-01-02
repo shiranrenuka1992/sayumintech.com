@@ -345,6 +345,7 @@ function maskName(n){n=(n||'').trim();if(n.length<=2)return n.charAt(0)+'*';retu
 function isPaid(d){return d.paid===true||(d.paid===undefined&&d.price>0);}
 function wa(msg){window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg),'_blank');}
 function openWhatsAppRepair(){wa('Hi SAYUMIN TECH! I need your help.');}
+function askCurrent(){var p=currentDetailProduct;if(!p)return openWhatsAppRepair();var name=p.name,price=p.price,img=p.img;if(p.variants&&selectedVariantIndex>=0&&p.variants[selectedVariantIndex]){var v=p.variants[selectedVariantIndex];name+=' - '+v.label;price=v.price;if(v.img)img=v.img;}wa('Hi SAYUMIN TECH!\n\n• Item: '+name+'\n• Price: Rs '+fmt(price)+(img?'\n• Photo: '+img:'')+'\n\nMata meka gana danaganna ona.');}
 function goSlide(n){
  if(!slideCount)return;
  slideIdx=((n%slideCount)+slideCount)%slideCount;
