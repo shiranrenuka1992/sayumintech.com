@@ -771,8 +771,10 @@ function cartSubTotal(){return cart.reduce(function(t,i){return t+i.price*i.qty;
 function updateDeliveryTotal(){
  if(!cart.length){$('cartTotal').innerHTML='';return;}
  var d=deliveryChoice(),sub=cartSubTotal();
+ if(!d){$('cartTotal').innerHTML='Items: Rs '+fmt(sub)+'<br><span style="color:#fbbf24">👆 Please select Delivery Method!</span>';return;}
  $('cartTotal').innerHTML='Items: Rs '+fmt(sub)+'<br>Delivery: Rs '+fmt(d.fee)+'<br><span style="color:#22c55e">Total to Pay: Rs '+fmt(sub+d.fee)+'</span>';
 }
+
 function openCart(){
  updateSlipUI();
  var emptyCart=!cart.length;
