@@ -828,6 +828,7 @@ function checkoutWhatsApp(){
  if(!phoneOk(p2))return alert('Phone No 2 is wrong! Ex: 0712345678');
  if(addr.length<15||addr.replace(/,/g,' ').split(/\s+/).filter(Boolean).length<3)
   return alert('Please enter your full address!\nEx: No 123, Main Street, Matara');
+ if(!deliveryChoice())return alert('Please select Delivery Method!\n📮 SL Post or ⚡ Prompt Xpress');
  var now=new Date();
  var orderId='ST-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')
   +String(now.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
